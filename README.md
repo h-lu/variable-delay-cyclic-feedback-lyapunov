@@ -4,6 +4,8 @@
 
 [Read the preprint (74 pages)](Delay.pdf) · [LaTeX source](paper/main.tex) · [Reproduction instructions](checks/README.md) · [License](LICENSE.md)
 
+[Zenodo (DOI 10.5281/zenodo.25779453)](https://doi.org/10.5281/zenodo.25779453) · [Hexagon preprint](https://hexagonmath.org/2612.12054v1)
+
 ## Problem and results
 
 For delayed cyclic feedback systems, a discrete Lyapunov functional counts sign changes in cyclic histories and constrains long-run dynamics. The paper addresses the extension proposed by Balázs and Garab to networks with several variable delays and instantaneous reverse links, building on the discrete Lyapunov theory of Mallet-Paret and Sell.
