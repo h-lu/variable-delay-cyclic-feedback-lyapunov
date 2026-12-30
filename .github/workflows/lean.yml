@@ -1,0 +1,41 @@
+name: Lean official mechanical verification
+on:
+  push:
+    branches: [main]
+    paths: ['formalization/**', '.github/workflows/lean.yml', 'README.md', 'LICENSE', 'PAPER-LICENSE.md', 'LICENSE-SCOPE.md']
+  pull_request:
+    paths: ['formalization/**', '.github/workflows/lean.yml', 'README.md', 'LICENSE', 'PAPER-LICENSE.md', 'LICENSE-SCOPE.md']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  comparator:
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        include:
+          - config: formalization/comparators/Graph.json
+            metadata: formalization/metadata/Graph/formalization.yaml
+            request: dy2026123101
+          - config: formalization/comparators/Robust.json
+            metadata: formalization/metadata/Robust/formalization.yaml
+            request: dy2026123102
+          - config: formalization/comparators/Splitting.json
+            metadata: formalization/metadata/Splitting/formalization.yaml
+            request: dy2026123103
+          - config: formalization/comparators/Individual.json
+            metadata: formalization/metadata/Individual/formalization.yaml
+            request: dy2026123104
+          - config: formalization/comparators/Mean.json
+            metadata: formalization/metadata/Mean/formalization.yaml
+            request: dy2026123105
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
+    with:
+      repository: ${{ github.repository }}
+      commit: ${{ github.sha }}
+      pipeline_commit: e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
+      request_id: ${{ matrix.request }}
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: ${{ format('{{"project_path":"formalization","comparator_config_path":"{0}","formalization_metadata_path":"{1}","authorization_relationship":"I am a responsible author or maintainer"}}', matrix.config, matrix.metadata) }}

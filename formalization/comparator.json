@@ -1,0 +1,16 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "CyclicDelay.graph",
+    "CyclicDelay.robust",
+    "CyclicDelay.splitting",
+    "CyclicDelay.individual",
+    "CyclicDelay.mean"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

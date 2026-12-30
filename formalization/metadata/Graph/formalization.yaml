@@ -1,0 +1,50 @@
+version: v0.4
+project:
+  name: Discrete Lyapunov functionals for cyclic feedback with several variable delays
+  description: Frozen principal Lean formalization of Theorem A, p. 2.
+  authors:
+  - Haibo Lu
+  responsible_maintainers:
+  - Haibo Lu
+  license: Apache-2.0
+sources:
+- title: Discrete Lyapunov functionals for cyclic feedback with several variable delays
+  authors:
+  - Haibo Lu
+  type: paper
+  id: https://doi.org/10.5281/zenodo.25779453
+  location: Theorem A, p. 2
+  relationship: formalizes
+  license: CC-BY-4.0
+  note: The unchanged paper and matching TeX are at https://github.com/h-lu/variable-delay-cyclic-feedback-lyapunov/tree/5f468b499051610e23cf1fc9b404867d8183c9c1.
+classification:
+  arxiv:
+  - math.DS
+automation:
+  methods:
+  - method: agent
+    framework: OpenAI Codex
+    tool_setup: Lean 4.36.0, pinned Mathlib and Tau Ceti; local proof development
+      and independent statement review.
+  notes: Official verification is tracked by GitHub Actions.
+status:
+  scope: Theorem A, p. 2; the separate Challenge retains intentional statement placeholders.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: &id001
+  - propext
+  - Classical.choice
+  - Quot.sound
+  main_results:
+  - declaration: CyclicDelay.graph
+    file: Delay/Graph.lean
+    comparator_config: comparators/Graph.json
+    sorry_count: 0
+    axioms: *id001
+    literature_dependencies: []
+review:
+  status: unchecked
+  notes: All five frozen theorem types matched exactly. 332 modules compiled, 87 positive
+    controls passed, 87 mutations rejected, and 27 evidence files reproduced locally.
+    Extra independent kernel replay and protected Comparator have not yet run. No
+    registry acceptance claimed.
