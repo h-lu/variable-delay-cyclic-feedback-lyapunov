@@ -1,0 +1,136 @@
+# Reproducing the examples and checks
+
+All programs are local and read-only when run as below. The manuscript proves its results analytically. This directory supplies finite arithmetic checks, exact parameter recipes and executable examples. No numerical delay integration, root search in a truncated spectrum or floating-point sign decision is used to prove a general assertion.
+
+## Running the suite
+
+The tested installation is Python 3.14.4, python-flint 0.9.0 and FLINT 3.6.0. The programs use only the standard library and python-flint. Install the single pinned dependency in a separate environment if necessary. From this directory run
+
+~~~sh
+python3 -B run_checks.py
+python3 -B run_checks.py --regenerate
+~~~
+
+The first command certifies the saved centres and compares all twelve TSV tables byte for byte. The second also reruns the four Newton procedures and compares the resulting JSON objects. These procedures generate candidates only. The verification uses the decimal strings from the archive. Each script accepts direct invocation without options and prints its TSV to standard output. The four spectral scripts accept the additional option --generate to print new centre candidates. No files are overwritten by these commands. When a different library build changes the formatting of enclosures, --check-only on the runner still executes every mathematical assertion and checks row counts, omitting the TSV comparisons. For a full reproduction use the tested versions and --regenerate.
+
+## Existence certificates
+
+The four spectral scripts use outward-rounded real and complex Arb balls. At prescribed exponents they form a square real map F by stacking the real and imaginary parts of characteristic determinants, possibly multiplied by explicitly nonzero factors. All differentiated quantities are analytic in the real unknowns in the reported box. The decimal centre x and radius r designate exact decimals enclosed by Arb. In the maximum norm let X be the closed box about x with radius r. Take C to be the dyadic midpoint matrix of an approximate inverse of F'(x). Each script verifies that C is nonsingular and computes upper bounds
+
+~~~
+q >= ||I - C F'(X)||_infinity,    s >= ||C F(x)||_infinity
+~~~
+
+using interval row sums. The bounds pass only if q < 0.01 and s + q r < r/2. By the mean value inequality the map u → u − C F(u) is a contraction from X into its interior. Its fixed point is a unique zero in X, with invertible Jacobian. This reasoning applies for each fixed choice of any additional interval parameter. A residual ball containing zero alone would not suffice. The displayed step/radius column bounds s/r. Enclosures with few printed digits are summaries. Use the JSON and script for the actual boxes.
+
+The row convention is the one in the manuscript. The last signed forward entry is **added** to an existing off-diagonal entry when m = 2. Given a certified root z and physical coefficients, recover an exponential mode with w[0] = 1 recursively from rows i = 0,...,m−2 by
+
+~~~
+w[i+1] = exp(z d[i+1]) ((z − a[i]) w[i] − c[i] w[i−1]) / b[i].
+~~~
+
+Omit the second term for i = 0. The determinant condition gives the final row. Two roots σ+iω and σ+iqω with q = p/n > 1 rational in lowest terms give the real part of the difference of the normalized modes. Its first component and derivative vanish at every multiple of 2πn/ω. By row zero the delayed successor vanishes there too. Analyticity and distinct frequencies exclude a zero history. At σ = 0 an irrational ratio gives a minimal two-torus by varying the phases. These facts use only the two specified roots, irrespective of the remaining spectrum.
+
+### Fixed delays and matchings
+
+- verify_fixed.py, fixed_centres.json, fixed.tsv use 320 bits and radius 10^−32. There are 48 boxes for two or more positive delays, 16 for a single positive delay and 12 for disjoint pairs. Both signs occur in every family.
+- The first group uses (m,j) = (2,1), (3,2), (5,3). At m = 3 only the selected reverse link is used. At m = 5 all reverse links are present. The lag at j is 1 and the remaining lags divide D−1 in proportion to their positive indices. D takes values 3/2, 2, 5/2 and 1+√2. The code fixes a rational ratio or adds √2/10^10. The saved unknowns are A, B, α and ω in the two-row reduction. Divide each scaled equation coefficient a[i], b[i], c[i] returned by build by its row factor rho[i] to obtain physical coefficients. The first two selected rows have factor 1/Ω and the others 10^−4/Ω. The double-lag negative-sign seed is the explicit pair 2π, 3π.
+- In the single-delay examples (all-on-pair), only d[j] = 1 is positive, Ω = 2000π, and (m,j) runs over (3,1), (3,2), (4,2), (6,5). The second case uses one reverse link. The others have every reverse link present. The saved unknowns are A, B, h and the smaller frequency for the cubic reduction. The third distinguished row is the first outside the selected pair. The prescribed ratio is a rational truncation of a limiting estimate, with an additional √2/10^10 in the irrational examples. The choices of row scales and the matrix derivative check are as in the first group.
+- In the matching examples m = 4, 7, 8, k = floor(m/2), the selected indices are 1,3,...,2k−1. The saved pairs are h and A for each selected pair. Every physical diagonal is negative. The irrational frequency list is π times (i + t^i/1000) for i = 1,...,k and t = 2^(1/(k+1)). Rational independence follows from Eisenstein's criterion for X^(k+1)−2, since a relation would give a polynomial of degree at most k. The rational alternative uses π times (i + 1/40).
+- The program differentiates the full matrix determinant by row replacement. A second calculation checks the continuant and the closing term at the centre.
+
+### Adjustable constant delays in the rescaling argument
+
+- verify_modes.py, centres.json, modes.tsv use 288 bits. The 42 boxes have m = 2, 3, 4, 5, 8, 12, 16, both signs and three choices of the two roots. The parameter k is 60. The real unknowns are A, B, u, v with d = 2πk/3 + u and D = 4πk/3 + v. The remaining m−1 lags are (D−d)/(m−1). All diagonal coefficients are zero, b[m−1] = B, the other b's are one, c[1] = A and c[j] = μ for j ≥ 2.
+- The periodic and irrational choices have radius 10^−35, μ = 10^−4 and ratios 61/60 and 61/60 + √2/60³. The fast family uses radius 10^−7, real part −0.001, ratio 61/60 and the whole parameter interval 0 ≤ μ ≤ 10^−12. The runner checks inclusion of both endpoints in the Arb parameter ball. For each n ≥ 40, S = exp(0.001 · 120πn) gives μ = S^−2 in that interval. Multiply both exponents by S, and replace each lag d[j] by (d[j]+e[j]120πn)/S, where e[1]=2, e[m]=m−2 and all other e[j]=0. In physical coordinates all c[j] after the first become 1. The program verifies the powers symbolically with integer arithmetic and encloses the rescaled determinants at n = 40, 80, 120.
+- A tridiagonal recurrence supplies the determinant and derivatives for the contraction. Full matrices and cofactor differentiation provide additional consistency checks.
+
+### Fast pairs at prescribed delay ratios
+
+- verify_boundary.py, boundary_centres.json, boundary.tsv use 896 bits and radius 10^−90. Twelve boxes cover m = 2, 3, 4, 5, 6, 8, 10, including the separate half-delay calculation for m = 6, 8, 10. These are instances outside the sufficient region of Theorem E.
+- Each job specifies m, sign, index j, d[j] as an exact fraction and an integer frequency index. Other lags are equal and the sum is one. All b[i] = 1, all c[i] except c[j] and the absent c[0] equal 10^−42. The unknowns are κ, a diagonal scale, the common real part and the smaller imaginary part. The physical c[j] is κ times the scale in setup. The diagonal coefficients are the saved diagonal scale times the positive weights in setup.
+- The target rational ratio is explicitly stored, often with a very large denominator. One solves at this **exact** ratio. The matrix in root multiplies row i by exp(z d[i+1]), so its determinant is exp(z) times the original determinant. The programs verify simple conjugate pairs with equal real part below −10, all reverse coefficients in (0,10^−3), negative diagonals, and a nonzero derivative of the frequency ratio along the equal-real-part curve. The closed derivative formulas with other links off are checked separately. No rounded equality of two computed real parts enters the test.
+
+### A single delayed internal link
+
+- verify_concentrated.py, concentrated_centres.json and concentrated.tsv use 1,024 bits and radius 10^−86. There are twelve boxes with m = 3 through 8 in which only d[j] = 1 is nonzero, including both choices of j for m = 3. All forward coefficients are one. Each c[i] with i ≥ 1 and i ≠ j is 10^−42. The value of c[j] is the first unknown times the scale in setup. The saved real diagonal parameter multiplies the listed weights, which are one outside the selected pair and zero in the pair except in the four-dimensional positive case. In that case the weights are 1/2 on the pair and zero outside it.
+- For a real root together with a nonreal pair the diagonal parameter is fixed at −0.001. There are three unknowns, the scaled gain, the common real part and the one positive frequency. Evaluate the real determinant at the real root and the real and imaginary parts at the nonreal root. With q omitted, the first frequency is zero. The normalized real mode minus the real part of the normalized complex mode has the required recurrent zeros.
+- The other cases use the four unknowns and an exact rational ratio as in verify_boundary.py. The final column checks the derivative of the reciprocal frequency ratio along the equality curve. All twelve boxes have a common real part below −10 and every reverse coefficient in (0,0.02). The full characteristic matrix and its row derivatives are shared with verify_boundary.py. No reduction to an asymptotic pole is used in these interval checks.
+
+## Prescribed variable clocks
+
+verify_windows.py and windows.tsv implement the two cases of the proof of necessity in Theorem A. There are 28 rows, using m = 2, 3, 5, both signs, every internal j and two types of delay vector. The j-th lag is a constant plus a triangular wave of height one, period the j-th entry of (5,7,11,13,17) and absolute slope 2/period. The positive type uses constant 1+(j mod 3)/5 and time shift j/7. The second type sets both constant and shift to zero, so all delays sometimes vanish together. The maximum history length is 3. The clocks are strictly increasing. Explicit rational disagreements of the two compositions verify pairwise noncommutation. Repeat the given block with the listed common period to obtain an entire solution and unboundedly many events. The other rows are filled in exactly as in the proof.
+
+For the polynomial pulse the program uses T = 2, `a = d[j](T)`, baseline 10^−6, and predecessor magnitude 10^−12 in the p row when present. It subdivides at all affine breakpoints. The seven-node closed Newton–Cotes rule is an exact identity here, checked on every monomial through degree seven. The products integrated on the subintervals have degree at most six. All this arithmetic is rational. Besides the integrals and endpoint zeros, the program checks uniform denominator margins against the possible 48r|g| disturbance. It uses the lower bound on the integral over [u+a/4,u+a/2] near the pulse centre and the square of the lower bound on |q| away from it.
+
+For the two-dimensional positive case it uses the same baseline, the three tent supports in the manuscript and the timing inequalities printed there. All times and inverse times are rational. On each piece the integral of (A+Bs) sin(cs+d) uses the primitive
+
+~~~
+−(A+Bs) cos(cs+d)/c + B sin(cs+d)/c² .
+~~~
+
+The half-sine and constant extensions are enclosed with Arb at 256 bits. The prescribed increments are identities by division by strictly signed tent areas. The two input signs at the crossings have explicit margins. The log input column is an integer lower bound on the natural logarithm of the smaller positive input used at the pulse zero, or of p at the upward crossing. The last column bounds the multipliers of the tents. Checks of the differential identities at additional sample points supplement the analytic substitution, which proves the identities on the whole line.
+
+verify_clocks.py and clocks.tsv give 14 **additional** periodic examples using another choice of prescribed zeros, also providing utilities used in verify_windows.py. The clocks have the positive profile above. The basic time T is 72. Except for the positive two-component case use alternating half-sines with knots `u[k] = η[j](kT)`, slopes (−1)^k, and a primitive p' = b q(η[j]) + g alternating between 0 and 4000. The baseline is 1, with a tent on the middle quarter of the interval and |g| at most 10^−9. For the positive two-component case the four successive knots of p in each block are kT+1/4, the inverse images under η[1] of kT+1/2 and kT+3/4, and kT+T/2. The successive p values are 1, 0, 1, −1, with half-sines for q at their images under η[1] and slopes (−1)^(k+1) using the running knot index. The baseline is 10^−5 with a tent on the last part of each interval as specified in the script. These checks use exact rational timing and 224-bit Arb integration. The table covers 402 intervals and 166 specified events over the selected repetitions. They test increments, signs at knots and selected row identities. Only the separated blocks of verify_windows.py are needed to illustrate the current proof.
+
+## Sign operations
+
+verify_signs.py and signs.tsv exhaust words of length 1 through 7 over −1, 0, 1, for both signs of the closing link. They check zero deletion, parity, simultaneous sign reversal, rotation with the prescribed twist, insertion and replacement by the signs possible for nonnegative combinations, and the cost of placing an opposite sign between equal signs. There are 6,558 words counted with the closing sign and 255,888 interpolation tests. This is a finite consistency check of the elementary comparisons in Section 3.
+
+## Infinite oscillation with smooth clocks
+
+Theorem 5.5 and Lemma 5.6 specify a family for every nondecreasing submultiplicative sequence with summable reciprocals. Here is one choice without implicit constants. Set L[n] = (1+n/100)^3, s(u) = −1/(8u) for u ≥ 1/2 and I[k] = 80+20k. Any m ≥ 1 and either sign can be used. A single smooth step R on [0,1] suffices throughout. Take the cumulative integral of the convolution of the density 2 on [1/4,3/4] with the normalized smooth bump exp(−1/(1−64x²)) for |x| < 1/8, zero elsewhere. Then 0 ≤ R′ ≤ 2, and R is constant on neighborhoods of both endpoints. Rescale the step affinely on each joining interval, including for cutoffs from one to zero.
+
+1. For a band J with label ℓ, use relative coordinates from zero to one and q = 2ℓ−k. The descent slot begins at 1/(5q) and has length 1/(20q²). Reflect it about 1/2 to get the free crossing slot. All prescribed zeros are handled outside the bands. The centre rise, signs, residuals and all transition widths are given in the proof. In the odd central arc use a cutoff equal to one out to distance e and decreasing by R to zero at 2e. On each short modification before a prescribed crossing use a cutoff equal to one through radius d/32 and zero at d/16. The final join to the flat function uses R.
+2. In a descent slot and a free crossing slot of length w use height 128 exp(−(ℓ−k/2))/w for the majorant P*. This bounds the quotients on the changing outer portions by the Gaussian ratios in the proof and R′ ≤ 2. Set it equal to this height on the middle half of the descent slot or on the two outer steps of a crossing. Extend smoothly to zero with R over an additional w/32 on both sides of each portion. For the initial rise of an odd row use height 160 on distances [1/64,1/32] from the centre and the same extensions over length 1/256. Reflect all bumps. The estimated total mass on the right away from the centre is bounded by 256 times the sum of exp(−(ℓ−k/2)) over ℓ > ceil(k/2), less than 150.
+3. For the time densities choose h(v) = R(2v−1), extending R by its constant values. The sum defining W* has at most one nonzero term on each side away from the centre bumps. The centre coefficient is a positive convergent series with tail bounded by the integral test. Integrating D gives the block lengths and the maps t[n]. Use the increasing inverse of t[n] on each block to evaluate the clock. For each row, the absolute output has a positive minimum b on the closure of the times in that block where the physical multiplier differs from one. Use R(3|u|/b−1) for the state cutoff, or zero if the closure is empty. In positive time use χ(t) = R(4t), ψ(u) = R(|u|). The optional dissipative cutoff is 1−R(|u|−1).
+
+To verify the stated numerical cutoff uniformly, write w = 1/u in the polynomial factor of the flat derivative. Its recurrence is
+~~~
+P[k+1](w) = (1 − i π w³/4 − 5 k w⁴/4) P[k](w) + (w⁵/4) P[k]′(w).
+~~~
+The absolute coefficient sum evaluated at w is ≤ exp(k w³ + 5 k² w⁴/4), by degree ≤ 5k and induction. Starting with ℓ ≥ 80 and j = ℓ−k at any prescribed zero, the nearby orders through k+2 obey k+2 ≤ u/10 on the relevant intervals, with u ≥ ℓ/2. The sum excluding the constant and its u-derivative bound (5k/u times that sum) are each < 1/100 for u ≥ 40 and k ≤ u/10. Thus each normalized sine has derivative of modulus at least 3 at its zeros and at most 4 everywhere. The successive zeros at integer j are separated in s by at least 3/(128(j+1)^5), which exceeds 1/(100ℓ^5). The bands are separated from all these zeros by a larger margin. The full derivative bound uses 2(32u^5)^k exp(−u^4) ≤ exp(−u^4/2). This is at most exp(−ℓ^4/32) on the portions in question. At a modification or final interpolation the derivative bound is 128ℓ^8 times the sum of this last quantity and the residual S. Divide by exp(−ℓ²) or, at the final label, by exp(−4(ℓ+1)²). The result is < 1 at ℓ = 80 and decreases thereafter, using S = exp(−9ℓ²) at the final label. For a prescribed nonfinal crossing the outer bound is at most 64ℓ^8 exp(−39ℓ/40), also < 1. The central arc gives the lower bound w S min(1,|s−z|)/64, sufficient for the overlap since 128 exp(−ℓ^4/32) < ℓ^−8 exp(−9ℓ²).
+
+verify_growth.py and growth.tsv use 384-bit Arb and rational arithmetic for k = 0, 1, 2, 3, 5, 8, 12, 16. They check the free and prescribed crossing order, 20 overlapping derivative crossings in the next row for each k, estimates on the interpolation, the one-sided mass estimate and 480 weight comparisons per k. The script brackets normalized zeros by signs and bisection. Uniqueness of a bracketed zero follows from the derivative phase estimate. The infinite array and the limiting argument are analytic.
+
+## Three further counterexamples
+
+verify_examples.py and examples.tsv contain 22 additional evaluations. The four result columns depend on the family.
+
+- For extinction in Section 4, a,b enclose F(v) and c,d enclose its derivative. With ten uniforms the distribution of the finite sum is obtained by inclusion and exclusion on a box. The remaining sum is between 0 and 2^−10. Shifting the argument by this amount gives rational bounds. Increasing the number of uniforms gives convergence at every v. The coefficient in the paper is determined by these same two functions.
+- For the triple root in Example 7.7 put ω = 2^−s with s in the parameter column. The four outputs are a₀, a₁, c₁ and the diagonal discriminant. The first four Taylor derivatives are checked in integers. The 320-bit substitutions at 0, ±iω are consistency checks. Exact cancellation follows by the displayed formulas in the paper.
+- For the nonunique threshold system in Proposition 8.5 choose α = 1/4, b = 3/2, κ = 4, n₀ = 1024, L = 1000, q(z) = 1−min(1/2,(max(z,0))^(1/4)). The four outputs are λ[n]², the number of even indices in [3n/2,2n), an upper bound on |p| and a squared upper bound on |p′|. The program uses rational arithmetic. It checks nine scales, through 2^96, in the construction below.
+
+For the threshold pulse choose g equal to the normalized exp(−1/(1−256x²)) on |x| < 1/16 and zero outside. Its normalizing integral is > 1/64 by integrating just over |x| ≤ 1/32. Thus |g| < 32 and |g′| < 1200 by maximizing u² exp(−u) for u ≥ 1. Use R for the transition of the history from 1 to 2. The two diagonal functions agree with the stated constants on [3/2,5/2] and use R for smooth convex interpolation on [1,3/2] and [5/2,3]. The first and last slopes are fixed by the two moments of the even density. On the middle third 3/10 ≤ F[n] ≤ 1 by concavity, λ[n] > 99/100 and the affine ends. These inequalities give |p| ≤ 128 n^−3 and |p′| ≤ 6000 n^(−3/2) by differentiation on the support, using |q′| ≤ A[n]^(−3/4) there. The total length of the prescribed pulses is at most 2/√1023. These bounds ensure the required size and Lipschitz conditions on the history.
+
+Use c₀ = 1/8. For even n, on the curvature support and for 0 ≤ w ≤ A[n]/8, one has −q′ ≥ A[n]^(−3/4)/5 between the two positive arguments. Each even interval in the dyadic estimate has integrated lower coefficient at least 1/5. There are at least n/5 such intervals, each at distance at least n^(−1/2)/4 from the outer endpoint. This gives 1+√n/100 as a lower factor for w. From n = 2^28 on, the factor exceeds 2^7. The target ε = 2^−178 at the outer endpoint therefore gives w(s[n]) < n^−6/8 throughout, by grouping n between consecutive doublings. For each inner cutoff N the extended shooting equation for w is monotone in its nonnegative initial value and strictly orders the resulting final values by the integral equation. Bisection in [0,ε] determines the required initial value. Compactness as N tends to infinity gives a second solution with the same initial data and the prescribed final increment. The finite checks concern the estimates in the proof, not numerical identification of two almost coincident trajectories.
+
+## A Borel index without a lower semicontinuous one
+
+For Example 7.10 take d = π/4, ε = 10^−10, b₁ = 10,000 and ρ(t) = exp(1−1/(1−(8t/d)²)) on |t| < d/8, zero outside. Enumerate the rationals in [0,1) by increasing positive denominator, then numerator, in reduced form. For the n-th rational u repeat the target angle πu exactly n times. Choose each centre t[j] by adding multiples of π to πu+(j−1/2)∫ρ to get the least value ≥ 2π beyond the preceding centre, starting from 0. The drift in θ between t and t+d is at least d/2. The derivative of the unscaled bump is bounded by 8/e < 3. Hence |Q| ≤ 2 and |Q′| ≤ 2+24/d < 33 in Euclidean norm. The determinant with P(t−ε) is at least sin(d/2)−2ε > 0.38. The coefficient formula therefore gives positive c₁ and the two columns stay independent.
+
+Here are explicit bounds to check the past spectrum for this ε. The perturbed characteristic function differs from f(z) = z(z+1)+√2 exp(−dz) by
+~~~
+b₁[(z+1) sin(ε)/√2 + exp(−dz)(exp(−εz)−cos(ε))].
+~~~
+The difference vanishes at ±i. In the closed right half-plane its modulus is bounded by 2·10^−6(1+|z|), by integration along the short exponential segment. This excludes roots with |z| ≥ 2. For z = σ+iy in the remaining half disk, y ≥ 0, consider z(z+1)exp(dz). If y ≤ 0.99 its argument for z ≠ 0 is between 0 and π−0.01d. The same is true if y ≤ 1 and σ ≥ 0.01, using arctan(0.01) > 0.01d. Thus |f| ≥ exp(−2d)√2 sin(0.01d) > 0.001, also at z = 0. For y ≥ 1.01, or y ≥ 1 and σ ≥ 0.01, the product of the two moduli |z| and |z+1| exceeds √2+0.005. All remaining points have |z−i| < 0.02. On the segment from i, |f″| < 3, the derivative of the perturbation has modulus < 5·10^−6, and |f′(i)| > 2. The fundamental theorem of calculus then excludes a second zero. Conjugation treats y < 0. This verifies a specific choice with both delays positive.
+
+
+The script verify_nonperiodic.py checks the constants in these inequalities using 224-bit Arb arithmetic. For the first 12 reduced rationals it constructs the 78 centres in nonperiodic.tsv. The time and gap columns use the lower and upper monotone Riemann sums with 16,384 subdivisions on half the support. The common mass cancels exactly in the formula for the angle at each centre. The winding column records the integer multiple of π in that angle. The final column encloses det(P,Q) at the centre, where the forward angle change is d−(∫ρ)/2. The program verifies finite multiplicities in this prefix. Density of the tails and the conclusion about semicontinuity use the infinite construction in the paper.
+
+## Analytic clocks in Example 2.1
+
+The file verify_analytic.py uses α[j] = j/1024, r = 4 and 224-bit Arb arithmetic. The rows of analytic.tsv cover dimensions 2 to 8 for the negative sign and 3 to 8 for the positive sign. The two composition derivatives differ by (α[k]−α[j])(1+exp(−π²)) for k > j in the order used by the code. At the zeros nπ take the value 1/(1−(−1)^n α[1] exp(−n²π²)) for b₀. For the negative two-component case at an odd multiple of π take 1/(2(1+α[2] exp(−n²π²))²) for b₁. The code compares 167 pairs and checks 4,420 row substitutions at times kπ/8 from −4π through 4π, including 65 adjacent zeros with nonvanishing histories. The tests of zero by interval enclosure are consistency checks on exact substitutions. The formulas in the manuscript give the identities and uniform estimates on the full real axis.
+
+
+## A common choice of variable clocks for failure and recovery
+
+Example 12.2 keeps an entire plane of sinusoidal solutions for the linear equation. Use the prescribed delayed times in Theorem A to obtain failure of (V1)–(V3) for other row coefficients at the same delays. The positive conclusion for sufficiently small gains in Theorem B uses its existence proof. The finite calculations here do not certify any numerical threshold for that theorem.
+
+The script verify_recovery.py and its table recovery.tsv use 224-bit Arb arithmetic. Dimensions are 2, 3, 4, 5, 8, 12 and 16, with both signs except where stated. For receiver i use the lag with label j = i+1, with 1 ≤ j ≤ m. Throughout take r = 2πm. Write α = π/m for negative and 2π/m for positive feedback. The three families use the coefficients (12.2).
+
+- **independent** uses n[j] = j−1 and ω[j] the square root of the j-th prime, with v[j] = α/(16ω[j]). For i ≥ 1 use c[i] = (i+1)/(16384m).
+- **short** uses d[j] = 1/4096 + sin(ω[j]t)/8192 and c[i] = i+2 for i ≥ 1. It omits m = 2 with positive feedback since sin α = 0 in that case.
+- **state** uses the first family's constants D[j] and c[i] with ε[j] = 1/(16384j) in the autonomous construction. For a self argument u and θ = α−d, the derivatives are b′ = b cot θ d′ and a′ = −b d′/sin θ. These give the self derivative checked by the program.
+
+Each row of the table uses 17 times kπ/8 from −π through π and the two phases 0 and π/2. There are 10,132 row substitutions. The script verifies that the residual enclosure contains zero and has modulus below 10^−55. It also checks the sine lower bounds, the resulting separation of a component and its delayed input, and 935 strict composition inequalities across the two prescribed-clock families. Each inequality is witnessed at one of the sample times. The analytic proof treats all phases and all admissible integer shifts.

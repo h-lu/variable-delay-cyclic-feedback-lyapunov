@@ -1,0 +1,126 @@
+\subsection{Nonuniqueness for a continuous threshold rate}\label{sub:nonunique}
+
+For a given solution, continuity and positive upper and lower bounds on the rate suffice for the clock inequalities, as in \cite[\S4.1]{BG}.
+The rate in \cite[(4.4) and (D1)]{BGR} is assumed continuous and constant near zero. The subsequent assertion of a Lipschitz delay and forward uniqueness on Lipschitz histories requires care.
+Even on constant histories of first component \(v\), the delay \(1/H(v)\) need not be Lipschitz.
+The following result concerns uniqueness itself. For a related state-dependent example of Winston see \cite[(1.24)--(1.25)]{HEW}. Here the initial history is differentiable and the delayed times are bi-Lipschitz.
+
+\begin{proposition}\label{prop:nonunique}
+Fix either sign \(\delta\) and any \(0<\alpha<2/3\).
+For \(m=2\) there are smooth unidirectional rows satisfying \textup{(S1)}, \textup{(S2)} of \cite{BGR} with strict signed successor derivatives everywhere, and a threshold rate \(H:\R\to[1,2]\) of class \(C^{0,\alpha}\), constant near zero, such that a compatible \(C^1\) initial history admits two different forward solutions.
+The threshold is used only in the last row.
+The history can be taken in both the phase space of Corollary~\ref{cor:threshold} and, after restriction, that of \cite[\S4.1]{BGR}.
+\end{proposition}
+
+\begin{proof}
+We change time by the integrated rate, as in \cite[(2.9)--(2.10)]{HEW}.
+In this time variable we construct an oscillating solution of a second order equation and a second solution starting with the same data.
+
+\step{1}{Reduction to a scalar equation of second order}
+Write the two components as \(x,y\), take \(r=1\) and use
+\begin{equation}\label{eq:tworows}
+ \dot x=y-g_0(x),\qquad \dot y=\delta x(\eta(t))-g_1(y),\qquad
+                   \int_{\eta(t)}^t H(x(u))\dif u=1 .
+\end{equation}
+Choose smooth \(g_0,g_1\) equal to \(2,\delta\), respectively, near \(2\) and equal to \(Lu\) at argument \(u\) outside \((1,3)\), with \(L>1\).
+These rows satisfy the stated sign conditions and point strictly inward for \(|u|\ge4,\ |v|\le |u|\), where \(v\) denotes the successor value.
+
+Let \(q:\R\to[1/2,1]\) be \(\alpha\)-Hölder continuous, equal to \(1\) for \(z\le0\) and to \(1-z^\alpha\) for all sufficiently small \(z>0\).
+Define
+\[
+        X(z)=2+\int_0^z q(v)\dif v,\qquad H(X(z))=1/q(z).
+\]
+Since \(X\) is bi-Lipschitz onto \(\R\), \(H\) has the required regularity and equals one for arguments at most two.
+For a small \(s_*>0\) prescribe \(x(-1+s)=1+\delta p(s)\) on \([0,s_*]\), where \(p\) is \(C^1\), \(|p|<1/2\), \(p(0)=0\), and \(p\) vanishes near \(s_*\).
+On the remaining past interval join \(1\) smoothly and monotonically to \(2\) with derivative zero at both ends, and set \(y=2\) on the past.
+The initial derivatives at zero agree with \eqref{eq:tworows}.
+For the box of radius four choose \(L\) so large that the supremum of the absolute row values there bounds the Lipschitz constant of the initial history, including the restriction to \([-1,0]\cup\{1\}\).
+
+For any solution near zero of
+\begin{equation}\label{eq:second}
+         z''(s)=p(s)q(z(s)),\qquad z(0)=z'(0)=0
+\end{equation}
+put
+\[
+       t(s)=\int_0^s q(z(v))\dif v,\quad
+       x(t(s))=X(z(s)),\quad y(t(s))=2+z'(s).
+\]
+Then \(\eta(t(s))=-1+s\), since \(H=1\) along the past and the integrated rate from \(0\) to \(t(s)\) equals \(s\).
+Differentiating gives \eqref{eq:tworows} for sufficiently small positive \(s\).
+Two solutions agreeing in physical time would agree also in \(s\), since \(s=\int_0^t H(x(u))\dif u\).
+
+\step{2}{A solution with alternating signs}
+Choose \(b>1\), \(\kappa>3\) with \(b\kappa\alpha<2\), and put
+\[
+ L_n=n^{-b},\quad s_n=\sum_{j\ge n}L_j,\quad A_n=L_n^\kappa,\quad
+ \lambda_n=(n/(n+1))^{b(\kappa-1)},\quad u_n=1/(1+\lambda_n).
+\]
+Take \(s_*=s_{n_0}<1\) with \(n_0\) sufficiently large.
+For a smooth even nonnegative function \(g\) of integral one supported in \([-1/16,1/16]\), define \(F_n\) on \([0,1]\) by
+\[
+ F_n(0)=0,\qquad F_n'(0)=\lambda_n,\qquad
+ F_n''(u)=-(1+\lambda_n)g(u-u_n).
+\]
+Integration gives \(F_n'(1)=-1\) and \(F_n(1)=0\).
+For \(n\ge n_0\), \(F_n''\) is supported in the middle third and \(F_n\) is bounded below there by a uniform positive constant by concavity.
+
+On \([s_{n+1},s_n]\) write \(u=(s-s_{n+1})/L_n\) and set
+\[
+ z_0(s)=(-1)^n A_n F_n(u),\qquad p(s)=z_0''(s)/q(z_0(s)).
+\]
+At common endpoints the slopes match by \(A_n\lambda_n/L_n=A_{n+1}/L_{n+1}\), and \(z_0''\) is zero nearby.
+On the support of \(z_0''\) one has \(|z_0|\ge cA_n\).
+Thus
+\[
+          |p|\le C A_n/L_n^2,\qquad |p'|\le C A_n/L_n^3 ,
+\]
+using \(|q'(z_0)|\le C A_n^{\alpha-1}\) there.
+Both bounds tend to zero. Extending by zero at \(s=0\) gives \(p\in C^1\) and a solution \(z_0\) of \eqref{eq:second} with the prescribed initial data.
+All the size requirements hold for \(n_0\) large.
+
+\step{3}{A second solution}
+We seek \(z=z_0+w\), with \(0\le w\le c_0 A_n\) on the \(n\)-th interval for some fixed small \(c_0>0\).
+In this range set
+\[
+          B(s,w)=p(s)\big(q(z_0(s)+w)-q(z_0(s))\big).
+\]
+On the support of \(p\), both arguments of \(q\) have the same sign if \(c_0\) is sufficiently small.
+For odd \(n\) the difference is zero.
+For even \(n\), by the mean value theorem,
+\begin{equation}\label{eq:pulse-lower}
+    B(s,w)\ge c\,A_n^\alpha L_n^{-2}g(u-u_n)w\ge0 .
+\end{equation}
+Indeed \(p\le0\) there and \(-q'\ge c' A_n^{\alpha-1}\) between the two positive arguments.
+For \(w>c_0 A_n\) extend \(B\) by the linear function of \(w\) through \((0,0)\) and \((c_0 A_n,B(s,c_0 A_n))\). Set \(B=0\) for \(w<0\).
+This preserves \eqref{eq:pulse-lower} for \(w\ge0\).
+The extension is continuous on \((0,s_*]\times\R\) and globally Lipschitz in \(w\) uniformly on each compact subinterval of \((0,s_*]\).
+
+On \([s_N,s_*]\), \(N>n_0\), solve \(w''=B(s,w)\) with \(w(s_N)=h\ge0,\ w'(s_N)=0\).
+The solution is convex and nondecreasing.
+By continuity in \(h\) we may prescribe \(w(s_*)=\epsilon>0\), since \(h=0\) gives zero and \(h=\epsilon\) gives a final value at least \(\epsilon\).
+For \(2n\le N,\ n\ge n_0\), integration gives
+\begin{equation}\label{eq:pulse-dyadic}
+             w(s_n)\ \ge\ (1+c_1 n^{2-b\kappa\alpha})w(s_{2n}).
+\end{equation}
+In fact in the integral of \((s_n-s)B(s,w(s))\) over \([s_{2n},s_n]\) retain the even intervals indexed by \(3n/2\le j<2n\).
+On each, \(s_n-s\ge c_2 n^{1-b}\) and the integral of \(B\) is at least \(c_3 n^{b-b\kappa\alpha}w(s_{2n})\) by \eqref{eq:pulse-lower}.
+There are at least \(c_4 n\) such intervals.
+
+Since \(2-b\kappa\alpha>0\), iterating \eqref{eq:pulse-dyadic} from \(n_0\) along powers of two and using monotonicity between them gives
+\[
+        w(s_n)\le C_k\epsilon n^{-k}\qquad(n_0\le n\le N)
+\]
+for every \(k>0\), uniformly in \(N\). Indeed each successive factor eventually exceeds \(2^k\).
+Choose \(k>b\kappa\) and then \(\epsilon\) small.
+All these solutions lie in the prescribed range, so no extension of \(B\) is used.
+Moreover \(|w''|\le C A_n^{1+\alpha}/L_n^2\) there.
+Extending constantly to \([0,s_N]\) and taking a subsequential \(C^1\) limit gives \(w(0)=w'(0)=0,\ w(s_*)=\epsilon\).
+The limit solves the unextended equation by the integral formula.
+It cannot vanish on any initial interval, by uniqueness for the extended equation away from zero.
+Thus the two solutions of \eqref{eq:second} give distinct solutions of \eqref{eq:tworows} on arbitrarily short initial intervals.
+They can be continued globally by the polygonal existence argument of Corollary~\ref{cor:threshold}, which requires only uniform continuity on the compact phase space.
+\end{proof}
+
+For a \emph{scalar} autonomous row \(\dot x=f(x,x(\eta))\) with a locally Lipschitz \(f\), a positive bounded continuous threshold rate bounded away from zero suffices for uniqueness.
+In integrated time \(s\), putting \(z=\int_0^x H(v)\dif v\) gives \(\mathrm dz/\mathrm ds=f(x(s),x(s-1))\) with \(x\) now written in that time.
+The inverse from \(z\) to \(x\) is Lipschitz, so uniqueness follows by steps with the past in integrated time fixed by the initial history.

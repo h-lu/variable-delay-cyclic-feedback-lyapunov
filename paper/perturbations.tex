@@ -1,0 +1,307 @@
+\section{Closed sublevels for small accumulated reverse feedback}\label{sec:robust}
+
+By Proposition~\ref{prop:necessary}, even a small positive reverse coefficient on a delayed link can lead to an increase of \(W\).
+To prove Theorem~\ref{thm:robust}, we start with histories satisfying three inequalities, follow all allowed evolutions for a bounded time and take the closure.
+Using the estimate for earlier histories in Proposition~\ref{prop:inverse}, we show that every nonzero trajectory starting in this set returns to its interior.
+
+We call \eqref{eq:lin} with \eqref{eq:gate} the \emph{exact equation}. In this section we impose the uniform bounds of Theorem~\ref{thm:robust}, including the common modulus and the alternatives on the clocks.
+
+\subsection{Limits of comparisons and stability of the sign count}
+
+The admissible class in \eqref{eq:incl} is closed under concatenation.
+We describe its solutions by measurable controls in fixed intervals by writing
+\begin{equation}\label{eq:controls}
+\begin{gathered}
+ c_j=v_j C_j,\qquad e_i=u_i E\norm{x_t},\\
+ \xi_j(t)-t=(1-w_j)\max\{-r,-d_j(t)-\nu\}
+                  +w_j\min\{0,-d_j(t)+\nu\}
+\end{gathered}
+\end{equation}
+with \(0\le v_j,w_j\le1,\ |u_i|\le1\).
+Together with \(a_i,b_i\), these realize every permitted evolution, by taking zero parameters when a quotient is indeterminate.
+For fixed controls the right side is measurable in time and Lipschitz in the history with constant \(4M\).
+Successive short intervals of length \(<1/(4M)\) give unique global solutions by contraction of the integral equation, and
+\begin{equation}\label{eq:globalbound}
+ \norm{x_{t+h}}\le \ee^{4Mh}\norm{x_t},\qquad
+                |\dot x(t)|\le 4M\norm{x_t}\quad\text{a.e.}
+\end{equation}
+
+We use two compactness facts. The first concerns the equation as \(\nu\to0\).
+The second concerns the signs of histories when there is convergence only in the uniform norm.
+
+\begin{lemma}\label{lem:compact}
+Let \(\nu_n\to0\), allowing zero, and translate the systems and their solutions in time together.
+Suppose the solutions are uniformly bounded on compact time intervals, including the required histories, with equicontinuous initial histories when there is a finite initial time.
+After passage to a subsequence the clocks and solutions converge uniformly on compact intervals to clocks and a solution of the exact equation.
+This holds also for intervals exhausting \(\R\).
+\end{lemma}
+
+\begin{proof}
+Use \eqref{eq:globalbound} and Arzel\`a--Ascoli, including the inverses of the nominal clocks. The limit clocks satisfy the same bounds.
+The coefficients have local weak star limits in \(L^\infty\) along a subsequence, preserving \eqref{eq:coeff}. This follows on a countable exhaustion by weak star compactness and separability of \(L^1\).
+If \(d_j(s)>0\) in the limit, a small closed neighbourhood of \(s\) is contained in \([\eta_{j,n}(t),t]\) for a fixed \(t>s\) and large \(n\). By \eqref{eq:small} the \(L^1\) norm of \(c_{j,n}\) there tends to zero. Thus \eqref{eq:gate} holds in the limit.
+The errors tend to zero in \(L^1\) on compact intervals by the second bound in \eqref{eq:small}.
+The actual delayed samples converge uniformly to the limiting nominal samples by \eqref{eq:errors} and continuity of the limiting solution.
+Passing to the integral equations gives the result.
+\end{proof}
+
+When an endpoint moves, a short new part of the history can contain extra sign changes.
+Omitting sufficiently small samples controls this effect at a regular limiting history.
+
+\begin{lemma}\label{lem:trim}
+Suppose the convergence in Lemma~\ref{lem:compact} holds and \(t_n\to t\), with convergence of solutions and clocks on the intervals needed for \([t_n-2r,t_n]\).
+Assume the equations hold on \([t_n-r,t_n]\), and the limiting solution satisfies the hypotheses of Theorem~\ref{thm:regular} at \(t\).
+Then for all large \(n\),
+\begin{equation}\label{eq:trim}
+      W_{\sqrt{\nu_n}}(t_n,(x_n)_{t_n})=W(t,x_t).
+\end{equation}
+Here all counts use their own nominal clocks. For exact equations the left side can use threshold zero.
+\end{lemma}
+
+\begin{proof}
+Any fixed witness in the limit persists above the shrinking threshold. We prove the reverse inequality.
+Divide the trajectories by the norms of their terminal histories, which converge to a positive number before normalization.
+For each component, parametrize its stored interval affinely on \([0,1]\).
+The resulting functions converge uniformly. On limit intervals of positive length the zeros are finite and separated by Theorem~\ref{thm:regular}.
+Away from small disjoint neighbourhoods of these zeros the signs are fixed.
+A singleton with a nonzero value likewise has a fixed sign.
+
+Near a limit zero at \(v\in I_i(t)\), including a zero singleton, let \(s_*=\sgn U_i(v)\).
+By Theorem~\ref{thm:regular}(1) the actual signed input to the \(i\)-th row has sign \(s_*\) on the corresponding part of \(I_{i,n}(t_n)\) for large \(n\).
+Multiply \(x_n^i\) there by
+\(g_{i,n}(s)=\exp(-\int_{t_n}^s a_{i,n}(q)\dif q)\).
+For any \(s_1<s_2\) in this part,
+\begin{equation}\label{eq:adverse}
+ s_*\big[(g_{i,n}x_n^i)(s_2)-(g_{i,n}x_n^i)(s_1)\big]\ge -C\nu_n .
+\end{equation}
+Indeed the forward integral has the required sign. The predecessor integral is bounded by \eqref{eq:small} on the \emph{whole} stored interval, and there is no predecessor for \(i=0\).
+The error has the same bound up to a constant by \eqref{eq:small}, since the normalized solutions are bounded on the preceding \(2r\).
+The factors lie in \([\ee^{-Mr},\ee^{Mr}]\).
+Thus a retained sign \(s_*\) cannot be followed there by a retained sign \(-s_*\), since \(2\ee^{-Mr}\sqrt{\nu_n}>C\nu_n\) for small positive \(\nu_n\).
+For exact equations the right side of \eqref{eq:adverse} can be zero.
+
+At an interior zero the enclosing signs in the limit are \(-s_*,s_*\).
+At a zero at the left endpoint the preceding signed entry is \(-s_*\) by Theorem~\ref{thm:regular}(2).
+At a zero at the right endpoint the next signed entry is \(s_*\) by definition of \(U_i\).
+For a zero singleton both statements hold. Thus in the extended ordered list every zero neighbourhood lies between fixed opposite signs, and contributes at most the one change already present between them. The adjacent entries used here are nonzero, so the neighbourhoods can be chosen separately, with a common intervening witness if necessary.
+This proves \eqref{eq:trim}.
+\end{proof}
+
+\subsection{Two tests on normalized histories}
+
+We first bound the count needed to accommodate entire solutions.
+For \(\Lambda=\lambda+1\), call \(s\) a record over length \(l\) if
+\begin{equation}\label{eq:record}
+ |x(s)|>0,\qquad
+ |x(s+v)|\le |x(s)|\ee^{-\Lambda v}\quad(-l\le v\le0).
+\end{equation}
+An infinite record uses the whole past.
+
+\begin{lemma}\label{lem:cap}
+There are \(P\in\Pset\) and \(L_0>0\) such that every entire solution of an exact equation with an infinite record at zero satisfies \(W(L_0)\le P\).
+\end{lemma}
+
+\begin{proof}
+Otherwise we can choose such solutions with \(W_n(n)>n\), normalized by \(|x_n(0)|=1\).
+Lemma~\ref{lem:compact} with \eqref{eq:record} gives a nonzero limiting entire solution with the same bound in the past.
+Its count at zero is finite by Theorem~\ref{thm:finite}, or trivially for identity clocks.
+It stays active by Lemma~\ref{lem:noext} and has a constant finite count from some time onwards.
+At the end of a plateau of length \(5R\) in that tail, Lemma~\ref{lem:trim} for exact equations gives bounded counts for the sequence. This contradicts nonincrease and \(W_n(n)>n\).
+\end{proof}
+
+Enlarge \(P\) within \(\Pset\) to include the requested levels through \(p_*\).
+Choose \(B>B_P+2r+1\) using Proposition~\ref{prop:inverse}, and put \(L=B+(P+1)5R\).
+Choose \(K>4\) so large that for every exact solution with \(A(0)>0,\ W(0)\le P\) and \(t\ge B\),
+\begin{equation}\label{eq:slack}
+  A(t)\ge (4/K)\norm{x_t},\qquad
+             4M\sup_{[t-2r,t]}|x|\le (K/4)\norm{x_t}.
+\end{equation}
+This follows from \eqref{eq:inverse} and \(A(t)\le\norm{x_t}\).
+For estimates on perturbed histories we will use the second inequality with \eqref{eq:globalbound}. Uniform convergence of histories by itself would give no upper bound on their Lipschitz constants.
+
+For \(p\in\Pset,\ p\le P\) define two tests. The first tolerates a fixed error in the uniform norm and the second requires an actual Lipschitz bound.
+Write \(\widehat\phi=\phi/\norm{\phi}\) for \(\phi\ne0\), and \(\mathcal L_K=\{\psi\in\X:\Lip(\psi)\le K\}\).
+
+\begin{definition}\label{def:tests}
+The sets \(E_p^\rho(t)\) and \(S_p^\nu(t)\) contain zero.
+For nonzero histories membership is given, respectively, by
+\begin{align}
+ E_p^\rho(t):\qquad &
+ A(t,\widehat\phi)\ge 1/K,\quad
+ \dist(\widehat\phi,\mathcal L_K)\le\rho,\quad W_\rho(t,\phi)\le p,\label{eq:wide}\\
+ S_p^\nu(t):\qquad &
+ A(t,\widehat\phi)\ge 2/K,\quad
+ \Lip(\widehat\phi)\le K/2,\qquad W_{\sqrt{\nu}}(t,\phi)\le p .\label{eq:tight}
+\end{align}
+\end{definition}
+
+For fixed data these sets have closed graphs by lower semicontinuity of the counts.
+If \(0\le\sqrt\nu<\rho\), every nonzero point of the graph of \(S_p^\nu\) lies in the interior of the graph of \(E_p^\rho\).
+Indeed, a violation of the count in \eqref{eq:wide} approaching that point would give a limiting witness of cost \(>p\) with normalized magnitudes at least \(\rho\).
+To see this, retain just a bounded number of alternating samples witnessing the excess and pass to limits of their interval indices and unit-interval parameters. Opposite signs cannot coalesce within an interval. This also proves the following two facts for varying clocks with converging endpoints and converging nonzero normalized histories.
+\begin{enumerate}
+\item If \(\rho_n\to0\) and the histories satisfy \eqref{eq:wide}, the limit has \(W\le p\) and \(\Lip\le K\). The same conclusion holds for \eqref{eq:tight} with \(\nu_n\to0\).
+\item If the limit has \(W\le p,\ A>1/K,\ \Lip<K\) after normalization, then the histories eventually satisfy \eqref{eq:wide} for any fixed \(\rho>0\).
+\end{enumerate}
+
+A return to the second test allows the evolution to start afresh under any admissible controls.
+
+\begin{lemma}\label{lem:restart}
+There are \(\rho_*>0,\nu_*>0,\theta>0\) and \(l_*>0\), depending only on the uniform data, with the following properties for \(0<\rho\le\rho_*,\ 0<\nu\le\nu_*\).
+\begin{enumerate}
+\item From \(x_s\in E_p^\rho(s)\), \(p\le P\), every solution reaches \(x_{s+h}\in S_p^\nu(s+h)\) at some \(h\in[B,L]\), and
+\begin{equation}\label{eq:bridge}
+                   A(s+v)\ge\theta\norm{x_s}\quad(0\le v\le L).
+\end{equation}
+\item Every solution with a record at \(s\) over length \(l_*\) reaches a nonzero history in \(S_P^\nu(s+h)\) for some \(h\in[L_0+B,L_0+L]\), provided the equation holds from \(s-l_*\) through \(s+L_0+L\).
+\end{enumerate}
+In (1) the solution may be continued through the indicated interval by any admissible controls.
+\end{lemma}
+
+\begin{proof}
+\partpf{1}
+The zero history gives the zero solution.
+If the assertion fails for arbitrarily small \(\rho,\nu\), translate \(s\) to zero and take a sequence with \(\rho_n,\nu_n\to0\), \(p\) fixed and \(\norm{(x_n)_0}=1\).
+The initial histories are precompact because their distances to \(\mathcal L_K\) tend to zero and their norms are bounded.
+By Lemma~\ref{lem:compact} and the facts after Definition~\ref{def:tests}, the limit solves an exact equation and has \(A(0)\ge1/K,\ W(0)\le p\).
+Lemma~\ref{lem:noext} gives \(A(v)>0\) throughout \([0,L]\).
+In particular a sequence violating \eqref{eq:bridge} with \(\theta\to0\) is impossible by continuity and compactness of the time interval.
+
+The limiting count is nonincreasing from at most \(p\).
+Among the \(P+1\) consecutive intervals of length \(5R\) from \(B\) to \(L\) at least one is a plateau.
+At its right endpoint \eqref{eq:slack} gives both strict margins needed for \eqref{eq:tight}, using \eqref{eq:globalbound} for the approximating solutions.
+By Lemma~\ref{lem:trim} the last inequality of \eqref{eq:tight} also holds for large \(n\). This proves the uniform return.
+
+\partpf{2}
+If no such \(l_*,\nu_*\) work, take counterexamples with lengths tending to infinity and \(\nu_n\to0\), translated and normalized by \(|x_n(0)|=1\).
+Continue forward and apply Lemma~\ref{lem:compact} with \eqref{eq:record} and \eqref{eq:globalbound} on each compact interval.
+The limit has an infinite record and \(W(L_0)\le P\) by Lemma~\ref{lem:cap}.
+It remains active since \(A(0)>0\).
+Apply the plateau argument in (1) starting at \(L_0\). The limiting active norm at the selected endpoint is positive, so the approximating histories there are nonzero.
+This contradicts failure of the return to \(S_P^\nu\).
+\end{proof}
+
+\subsection{Reachable histories}
+
+Fix one \(\rho\in(0,\rho_*]\) from now on.
+Restrict \(\nu\) so that \(0<\nu\le\nu_*\) and \(\sqrt\nu<\rho\).
+All reachability statements below use the given nominal clocks and envelopes on the original time axis.
+
+\begin{construction}\label{con:reach}
+For \(p\in\Pset,\ p\le P\), take the closure in \(\R\times\X\) of
+\begin{equation}\label{eq:reachable}
+ \big\{(t,x_t): x_b\in E_p^\rho(b),\quad 0\le t-b\le L,\quad
+            x\ \text{solves \eqref{eq:incl} on }[b,t]\big\}.
+\end{equation}
+Write \(\mathcal R_p(t)\) for the fibre of this closure at \(t\).
+Define \(V(t,\phi)\) to be the least \(p\) with \(\phi\in\mathcal R_p(t)\), or \(\infty\) if none exists.
+\end{construction}
+
+The closure includes \(E_p^\rho(t)\) by duration zero.
+The sublevels are nested and symmetric cones, since a scalar multiple of a solution satisfies the same constraints, with the sign of \(u_i\) in \eqref{eq:controls} reversed for negative scalars.
+Time translations preserving \(d_j,C_j,E\) preserve the construction.
+
+\begin{lemma}\label{lem:invariant}
+If \(x_s\in\mathcal R_p(s)\), then every continuation stays in \(\mathcal R_p\).
+For every \(B'>0\) there is \(\gamma_{B'}>0\), uniform in the data of the class, such that
+\begin{equation}\label{eq:lower}
+ A(s+h)\ge\gamma_{B'}\norm{x_s}\qquad(0\le h\le B').
+\end{equation}
+On any continuation of length \(L\) there is a time \(b'\in[s,s+L]\) with \(x_{b'}\in S_p^\nu(b')\).
+\end{lemma}
+
+\begin{proof}
+First start from a point of \eqref{eq:reachable} before taking closure, with initial time \(b\in[s-L,s]\).
+Iterate Lemma~\ref{lem:restart}(1) along the continued solution, using \(S_p^\nu\subset E_p^\rho\). This gives times beginning at \(b\) with successive gaps in \([B,L]\).
+Every later point is within \(L\) after the last such time, hence belongs to \eqref{eq:reachable}.
+The first return at or after \(s\) lies in \([s,s+L]\), taking the first positive step if \(s=b\).
+By \eqref{eq:bridge} and \eqref{eq:globalbound}, one may take
+\[
+     \gamma_{B'}=\ee^{-4ML}\theta^{\,2+\lceil(L+B')/B\rceil}
+\]
+after reducing \(\theta\) to at most one.
+Short continuations can be extended arbitrarily for this argument.
+
+Now let \((s_n,\phi_n)\) in \eqref{eq:reachable} converge to \((s,x_s)\).
+Continue from these points using the controls of the given solution at the same elapsed times in \eqref{eq:controls}.
+The translated envelopes converge in \(L^1\) on any compact interval by continuity of translations for locally integrable functions. The nominal offsets converge uniformly there. The right sides evaluated on the given trajectory therefore converge in \(L^1\), by uniform continuity of that trajectory on compact intervals.
+The common Lipschitz bound \(4M\) and Gronwall's inequality give uniform convergence of the continuations in elapsed time, including their histories.
+Invariance and \eqref{eq:lower} pass to the limit.
+Taking a convergent subsequence of the return times and using the closed graph of \(S_p^\nu\) proves the last assertion.
+\end{proof}
+
+\subsection{Identification on a plateau}
+
+The sublevels in Construction~\ref{con:reach} use the fixed threshold \(\rho\) even as the perturbation size tends to zero.
+This separation of thresholds allows identification at the terminal time, including when the limiting count there might have dropped.
+
+\begin{proof}[Proof of Theorem~\ref{thm:robust}]
+\partpf{1}
+Closedness, scaling and the time symmetries follow from Construction~\ref{con:reach}.
+Lemma~\ref{lem:invariant} gives nonincrease.
+For a nontrivial entire solution with the stated past bound,
+\(\ee^{\Lambda s}|x(s)|\to0\) as \(s\to-\infty\).
+The solution cannot vanish on an entire negative half-line by \eqref{eq:globalbound}.
+Maximizing the weighted value on successively earlier half-lines gives infinite records arbitrarily far in the past.
+By Lemma~\ref{lem:restart}(2), before any prescribed time there is a return to \(S_P^\nu\subset E_P^\rho\). Hence \(V\le P\) everywhere on this solution.
+The zero history has value \(p_0\).
+
+\partpf{2}
+Use \eqref{eq:lower} and \(A(s+h)\le\norm{x_{s+h}}\).
+
+\partpf{3}
+Put \(D=L+B+5R\).
+We show that for all sufficiently small \(\nu\) a nonzero endpoint with \(V(t-D)=V(t)=p<\infty\) satisfies \eqref{eq:separation} and
+\begin{equation}\label{eq:identified}
+ x_t\in S_p^\nu(t),\qquad W_{\sqrt{\nu}}(t,x_t)=p .
+\end{equation}
+For exact trajectories the ordinary count \(W(t,x_t)\) also equals \(p\).
+
+Take any sequence of such endpoints with \(\nu_n\to0\), passing to a subsequence with fixed \(p\).
+By Lemma~\ref{lem:invariant} there is a time in \([t-D,t-D+L]\) at which the history belongs to \(S_p^{\nu_n}\).
+It is nonzero by forward uniqueness. Translate this time to zero, normalize its history to norm one, and write \(t_n\in[B+5R,D]\) for the resulting terminal time.
+After passage to a subsequence \(t_n\to t_*\).
+The initial Lipschitz bound, Lemma~\ref{lem:compact} and \eqref{eq:tight} give an exact limiting solution with \(A(0)\ge 2/K,\ W(0)\le p\).
+In particular \(A(t_*)>0\), and \eqref{eq:slack} holds at \(t_*\).
+
+If \(W(t_*)<p\), then \(p\ge p_0+2\) and \(W(t_*)\le p-2\).
+The fixed-\(\rho\) assertion after Definition~\ref{def:tests} gives membership of the terminal histories in \(E_{p-2}^\rho\) for all large \(n\).
+Returning to the original times, this contradicts \(V(t)=p\).
+Thus the entire limiting interval \([0,t_*]\) has count \(p\).
+Theorem~\ref{thm:regular} gives nonzero adjacent projections there at the terminal time.
+Both the nominal and actual projections converge to these values, since the arguments differ by at most \(\nu_n\).
+The normalized terminal histories satisfy the first two bounds in \eqref{eq:tight} for large \(n\) by \eqref{eq:slack} and \eqref{eq:globalbound}. Lemma~\ref{lem:trim} gives the count in \eqref{eq:identified}, also without the threshold for exact equations.
+
+This subsequence argument excludes both failure of \eqref{eq:identified} for arbitrarily small \(\nu\) and a sequence with the minimum in \eqref{eq:separation}, divided by \(\norm{x_t}\), tending to zero as \(\nu\to0\).
+Choose \(\nu_0,\gamma>0\) accordingly.
+By \eqref{eq:identified} the terminal point is interior to the graph of \(E_p^\rho\), while the graph of \(\mathcal R_{p-2}\) is closed and does not contain it (use the empty set if \(p=p_0\)).
+It follows that \(V=p\) on a neighbourhood of \((t,x_t)\).
+\end{proof}
+
+The simultaneous-neighbour test in \cite[Theorem 4.2(b)]{MPS2} has a counterpart at the left endpoint of each stored interval.
+Recall \(j(0)=m,\ j(i)=i\) for \(i>0\) and the signed preceding value \(L_i(t)\) in \eqref{eq:neighbors}.
+
+\begin{corollary}\label{cor:ends}
+After a possible reduction of \(\nu_0\) in Theorem~\ref{thm:robust}, there exists \(\zeta>0\) with the following property.
+Under the plateau hypothesis in part~\textup{(3)}, for
+\[
+ t-r\le w\le t,\quad |w-\eta_{j(i)}(t)|\le\zeta,\qquad
+ w-r\le u\le w,\quad |u-\eta_{i+1}(w)|\le\zeta ,
+\]
+we have
+\[
+ |x^i(w)|\le\zeta\norm{x_t}
+    \quad\Longrightarrow\quad
+          L_i(t)\,\delta_i x^{i+1}(u)\le-\zeta\norm{x_t}^2 .
+\]
+In particular when \(d_{j(i)}(t)\le\zeta\) we can use \(w=t\), and we can take either the actual or the nominal right argument.
+\end{corollary}
+
+\begin{proof}
+Otherwise take failures with \(\nu,\zeta\to0\).
+Use the same normalized subsequence as in the proof of \eqref{eq:identified}, fixing \(i\).
+Then \(w\) converges in translated time to the left endpoint of \(I_i(t_*)\), and \(u\) to the next clock evaluated there.
+The limiting history has a zero at that endpoint with \(L_i(t_*)U_i(w_*)\ge0\), where \(w_*=\lim w\).
+This contradicts Theorem~\ref{thm:regular}(2).
+Finally reduce \(\nu_0\) to at most \(\zeta\).
+\end{proof}

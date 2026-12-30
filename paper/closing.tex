@@ -1,0 +1,97 @@
+\section{Range of the recovery condition}\label{sec:range}
+
+The condition in \eqref{eq:small} allows the delay and the reverse coefficient to vary on different time scales.
+We give a sufficient bound and construct oscillatory solutions with all reverse links present, first for constant delays and then for independently varying delays.
+
+Suppose \(\omega\) is a common increasing modulus for the inverse clocks, taken strictly increasing and unbounded by enlargement if needed.
+If
+\(\int_{t-r}^t C_j(s)d_j(s)\dif s\le\varepsilon\) at every \(t\), then for \(0<h\le r\),
+\begin{equation}\label{eq:average}
+       \int_{\eta_j(t)}^t C_j(s)\dif s
+        \le Mh+\frac{\varepsilon}{\min\{h/2,\omega^{-1}(h/2)\}} .
+\end{equation}
+For \(d_j(t)<h\) use the first term. Otherwise \(d_j(s)\ge h/2\) when \(t-s\le h/2\) on this interval.
+For \(t-s>h/2\) we have \(s\ge\eta_j(t)\) and
+\(s-\eta_j(s)\ge\eta_j(t)-\eta_j(s)\ge\omega^{-1}(h/2)\).
+This proves \eqref{eq:average}. One can first choose \(h\) and then \(\varepsilon\) to meet \eqref{eq:small}.
+In particular small pointwise products \(C_jd_j\) suffice uniformly for the given modulus.
+
+Even with strictly positive reverse gains, oscillatory bounded solutions occur within the range of Theorem~\ref{thm:robust}.
+
+\begin{example}\label{ex:positive}
+Take the constant coefficient system of Lemma~\ref{lem:modes}, initially with no reverse terms and \(B=1\).
+Choose \(D_*>0\) large with \(\ii^m=\delta\ee^{-\ii D_*}\), and split it into \(m\) unequal positive delays.
+In the characteristic determinant at \(z=\ii\), the two derivatives with respect to \(B\) and \(d_m\) are nonzero and independent over \(\R\), since at zero reverse gains the determinant is
+\(\ii^m-\delta B\ee^{-\ii\sum d_j}\).
+Thus we can turn on all reverse gains, independently and sufficiently small, while adjusting \(B,d_m\) to keep \(\ii\) as a root.
+The real part of a mode with first amplitude one is a nonconstant periodic solution.
+The coefficient bounds, \(r\), a positive lower bound for the total lag and the nominal modulus can all be fixed before choosing the small gains, so \eqref{eq:small} holds for sufficiently small gains.
+
+For a state-dependent version take \(r>2\pi\) with room above every delay, and replace each \(d_j\) by
+\[
+       \tau_j(\phi)=d_j+\epsilon_j
+          \frac{(\phi^0(0)-\phi^0(-2\pi))^2}
+               {1+(\phi^0(0)-\phi^0(-2\pi))^2}.
+\]
+These delays agree with the original ones on the periodic orbit.
+Their Lipschitz constants are \(O(\max_j|\epsilon_j|)\).
+On any fixed bounded Lipschitz class containing the orbit, small enough \(\epsilon_j\) therefore satisfy \eqref{eq:nllag} and \eqref{eq:small}.
+\end{example}
+
+The next example has delays that vary along the oscillation itself.
+The same prescribed clocks admit both the obstruction in Theorem~\ref{thm:graph} and, for other coefficients, the conclusion of Theorem~\ref{thm:robust}.
+
+\begin{example}\label{ex:varying}
+Put \(\alpha=\pi/m\) for \(\delta=-1\) and \(\alpha=2\pi/m\) for \(\delta=1\).
+For \(1\le j\le m\) take \(n_j\in\N_0\) and choose
+\[
+ D_j=2\pi n_j+\alpha/2,\qquad
+ d_j(t)=D_j+v_j\sin(\omega_jt),\qquad
+ 0<v_j<\alpha/4,\quad 0<v_j\omega_j<1/2 ,
+\]
+where \(\omega_j/\omega_k\) is irrational for \(j\ne k\).
+Take \(r>\max_j(D_j+\alpha/4)\).
+The clocks are bi-Lipschitz and pairwise noncommuting.
+Indeed, \(\eta_j\circ\eta_k-\eta_k\circ\eta_j\) is a continuous function of the phases \((\omega_jt,\omega_kt)\) modulo \(2\pi\), which are dense in the two-torus.
+Its values at \((0,y)\) and \((\pi,y)\) differ by
+\(2v_j\sin(\omega_j(D_k+v_k\sin y))\), nonzero for some \(y\).
+
+Choose constants \(c_i>0\) for \(i\ge1\) and put \(c_0=0\).
+In row \(i\) use the coefficients
+\begin{equation}\label{eq:rotating}
+ b_i=\frac{1+c_i\sin\alpha}{\sin(\alpha-d)},\qquad
+ a_i=-c_i\cos\alpha-b_i\cos(\alpha-d),\qquad d=d_{i+1}(t).
+\end{equation}
+Then \(x^i(t)=\cos(t+i\alpha+\psi)\) solves \eqref{eq:lin} for every phase \(\psi\).
+In fact, for \(s=t+i\alpha+\psi\) the signed successor is \(\cos(s+\alpha-d)\), since \(\ee^{\ii m\alpha}=\delta\).
+The predecessor, when present, is \(\cos(s-\alpha)\).
+The coefficients of \(\cos s,\sin s\) on the right are \(0,-1\), respectively.
+Thus we have a two-dimensional space of periodic solutions.
+For \(c_i\le1\) the coefficient bounds can be fixed independently of \(c_i\) since \(\sin(\alpha-d)\ge\sin(\alpha/4)\).
+The total circuit delay is at least \(\sum_j(D_j-v_j)>0\).
+Hence Theorem~\ref{thm:robust} applies for all sufficiently small \(c_i>0\), using \(C_i=c_i\) and \(E=0\).
+
+If \(\alpha<\pi\), we may instead fix arbitrary positive reverse gains and take all actual delays sufficiently short.
+Indeed, \(\sin(\alpha-d)\ge\frac12\sin\alpha\) for small \(d\ge0\), so we may first fix the coefficient bounds in \eqref{eq:rotating} and then apply Theorem~\ref{thm:robust} with identity nominal clocks.
+
+For an autonomous version let the delay of row \(i\) be \(d=D_{i+1}+\epsilon_{i+1}\tanh u\), where \(u\) is the current value in that row.
+Use \eqref{eq:rotating} with this \(d\), so \(a_i,b_i\) are functions of \(u\).
+The same substitution gives a periodic orbit on which every delay varies when the \(\epsilon_j\) are positive.
+When all arguments lie in \([-2,2]\), the self derivative of the row is uniformly bounded for \(c_i\le1\) and \(0<\epsilon_j\le\alpha/4\), and the other derivatives are \(c_i\) and \(\delta_i b_i\) where present.
+Fix \(M,\beta\) in \eqref{eq:nlslope} accordingly.
+With nominal delays \(D_j\), \(K_0=2\) and \(E=2M\max_j\epsilon_j\), conditions \eqref{eq:small} and \eqref{eq:nllag} hold for sufficiently small \(c_i,\epsilon_j>0\).
+Thus this orbit realizes the periodic alternative in Theorem~\ref{thm:PB}.
+\end{example}
+
+The thresholds in Theorem~\ref{thm:robust} are existential. The construction distinguishes finite levels by reachability and does not compute a sharp boundary in the space of coefficients.
+Theorem~\ref{thm:graph} concerns a universal assertion over feedback strengths.
+For individual periodic linear equations, Theorems~\ref{thm:individual} and~\ref{thm:all} give spectral tests under specific regularity requirements on the index.
+Without periodicity Theorem~\ref{thm:nonperiodic} gives tests on the observations of complete solutions.
+Finding conditions on the coefficients alone for these tests, or characterizing persistence and local constancy in the nonperiodic setting, remains open.
+A further question is which other patterns of zeros might support strict drops when the delayed adjacent test fails.
+
+\par\noindent\textbf{Computational examples.}
+The companion guide \texttt{evidence/README.md} explains how Newton iteration yields candidate centres for the spectral examples and how interval arithmetic certifies a zero in each reported box by a contraction estimate.
+
+\section*{Use of artificial intelligence}
+OpenAI Codex contributed substantially to the mathematical research, including the proposed proofs and counterexamples, the literature search, preparation of the manuscript and the accompanying computational checks.

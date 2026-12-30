@@ -1,0 +1,282 @@
+\section{Nonlinear comparisons and limit sets}\label{sec:app}
+
+We now use the same functional on differences of solutions.
+Its uniform finiteness gives backward uniqueness and control of earlier histories.
+The additional information on plateaux will reduce every omega-limit set of an autonomous equation to two coordinates.
+
+\subsection{Differences with a common or state-dependent delay}
+
+In \eqref{eq:source} allow the actual delay in each row to be \(\tau_j(t,x_t)\in[0,r]\).
+Consider solutions valued in a fixed compact box and with Lipschitz constant at most \(K_0\), including the histories used for comparison.
+On the product of the corresponding argument intervals, assume each \(f^i\) is continuously differentiable in its state variables with
+\begin{equation}\label{eq:nlslope}
+  0\le \partial_-f^i\le C_i(t),\qquad
+  |\partial_{\rm self} f^i|\le M,\qquad
+           \beta\le\delta_i\partial_+f^i\le M.
+\end{equation}
+Here \(-\) indicates the predecessor for \(i\ge1\) and \(+\) the delayed input. Assume measurability of the time-dependent evaluations and
+\begin{equation}\label{eq:nllag}
+ \begin{aligned}
+ |\tau_j(t,\phi)-d_j(t)|&\le\nu,\\
+ |\tau_j(t,\phi)-\tau_j(t,\psi)|&\le k(t)\norm{\phi-\psi},
+                      & M K_0 k(t)&\le E(t)
+ \end{aligned}
+\end{equation}
+on the histories in question.
+Use nominal clocks, envelopes and a size \(\nu\) satisfying Theorem~\ref{thm:robust} for some fixed \(\lambda>0\).
+For the moment map in Proposition~\ref{prop:grid} we take the threshold \(\nu_0\) and sublevels of Theorem~\ref{thm:robust} as in Proposition~\ref{prop:rank}(1).
+For given time-dependent delays \(\tau_j=d_j\) we may take \(k=E=0\). The comparison then requires no common Lipschitz bound on the two solutions.
+
+For \(w=x-y\), take \(\xi_j(t)=t-\tau_j(t,x_t)\).
+The difference of the two delayed arguments of \(f^{j-1}\) is
+\[
+ w^j(\xi_j(t))+y^j(\xi_j(t))-y^j(t-\tau_j(t,y_t))
+\]
+with \(j=m\) denoting component zero.
+The last two terms together have modulus at most \(K_0 k(t)\norm{w_t}\).
+Integration of the partial derivatives along the segment joining the argument vectors gives \eqref{eq:incl}--\eqref{eq:errors} for \(w\).
+The same reasoning applies to a single trajectory if zero is a solution.
+
+We also allow continuous perturbations \(g^i(t,x_t)\) added to the rows of \eqref{eq:source}. They may depend on the full history.
+In this case require
+\begin{equation}\label{eq:additive}
+  |g^i(t,\phi)-g^i(t,\psi)|\le L_g(t)\norm{\phi-\psi},
+    \qquad L_g(t)+M K_0 k(t)\le E(t).
+\end{equation}
+Indeed the difference of the two perturbations is then absorbed in the error \(e_i\) in \eqref{eq:incl}.
+We include \(g^i=0\) as the case \(L_g=0\).
+
+The smallness condition is a restriction on simultaneous use of a reverse term and a stored interval. For example, one can take independent delays
+\(d_j(t)=D_j+\alpha_j\sin(\omega_j t+\theta_j)\) with
+\(D_j>|\alpha_j|,\ |\alpha_j\omega_j|<1\) and \(D_j+|\alpha_j|\le r\).
+After fixing these clocks and the bounds in \eqref{eq:nlslope}, one may take strictly positive constant reverse bounds \(C_j\le\nu/(D_j+|\alpha_j|)\).
+With identity nominal clocks, \eqref{eq:small} imposes no restriction on \(C_j\) beyond \(C_j\le M\), and \eqref{eq:nllag} includes multiple small state-dependent delays.
+
+In this and the next section suppose the equation and delays are continuous, either autonomous with constant nominal delays and envelopes, or periodic in time with a common period \(T>0\) for all data. Assume the state derivatives in \eqref{eq:nlslope} are continuous as well.
+For a bounded forward solution it suffices to have the indicated bounds on a box and Lipschitz class containing a tail and its limit trajectories. We include \eqref{eq:additive} whenever perturbations are present.
+Bounded right sides give a common Lipschitz bound after the initial history has passed.
+
+\subsection{An embedding for bounded entire solutions}
+
+For two bounded entire solutions in this class, Theorem~\ref{thm:robust} and \eqref{eq:globalbound} give, for every \(B>0\),
+\begin{equation}\label{eq:two-sided}
+       \gamma_B\norm{w_s}\le\norm{w_{s+h}}\le
+                    \ee^{4Mh}\norm{w_s}\qquad(0\le h\le B).
+\end{equation}
+Hence two such solutions agreeing on a history agree for all time.
+Before using recurrence, we can already obtain a finite-dimensional model using the highest sublevel.
+To obtain the moment estimate \eqref{eq:momentbound} under \eqref{eq:gap}, we enlarge \(K\) before choosing the tolerances.
+Under either clock hypothesis we fix \(\rho\) sufficiently small and then reduce \(\nu_0\) if necessary.
+
+\begin{proposition}\label{prop:grid}
+Let \(\mathcal A\subset\X\) be a compact invariant set of histories of bounded entire solutions of the autonomous equation under \eqref{eq:nlslope}--\eqref{eq:additive}.
+The moment map \(Q_P\) embeds \(\mathcal A\) bi-Lipschitzly into \(\R^{k_P}\). Evaluation on any sufficiently fine uniform grid gives another bi-Lipschitz embedding. On the image the flow is the restriction of a globally Lipschitz ordinary differential equation.
+\end{proposition}
+
+\begin{proof}
+Every difference of histories in \(\mathcal A\) lies in \(\mathcal R_P\) by Theorem~\ref{thm:robust}(1).
+Thus \eqref{eq:momentbound} and boundedness give both inequalities for \(Q_P\).
+By \eqref{eq:globalbound} and \eqref{eq:two-sided},
+\[
+        \Lip(w_t)\le4M\gamma_r^{-1}\norm{w_t}.
+\]
+A grid containing both endpoints with spacing at most \(\gamma_r/(8M)\) therefore gives a maximum coordinate difference at least \(\norm{w_t}/2\).
+The derivative along a trajectory of either linear projection is Lipschitz as a function on its image, since
+\(|\dot w(t+\theta)|\le4M\gamma_r^{-1}\norm{w_t}\) for \(-r\le\theta\le0\).
+Continuity gives this bound at every time, and entire solutions are continuously differentiable as curves of histories.
+Extend each scalar coordinate \(g\) of the resulting vector field with Lipschitz constant \(K\) by \(\inf_z(g(z)+K|\,\cdot-z|)\), the infimum over the compact image.
+Uniqueness for this ordinary differential equation gives the assertion.
+\end{proof}
+
+\subsection{Constancy under simultaneous iteration}
+
+To obtain a two-coordinate embedding we must exclude drops on pairs of limit points.
+Tere\v{s}\v{c}\'ak \cite[Definition 2.1 and Theorem A, p.~5, Propositions 3.1--3.3, p.~13]{Ter} considers a discrete Lyapunov functional for a continuous injective map of a compact metric space.
+He proves that its value on two distinct points in the same omega-limit set is constant under simultaneous iteration.
+We give the argument in a form allowing the value infinity off the limit set and requiring invertibility only on that set. These two features matter for delay equations.
+
+\begin{lemma}\label{lem:recurrence}
+Let \(Z\) be a compact metric space, \(G:Z\to Z\) continuous and \(Z\) the closure of a forward orbit \(z_j=G^jz_0\). Let \(\Omega=\omega(z_0)\) be its set of subsequential limits as \(j\to\infty\), and assume \(G|_\Omega\) is a homeomorphism onto \(\Omega\).
+Let \(\Theta:Z^2\to S\) be symmetric with values in a finite totally ordered set, possibly including a largest value \(\infty\), and suppose
+\(\Theta(Gx,Gy)\le\Theta(x,y)\).
+Assume distinct pairs in \(\Omega\) have finite values. Suppose for some \(d\ge1\) and all distinct \(x,y\in\Omega\) we have
+\begin{equation}\label{eq:local-condition}
+ \Theta(G^{-d}x,G^{-d}y)=\Theta(x,y)
+ \ \Longrightarrow\
+ \Theta\ \text{is locally constant at }(x,y)\text{ in }Z^2 .
+\end{equation}
+Then \(\Theta(Gx,Gy)=\Theta(x,y)\) for all \(x,y\in\Omega\) with \(x\ne y\).
+\end{lemma}
+
+\begin{proof}
+By the finite range, every distinct pair in \(\Omega\) satisfies the hypothesis of \eqref{eq:local-condition} at all sufficiently early and late shifts.
+We first compare points on one orbit closure, then treat a hypothetical drop according to backward recurrence.
+
+\step{1}{One orbit closure}
+Let \(\Gamma_U=\cl{\{G^nU:n\in\Z\}}\) for \(U\in\Omega\).
+For an integer \(h\ge0\), the sequence \(\Theta(z_j,z_{j+h})\) is eventually constant.
+Every pair \((G^nU,G^{n+h}U)\) is a limit of such pairs as \(j\to\infty\).
+If the pair is distinct, local constancy at sufficiently early and late shifts gives the same value there. Monotonicity then gives that value at every shift.
+For any distinct pair in \(\Gamma_U\) approximate by pairs of iterates of \(U\).
+At two sufficiently early and late shifts the limiting values agree, since the approximating pairs have constant value under simultaneous iteration, using symmetry if necessary. Thus every distinct pair in \(\Gamma_U\) has constant value along its joint orbit.
+By \eqref{eq:local-condition} these pairs are all points of local constancy in \(Z^2\).
+
+\step{2}{A point outside its backward limit set}
+If there is a drop, shift the pair far enough back to obtain \(U,V\) and \(l>0\) with
+\[
+       \Theta(U,V)>\Theta(G^l U,G^l V)
+\]
+and local constancy at both pairs.
+Suppose \(U\notin\alpha(U)\), where \(\alpha(U)\) is the set of its limits under iterates tending to \(-\infty\).
+Take \(j_k,n_k\to\infty\) with \(z_{j_k}\to U,\ z_{j_k+n_k}\to V\), by choosing the second visit after the first with arbitrarily large gap.
+Pass to \(G^{-n_k}U\to W\in\alpha(U)\).
+Then \(W\ne U\). By Step~1 and \eqref{eq:local-condition}, \(\Theta\) is locally constant at \((W,U)\).
+For all large \(k\),
+\begin{align*}
+ \Theta(U,V)&=\Theta(U,z_{j_k+n_k})\\
+ &\le\Theta(G^{-n_k}U,z_{j_k})
+  =\Theta(G^{-n_k}U,U)=\Theta(U,G^{n_k}U).
+\end{align*}
+Fix such a \(k\). The last pair is distinct and satisfies \eqref{eq:local-condition}.
+Taking arbitrarily late visits \(z_j\to U\) with \(j>j_k+l\), we get
+\[
+ \Theta(U,G^{n_k}U)\le\Theta(z_{j_k+l},z_{j_k+n_k+l})
+                 =\Theta(G^lU,G^lV),
+\]
+a contradiction. Symmetry gives the same conclusion for \(V\).
+
+\step{3}{Two backward recurrent points}
+Both points must therefore be backward recurrent, a property unchanged by shifting.
+On \(\Omega\) let \(F=G^{-1}\), reversing also the order on the finite values of \(\Theta\), denoting the new function by \(\Psi\) on distinct pairs.
+It is nonincreasing under \(F\).
+Starting at the formerly lower pair, relabelled \(U,V\), there are \(l>0\) and values \(H_*>L_*\) such that
+\[
+        \Psi(U,V)=H_*,\qquad \Psi(F^lU,F^lV)=L_*,
+\]
+with local constancy at the two pairs.
+By Step~1, \(U\notin\Gamma_V\).
+There are a neighbourhood \(U'\) of \(U\) disjoint from \(\Gamma_V\) and an integer \(n_0\) such that
+\begin{equation}\label{eq:reset}
+      \Psi(x,y)\ge\Psi(F^n U,F^n y)
+          \quad(x\in U',\ y\in\Gamma_V,\ n\ge n_0).
+\end{equation}
+Indeed for each \(y\in\Gamma_V\) some positive iterate of \((U,y)\) is a point of local constancy.
+At this iterate the values for \((x,y')\) and \((U,y')\) agree for all \(x,y'\) close enough to \(U,y\).
+Monotonicity before and after the iterate, and a finite cover of \(\Gamma_V\), give \eqref{eq:reset}.
+
+Choose \(n\ge\max\{n_0,l\}\) with \(F^nU\in U'\) so close to \(U\) that \(\Psi(F^nU,y)=H_*\) for all \(y\) sufficiently close to \(V\).
+By monotonicity \(\Psi(F^n U,F^n V)\le L_*\).
+Applying \eqref{eq:reset} with \(x=F^nU,\ y=F^{kn}V\) successively gives
+\(\Psi(F^nU,F^{kn}V)\le L_*\) for every \(k\ge1\).
+Yet \(V\) is recurrent for \(F^n\).
+To see this, take return times for \(F\) tending to infinity in a single residue class modulo \(n\), with images tending to \(V\).
+For any neighbourhood of \(V\), choose one such time with image in it.
+Once a partial sum of times has this property, continuity of the corresponding iterate at \(V\) allows the addition of another sufficiently late time of that class while preserving the property.
+A sum of \(n\) such times is a multiple of \(n\).
+This contradicts the preceding inequality and finishes the proof.
+\end{proof}
+
+\subsection{Two coordinates on the limit set}
+
+We apply Lemma~\ref{lem:recurrence} to a bounded forward solution \(x\).
+In the periodic case use the limit set of the sequence \(x_{t_0+nT}\) at a fixed phase \(t_0\).
+In the autonomous case take the full omega-limit set \(\Omega\) of \(x_t\), consisting of its limits as \(t\to\infty\).
+The choice of a sampling period in this case will be part of the proof.
+
+\begin{theorem}\label{thm:embedding}
+Under the assumptions of \eqref{eq:nlslope}--\eqref{eq:additive} and Theorem~\ref{thm:robust}, every nominal projection \(\pi_i^\eta(t_0)\) embeds the periodic section limit set bi-Lipschitzly into \(\R^2\).
+In the autonomous case every \(\pi_i^\eta\) embeds \(\Omega\) bi-Lipschitzly and carries its flow to the restriction of a globally Lipschitz planar vector field.
+The value \(V(t_0,\phi-\psi)\) on distinct pairs in the section is constant under simultaneous period shifts. In the autonomous case it has one common value for all distinct pairs in \(\Omega\), provided such pairs exist.
+\end{theorem}
+
+\begin{proof}
+We first verify the hypotheses of the recurrence lemma, then pass from simultaneous iteration to the projections.
+
+\step{1}{Maps on the orbit closure}
+Discard a finite initial interval so that all histories in question are in the bounded Lipschitz class. The tail is precompact by Arzel\`a--Ascoli.
+Limits of translates, using integer periods in the periodic case, give solutions by passing to the integral equation. The delayed evaluations converge by continuity on the compact set of histories and phases.
+Through each limit point there is an entire solution, by taking a subsequence converging on every compact time interval.
+Forward uniqueness on the closure and continuity in initial histories follow from the difference estimate \eqref{eq:globalbound}.
+On the limit set, preimages under each time step (period step for periodic data) exist by the entire solutions and are unique by \eqref{eq:two-sided}.
+Thus the time step is a homeomorphism on the limit set.
+The autonomous case gives a continuous flow there, denoted by \(\Phi_s\) for \(s\in\R\).
+
+In the autonomous case we choose a step \(T>0\) for which the sampled orbit has limit set exactly \(\Omega\). Translate the initial time to zero.
+For each member \(O\) of a countable base of the orbit closure meeting \(\Omega\), and each integer \(j_0\), the set
+\[
+        \bigcup_{j\ge j_0,\ j\ge1}\{T>0:x_{jT}\in O\}
+\]
+is open and dense. Indeed there are arbitrarily large \(t_k\) with \(x_{t_k}\in O\), and any open subinterval of \((0,\infty)\) contains \(t_k/j\) for some large \(k,j\), by choosing \(j\) near \(t_k\) divided by an interior point.
+Baire's theorem gives a step in all these sets.
+
+\step{2}{Projection estimates}
+In both cases write \(G\) for the step map, \(Z\) for the sampled orbit closure and
+\(\Theta(\phi,\psi)=V(t_0,\phi-\psi)\), using \(t_0=0\) for the autonomous flow.
+The estimates for differences give symmetry, nonincrease and finiteness on all limit pairs. The range is finite including the possible value \(\infty\).
+With \(dT\ge D\), equality across \(d\) steps implies equality on the full intervening interval.
+Theorem~\ref{thm:robust}(3) gives \eqref{eq:local-condition}, including local constancy relative to \(Z^2\).
+Lemma~\ref{lem:recurrence} now gives equality under all simultaneous steps.
+Thus for every distinct pair of limit points,
+\begin{equation}\label{eq:inj}
+   |\pi_i^\eta(t_0)(\phi-\psi)|\ge\gamma\norm{\phi-\psi}.
+\end{equation}
+The reverse bound with constant one is immediate.
+For the autonomous equation, the argument of Proposition~\ref{prop:grid} applies with these two evaluations as the projection. In particular the delayed coordinate has a Lipschitz derivative as a function of the projected history by \eqref{eq:two-sided} over length \(r\).
+This gives the claimed planar vector field.
+
+\step{3}{One value in continuous time}
+In the autonomous case simultaneous shifts by any real time preserve the index on distinct pairs, by monotonicity between consecutive steps.
+The compact space \(\Omega\) is connected as a nested intersection of closed connected tails.
+On its distinct pairs \(\Theta\) is symmetric and locally constant.
+For fixed \(u\) suppose \(\Omega\setminus\{u\}\) splits into the nonempty open and closed subsets \(U,V\) where \(\Theta(u,\cdot)\) has one particular value and where it has the other values.
+Both \(U\cup\{u\}\) and \(V\cup\{u\}\) are connected. Otherwise a separated part missing \(u\) would be open and closed in \(\Omega\).
+For \(y\in U,z\in V\), constancy along these two connected sets gives
+\(\Theta(y,z)=\Theta(y,u)=\Theta(u,z)\), a contradiction.
+Symmetry proves the assertion.
+\end{proof}
+
+For state-dependent delays, \eqref{eq:inj} also gives a bi-Lipschitz embedding by the actual nonlinear evaluations
+\[
+                 \phi\longmapsto
+          (\phi^i(0),\phi^{i+1}(-\tau_{i+1}(t_0,\phi)))
+\]
+if \(K_0 k(t_0)<\gamma\).
+Indeed \eqref{eq:separation} holds for the actual argument selected by the first solution. The error when evaluating the other solution at its own delay is at most \(K_0 k(t_0)\norm{\phi-\psi}\).
+For the vector field assertion we use the fixed nominal evaluations.
+
+\subsection{The closure of recurrent points}
+
+A point is recurrent if some positive times tending to infinity return it arbitrarily close to itself.
+For a period map the times are integers. The closure of the recurrent points is the Birkhoff center.
+
+Cheng, Zhang and Zhou \cite[(H1)--(H2), p.~7]{CZZ} study eventually compact semiflows on Banach spaces.
+They assume the existence of a global attractor and uniform eventual strong monotonicity with respect to nested invariant cones \(C^j\).
+Their limit-set dichotomy for pairs of recurrent points \cite[Theorem 4.1, pp.~9--10]{CZZ} leads to a description of the connected components of the center.
+For each component one can choose \(j\) so that \(x-y\in\operatorname{int} C^j\setminus C^{j-1}\) for all distinct \(x,y\) in that component \cite[Theorem A, p.~8]{CZZ}.
+
+Under their additional transversality hypothesis, projection along a fixed closed subspace of codimension \(d\) embeds each component homeomorphically in \(\R^d\) \cite[(H3), p.~7, Theorem B, p.~8]{CZZ}.
+The proof of that theorem \cite[p.~20]{CZZ} checks injectivity for pairs in the same component.
+The application to dissipative bidirectional cyclic ordinary differential equations has \(d=2\) \cite[(6.1) and Theorem 6.1, pp.~21--22]{CZZ}.
+
+Under our comparison hypotheses, the lower bound \eqref{eq:inj} for each fixed nominal projection holds on the entire center, including pairs in different components.
+
+\begin{corollary}\label{cor:center}
+On any compact invariant set of bounded entire solutions as in Theorem~\ref{thm:embedding}, each fixed nominal projection embeds the Birkhoff center bi-Lipschitzly into \(\R^2\).
+Here we use the flow for autonomous equations and the period map at a fixed phase for periodic forcing.
+Distinct pairs within each connected component of the center have a common index.
+In the autonomous case the projected flow on the center is the restriction of a globally Lipschitz planar vector field.
+\end{corollary}
+
+\begin{proof}
+First take two distinct recurrent points \(U,V\).
+For a continuous flow, choose a common sampling step for which both points are recurrent, using the Baire argument of Theorem~\ref{thm:embedding} for the two orbits at once.
+Write \(G\) for this step or the period map.
+The index \(\Theta\) of a difference is finite, nonincreasing and satisfies \eqref{eq:local-condition} on the compact invariant set by the comparison theorem.
+For a recurrent point the full orbit closure equals its forward limit set. In fact, applying any fixed negative iterate to a sequence returning to the point approximates that negative iterate by forward ones.
+If one point lies in the orbit closure of the other, the argument of Step~1 of Lemma~\ref{lem:recurrence} gives constancy under simultaneous iteration.
+Otherwise a drop would contradict Step~3 of that proof with \(F=G\) and \(\Psi=\Theta\). The two points are recurrent for \(F\) and the first is outside the orbit closure of the second, exactly the hypotheses used in \eqref{eq:reset} and the return argument.
+In continuous time monotonicity fills in all intermediate shifts.
+
+Approximate a distinct pair in the center by such recurrent pairs. The index at sufficiently early and late simultaneous shifts of the limiting pair is locally constant, so the values at these shifts agree.
+There can be no intervening drop. Hence \eqref{eq:inj} holds on the center, and the connectedness argument and vector field construction of Theorem~\ref{thm:embedding} apply.
+\end{proof}

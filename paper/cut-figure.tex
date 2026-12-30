@@ -1,0 +1,33 @@
+\begin{figure}
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,font=\small,
+  stored/.style={line width=1.25pt,draw=linkblue},map/.style={->,dashed,line width=.55pt,shorten >=4pt,shorten <=4pt}]
+\foreach \z/\name in {0/{Common cut},7.3/{Aligned cut}}{
+ \begin{scope}[xshift=\z cm]
+ \node[font=\small\bfseries] at (2.7,.95) {\name};
+ \foreach \y/\i in {0/0,-1.16/1,-2.32/2}{
+   \node[left] at (-.05,\y) {$x^\i$};
+   \draw[gray!75,line width=.4pt] (0,\y)--(5.5,\y);
+ }
+ \draw[->,thin] (0,-2.93)--(5.55,-2.93) node[midway,below] {time};
+ \end{scope}
+}
+\foreach \y/\a/\j in {0/2.3/3,-1.16/3.45/1,-2.32/2.65/2}{
+ \draw[stored] (\a,\y)--(5.15,\y);
+ \fill[linkblue] (\a,\y) circle(1.7pt) node[above,black] {$\eta_{\j}(t)$};
+ \fill[linkblue] (5.15,\y) circle(1.7pt) node[above,black] {$t$};
+}
+\draw[map] (5.15,0) to[out=-100,in=12] (3.45,-1.16);
+\draw[map] (5.15,-1.16) to[out=-100,in=12] (2.65,-2.32);
+\begin{scope}[xshift=7.3cm]
+ \draw[stored] (.45,0)--(5.15,0);
+ \fill[linkblue] (.45,0) circle(1.7pt) node[above,black] {$H(t)$};
+ \fill[linkblue] (5.15,0) circle(1.7pt) node[above,black] {$t$};
+ \fill[linkblue] (3.45,-1.16) circle(1.9pt) node[above left,black] {$F_1(t)$};
+ \fill[linkblue] (1.55,-2.32) circle(1.9pt) node[above left,black] {$F_2(t)$};
+ \draw[map] (5.15,0) to[out=-100,in=12] (3.45,-1.16);
+ \draw[map] (3.45,-1.16) to[out=-100,in=12] (1.55,-2.32);
+\end{scope}
+\end{tikzpicture}
+\caption{Common and aligned observation times for \(m=3\).}\label{fig:cuts}
+\end{figure}

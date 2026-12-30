@@ -1,0 +1,142 @@
+\section{Obstructions from a delayed link with reverse feedback}\label{sec:neg}
+
+A bounded entire solution with nonzero histories and adjacent zeros at unbounded positive times contradicts \ref{v:mono}--\ref{v:drop}. Indeed we can select infinitely many disjoint intervals of length \(D\) ending at these times.
+The contradiction uses only finiteness on this solution and a lower bound on the integer values.
+We first keep the clocks fixed, then keep the coefficients and delays constant.
+
+\input{prescribed}
+
+The obstruction can also occur with analytic clocks that admit no simultaneous conjugacy to translations.
+The next example has uniform Lipschitz bounds even for mixed compositions of the clocks.
+
+\begin{example}\label{ex:analytic}
+For \(m\ge3\) or \(\delta=-1\), let
+\begin{gather*}
+ \eta_j(t)=t-\pi-\alpha_j\ee^{-t^2}\sin t,\\
+ x^0(t)=1-\cos t,\quad x^1(t)=-\sin t,\quad
+ x^i(t)=-2+\cos(t+i)\quad(2\le i\le N)
+\end{gather*}
+with distinct sufficiently small \(\alpha_j>0\).
+All clocks have derivatives close to one and lags at least \(2\).
+The logarithms of the derivatives are bounded in modulus by
+\(C(1+|t|)\ee^{-t^2}\).
+The sum of this bound along any successive evaluations is uniformly finite by the gap of \(2\).
+Two different clocks do not commute, as the two orders of composition have derivatives
+\((1+\alpha_j\ee^{-\pi^2})(1-\alpha_k)\) and
+\((1+\alpha_k\ee^{-\pi^2})(1-\alpha_j)\) at \(0\).
+
+Use \(a_0=a_1=0\) and
+\[
+ b_0(t)=\frac{\sin t}{\sin(t-\alpha_1\ee^{-t^2}\sin t)}.
+\]
+For \(m\ge3\) take \(c_1=1,\ b_1=-1/(x^2\circ\eta_2)\), with the remaining rows solved for the diagonal after setting the incoming magnitudes to one.
+For \(m=2,\ \delta=-1\) take
+\(c_1=1/2,\ b_1(t)=(1+\cos t)/(2(1-\cos\eta_2(t)))\).
+The quotients extend analytically across their zeros and stay between positive constants. Indeed \(t\mapsto t-\alpha_j\ee^{-t^2}\sin t\) fixes \(\pi\Z\) with derivative uniformly close to one, and one can use half angles in \(b_1\).
+Substitution verifies \eqref{eq:lin}, with adjacent zeros in row \(0\) at \(2\pi\Z\).
+\end{example}
+
+\input{fixed-modes}
+
+\subsection{Two frequencies compatible with a small-delay rescaling}
+
+The prescribed-delay construction has no common bound on its coefficients as the delays shrink.
+To see what can fail under fixed bounds, we first tune two delays with all diagonal coefficients zero.
+
+\begin{lemma}\label{lem:modes}
+For either sign and every \(m\ge2\) the following construction works for all sufficiently large multiples \(k\) of \(3\).
+Take \(a_i=0,\ b_i=1\) for \(i<N\), \(b_N=B,\ c_1=A\), and \(c_j=\mu\) for \(2\le j\le N\).
+Let \(d_1=d,\ d_j=(D-d)/(m-1)\) for \(2\le j\le m\).
+For \((s,q,\mu)\) near \((0,1+1/k,0)\) there are smooth choices of \(A,B>0\), \(D>d>0\), such that \eqref{eq:lin} has complex exponential solutions with exponents
+\(-s+\ii\) and \(-s+\ii q\), both with first amplitude equal to one.
+\end{lemma}
+
+\begin{proof}
+Substitute \(x(t)=w\ee^{zt}\) in \eqref{eq:lin}. At \(\mu=0\) the characteristic determinant divided by \(z^{m-2}\), for \(z\ne0\), is
+\begin{equation}\label{eq:char}
+            z^2-A\ee^{-zd}-\delta B z^{2-m}\ee^{-zD}.
+\end{equation}
+Indeed the only nontrivial cycles in the determinant use the first two rows or the whole cycle, with both terms included also when \(m=2\).
+
+Put \(\alpha=2\pi/3,\ \omega=4\pi/3,\ d=k\alpha+u,\ D=k\omega+v\).
+At \(s=\mu=0,\ q=1+1/k\), the equations for the two roots become
+\begin{equation}\label{eq:ift}
+\begin{aligned}
+ A\ee^{-\ii u}+\delta B\ii^{2-m}\ee^{-\ii v} &=-1,\\
+ \ee^{-\ii\alpha}A\ee^{-\ii(1+h)u}
+  +\ee^{-\ii\omega}\delta B(\ii(1+h))^{2-m}\ee^{-\ii(1+h)v}
+  &=-(1+h)^2 ,
+\end{aligned}
+\end{equation}
+where \(h=1/k\).
+We treat \eqref{eq:ift} as a smooth system in real \(h\) near zero.
+At \(h=0\) the two terms of the first equation are \(X=\ee^{-\ii\alpha}\) and \(Y=\ee^{-\ii\omega}\), respectively. These solve both equations and the complex coefficient matrix in \(X,Y\) is nonsingular.
+Since \(X,Y\ne0\), the real Jacobian in \(A,B,u,v\) is nonsingular by polar coordinates.
+The implicit function theorem gives solutions with nonsingular Jacobian for small \(h\). At \(h=1/k\) with \(k\) as stated, \(D>d>0\).
+
+Fix such a \(k\) and use the full determinant at \(-s+\ii,-s+\ii q\).
+A second application of the implicit function theorem gives the asserted dependence on the three parameters.
+If \(w^0=0\), successive rows give \(w^1=\cdots=w^N=0\), so the normalization is possible.
+\end{proof}
+
+The two modes with common decay rate give a different obstruction from that in Theorem~\ref{thm:graph}. It concerns indices required to be finite even on rapidly decaying solutions.
+
+\begin{theorem}\label{thm:torus}
+In every dimension \(m\ge2\) and for either sign there is a sequence of autonomous linear systems with all delays positive and tending to zero and common bounds \eqref{eq:coeff}, including a common positive lower bound for every \(c_j,\ j\ge1\).
+Each system has a nontrivial real analytic exponentially decaying solution on \(t\ge0\), extending analytically to \(\R\), with adjacent zeros at arbitrarily large times.
+\end{theorem}
+
+\begin{proof}
+In Lemma~\ref{lem:modes} we take \(q=1+1/k\) and fix a sufficiently small \(s>0\). The two oscillatory factors have common period \(T=2\pi k\).
+For large integers \(n\) set \(S=\ee^{sTn},\ \mu=S^{-2}\), and take the corresponding solution \(y\) with
+\(y^0(t)=\ee^{-st}(\cos t-\cos(qt))\).
+Thus \(y(t-Tn)=S y(t)\).
+Define integers
+\[
+ e_1=2,\qquad e_m=m-2,\qquad e_j=0\quad(1<j<m),
+ \qquad p_0'=0,\quad p_j'=j-2\quad(1\le j\le N).
+\]
+Here \(p_j'\) are scaling exponents. With the cyclic convention \(p_m'=p_0'\), set
+\[
+       x^j(t)=S^{p_j'}y^j(St),\qquad \widetilde d_j=(d_j+e_jTn)/S .
+\]
+The multiplier on \(b_i\) in the rescaled equation is
+\(S^{1+p_i'-p_{i+1}'-e_{i+1}}=1\).
+The multiplier on \(c_1\) is one and on every other \(c_j\) it is \(S^2\).
+Hence the new reverse coefficients are \(A,1,\ldots,1\).
+The numbers \(A,B\) converge to positive limits and \(\widetilde d_j\to0\).
+The required zeros occur at the positive multiples of \(T/S\).
+\end{proof}
+
+Theorem~\ref{thm:torus} implies that the value \(\infty\) in Theorem~\ref{thm:robust} cannot in general be discarded even on analytic histories. Finiteness at any point of such a forward solution would contradict \ref{v:mono} and \ref{v:drop}.
+
+The periodic solutions in Theorem~\ref{thm:fixed} also give analytic variable clocks for the remaining two-dimensional sign and, in fact, for every case.
+The following perturbation keeps the solution exactly fixed.
+
+\begin{corollary}\label{cor:noncommuting}
+For every \(m\ge2\) and both signs there are analytic coefficients and analytic, pairwise noncommuting clocks with delays bounded above and away from zero such that \ref{v:mono}--\ref{v:drop} fail together.
+All forward and reverse coefficients have positive magnitudes bounded away from zero, and all finite compositions of the clocks have a common bi-Lipschitz bound.
+\end{corollary}
+
+\begin{proof}
+In Theorem~\ref{thm:fixed}(1) take all internal reverse links present and all delays positive.
+Use the difference \(x\) of the real parts of the normalized modes, so \(x^0=\dot x^0=0\) at the common periods.
+For \(y_j(t)=x^j(t-d_j)\) set
+\[
+           \eta_j(t)=t-d_j+\alpha_j\ee^{-t^2}y_j(t)
+\]
+with small positive \(\alpha_j\).
+Then \(x^j(\eta_j(t))=y_j(t)D_j(t)\), where
+\[
+ D_j(t)=1+\alpha_j\ee^{-t^2}
+      \int_0^1 (x^j)'(t-d_j+v\alpha_j\ee^{-t^2}y_j(t))\dif v .
+\]
+The analytic factors are uniformly close to one, so we may divide \(b_{j-1}\) by \(D_j(t)\).
+If any \(y_j\) is identically zero, use \(1\) in the clock perturbation and keep \(b_{j-1}\) unchanged.
+Thus the solution is preserved, and so are the zeros of its delayed inputs.
+The logarithmic derivative bound in Example~\ref{ex:analytic} holds with a possibly different constant and positive lower delay, giving the assertion about compositions.
+
+Every nonzero perturbation chosen in this way fails to commute with every nonzero translation, since the perturbation tends to zero at infinity and cannot be periodic.
+Having fixed the earlier clocks, choose the next \(\alpha_j>0\) so small that its clock still fails to commute with each earlier one, by continuity at one point of inequality for each pair.
+This completes the construction.
+\end{proof}

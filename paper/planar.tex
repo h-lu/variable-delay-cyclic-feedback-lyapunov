@@ -1,0 +1,190 @@
+\section{The Poincar\'e--Bendixson alternative}\label{sec:plane}
+
+The planar flow in Theorem~\ref{thm:embedding} describes trajectories \emph{in} the limit set.
+The original projected trajectory need not follow its vector field.
+Following the geometric approach of Mallet-Paret and Sell \cite[\S\S5--6]{MPS2}, we use the index once more to exclude intersections of the late projected trajectory with certain arcs of the limit set.
+
+Fix the autonomous assumptions of Theorem~\ref{thm:embedding}, a nominal projection \(\pi=\pi_i^\eta\), the planar image \(K=\pi\Omega\), and the extended Lipschitz vector field \(g\) from that theorem.
+Write \(u(t)=\pi x_t\).
+Then
+\begin{equation}\label{eq:asymp}
+                      |u'(t)-g(u(t))|\longrightarrow0 .
+\end{equation}
+Indeed, along any sequence \(t_n\to\infty\) we can pass to translates converging on compact intervals to an entire limit trajectory. The state derivatives also converge on compact intervals by continuity of the equation.
+The two derivatives sampled at fixed offsets therefore converge to \(g(\pi\phi)\) when the limiting history at time zero is \(\phi\).
+This proves \eqref{eq:asymp} by subsequences.
+
+At any nonstationary point of \(K\) take a short straight closed segment through the point, with the point in its relative interior, and choose coordinates so that the segment is horizontal and the vertical component of \(g\) is strictly positive throughout it.
+By \eqref{eq:asymp} all intersections of the late tail \(u\) with this segment cross upwards.
+We record the planar observations we need.
+
+\begin{lemma}\label{lem:hits}
+An injective complete orbit of \(g\) meets such a segment in strictly monotone order of horizontal coordinates. No point on it is in its own alpha- or omega-limit set.
+A nonstationary periodic orbit meets the segment in at most one point.
+\end{lemma}
+
+\begin{proof}
+Take two consecutive distinct hits \(p,q\) of an injective orbit. They are isolated in time by transversality.
+The arc between them and the chord \([p,q]\) form a Jordan curve.
+The two components of its complement are the upper and lower sides locally along the open chord, by the Jordan curve theorem.
+Just before \(p\) the orbit lies on the lower side. Indeed near \(p\) the arc departs upwards and the lower half-disc is free of the curve.
+The part of the horizontal segment extending beyond \(p\) away from \(q\), if present, lies on this same side, since the arc has no other intersection with the segment.
+At \(q\) the arc arrives from below, so just after \(q\) the orbit is on the upper side, as is the extension beyond \(q\) away from \(p\).
+
+The later orbit cannot intersect the arc and can cross the open chord only from the lower to the upper side.
+Thus all its later hits are beyond \(q\). The earlier orbit is confined to the lower side by the same reasoning in reverse time.
+This proves the ordering.
+At a putative return to a point on the orbit, use a short transversal through that point. Returns arbitrarily close give hits arbitrarily close by continuous dependence, since the orbit crosses the segment at the point. The order just proved excludes this in either time direction.
+For a periodic orbit use a single least period, on which the curve is simple apart from its endpoints by uniqueness. If there were two distinct consecutive hits, the complementary arc from \(q\) back to \(p\) would have to pass from the upper to the lower side without intersecting the first arc. This is impossible.
+\end{proof}
+
+In particular, in \(\Omega\) a nonstationary point not on a periodic orbit is distinct from every point of its own two limit sets. We use this distinction to bracket an alleged intersection by comparisons at two widely separated times.
+
+\begin{lemma}\label{lem:avoid}
+The tail \(u(t)\) eventually avoids the projection of each of the following sets, with the starting time allowed to depend on the set.
+\begin{enumerate}
+\item A proper compact invariant subset of \(\Omega\).
+\item A compact arc \(\{\Phi_s X:s\in[a,b]\}\) of a nonstationary nonperiodic orbit in \(\Omega\).
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Suppose \(u(t_n)=\pi Y_n\) at unbounded times with \(Y_n\) in the specified set.
+In (1) choose \(X\) outside that subset in \(\Omega\). In (2) use the point \(X\) defining the arc.
+In both cases, by passing to a subsequence we can find
+\[
+ a_n<t_n<b_n,\qquad a_n,\ t_n-a_n,\ b_n-t_n\to\infty,\qquad
+                     x_{a_n},x_{b_n}\to X .
+\]
+Indeed, since \(X\in\Omega\), we can choose a late visit near \(X\), a much later intersection from the given sequence and then another visit near \(X\).
+We compare \(x_v\) with \(\Phi_{v-t_n}Y_n\) for \(a_n\le v\le b_n\).
+
+\partpf{1}
+The comparator at either endpoint stays in the given compact invariant subset. Along a subsequence both endpoint comparators converge to points different from \(X\).
+
+\partpf{2}
+Write \(Y_n=\Phi_{s_n}X\) with \(s_n\in[a,b]\).
+The two endpoint comparators have subsequential limits in \(\alpha(X)\) and \(\omega(X)\), respectively.
+These limits differ from \(X\) by Lemma~\ref{lem:hits} and the embedding.
+
+In both cases Theorem~\ref{thm:embedding} gives the same finite value on the two limiting pairs.
+This value persists for the actual endpoint pairs for large \(n\), by ambient local constancy from Theorem~\ref{thm:robust}(3) on the limiting pairs.
+The index of the difference is therefore constant on \([a_n,b_n]\).
+The difference is nonzero at \(a_n\) and hence also at \(t_n\) by Theorem~\ref{thm:robust}(2), applied over the finite intervening length.
+Now \eqref{eq:separation} at \(t_n\) contradicts \(u(t_n)=\pi Y_n\).
+\end{proof}
+
+We can now classify the limit set, including the possibility of a continuum of equilibria.
+
+\begin{theorem}\label{thm:PB}
+For the autonomous equation under the assumptions of Theorem~\ref{thm:embedding}, exactly one of the following holds.
+\begin{enumerate}
+\item \(\Omega\) is one nonstationary periodic orbit.
+\item For every \(X\in\Omega\), both \(\alpha(X)\) and \(\omega(X)\) consist entirely of equilibria.
+\end{enumerate}
+In particular, an omega-limit set without equilibria is a periodic orbit. In the second case, if the equilibria in \(\Omega\) are isolated, every nonstationary orbit there converges to an equilibrium in each time direction.
+\end{theorem}
+
+\begin{proof}
+We first exclude multiple hits by a nonperiodic orbit, then exclude a periodic orbit as a proper subset.
+
+\step{1}{Nonperiodic orbits}
+Suppose the projection of a nonstationary nonperiodic orbit in \(\Omega\) has two consecutive hits \(p,q\) on a transversal as in Lemma~\ref{lem:hits}.
+Use the same Jordan curve.
+The points on the orbit just before \(p\) and just after \(q\) belong to \(K\) and lie in opposite components of the complement.
+Since \(K\) is the set of limit points of \(u(t)\), the tail must visit both components arbitrarily late.
+But it eventually misses the compact orbit arc by Lemma~\ref{lem:avoid}(2), and it can cross the chord only upwards by \eqref{eq:asymp}.
+It cannot pass from the upper side to the lower side, a contradiction.
+If either limit set of this orbit contained a nonstationary point, a transversal through that point would be crossed infinitely often. Indeed the orbit through that point crosses the transversal, so nearby initial points also give crossings in a fixed short interval around time zero by continuity of the flow.
+Thus both limit sets consist of equilibria.
+
+\step{2}{Periodic orbits}
+Suppose a periodic orbit \(P\) is a proper subset of \(\Omega\).
+By connectedness, points outside \(P\) accumulate at some point of \(P\).
+Take a short transversal through its projection.
+Trajectories from sufficiently near points have two hits near that crossing one period apart, by continuous dependence and transversality. Hence by Step~1 these nearby points lie on periodic orbits.
+By Lemma~\ref{lem:hits}, each such orbit has only one intersection point on the segment.
+There are infinitely many distinct periodic orbits meeting the segment, since finitely many compact orbits disjoint from \(P\) cannot accumulate on \(P\).
+Choose three of the intersection points in order. The middle periodic curve separates the other two points by the Jordan curve theorem and transversality, as it meets the segment only once.
+By Lemma~\ref{lem:avoid}(1) the tail eventually misses that curve.
+It cannot accumulate on both sides, a contradiction.
+
+The alternatives are disjoint. Each alpha- and omega-limit set in the compact flow is nonempty and connected. If it consists of isolated equilibria it is therefore a singleton, which gives convergence.
+\end{proof}
+
+\subsection{A local consequence of the spectral test}
+
+In the proofs of Theorem~\ref{thm:embedding}, Corollary~\ref{cor:center} and Theorem~\ref{thm:PB}, the comparison of differences uses only nonincrease, finiteness with a common finite range on bounded entire differences, the two bounds \eqref{eq:two-sided}, and local constancy and separation after a plateau.
+All these properties are available also from Theorem~\ref{thm:individual}(2).
+This gives a local result in which the reverse derivatives need not be small.
+
+\begin{corollary}\label{cor:local}
+Let the equation \eqref{eq:source} be autonomous or \(T\)-periodic, with continuous right sides and state derivatives, and with zero a solution.
+Take continuous delays \(\tau_j(t,\phi)\in[0,r]\) of the same time dependence, uniformly Lipschitz in \(\phi\) near zero.
+Evaluate the partial derivatives of the rows at zero and use the nominal delays \(d_j(t)=\tau_j(t,0)\).
+Suppose the resulting periodic linear equation satisfies \eqref{eq:coeff} and \eqref{eq:spectraltest} for its generalized eigenspaces.
+Then for every forward solution eventually confined to a sufficiently small box about zero, the conclusions of Theorem~\ref{thm:embedding} and, in the autonomous case, Theorem~\ref{thm:PB} hold.
+Corollary~\ref{cor:center} holds on compact invariant sets of entire solutions in the same box.
+\end{corollary}
+
+\begin{proof}
+If the box has radius \(h\), the derivative bound on a sufficiently late tail is \(O(h)\) by the mean value theorem and the zero solution.
+For two such solutions take the actual arguments from the first as in Section~\ref{sec:app}.
+They differ from the nominal arguments by \(O(h)\).
+The error due to the two solutions having different arguments is bounded by \(O(h)\norm{x_t-y_t}\) by the Lipschitz assumption and the derivative bound on the second solution.
+In the mean value formula the state derivatives differ from their values at zero by \(o(1)\), uniformly in the phase.
+Thus the differences satisfy \eqref{eq:spectralpert} for arbitrarily small \(\nu\) by taking \(h\) small.
+Now apply Theorem~\ref{thm:individual}(2) throughout the comparison and planar arguments. In particular \eqref{eq:globalbound} and the inverse bound give the projected vector field as in Step~2 of Theorem~\ref{thm:embedding}.
+\end{proof}
+
+\subsection{Perturbations of a scalar feedback equation}
+
+For small \(C^1\) perturbations of the nonlinearities in monotone scalar delay equations, Tere\v{s}\v{c}\'ak \cite[\S8, p.~66, before (8.2)]{Ter} suggested planar embeddings of period-map limit sets in the periodically forced case and a Poincar\'e--Bendixson theorem in the autonomous case.
+Under the comparison bounds below, the argument for several components gives both conclusions. The two scalar observations are the ends of the same interval.
+
+\begin{corollary}\label{cor:scalar}
+Theorems~\ref{thm:robust} and~\ref{thm:splitting} hold for \(m=1\) with \(a\le t-\eta_1(t)\le r\), the common modulus assumption on \(\eta_1,\eta_1^{-1}\), and no predecessor.
+In particular consider
+\[
+ \dot x(t)=f(t,x(t),x(t-\tau(t,x_t)))+g(t,x_t)
+\]
+with the autonomous or periodic assumptions of Section~\ref{sec:app},
+\(|\partial_2 f|\le M,\ \beta\le\delta\partial_3 f\le M\) and \eqref{eq:nllag}--\eqref{eq:additive}.
+For sufficiently small \(\nu\) in \eqref{eq:small}, the conclusions of Theorems~\ref{thm:embedding} and~\ref{thm:PB} and Corollary~\ref{cor:center} hold in their respective settings with
+\(\pi^\eta(t)\phi=(\phi(0),\phi(-d_1(t)))\).
+\end{corollary}
+
+\begin{proof}
+Put \(h=\eta_1\).
+For the exact equation
+\(\dot x=a_0x+\delta b_0(x\circ h)\)
+use the count on \([h(t),t]\).
+In Proposition~\ref{prop:move} the new endpoint is a nonnegative combination of the old endpoint and the signed first value of the next copy, precisely the update in \eqref{eq:euler}.
+Lemma~\ref{lem:noext} applies since a zero interval \([h(t),t]\) extends to its left by the scalar equation near \(t\).
+
+We verify Theorem~\ref{thm:regular} in this setting.
+Suppose the active interval \([h(s),s]\) is nonzero, has finite count and both its endpoints are zeros.
+Take a longest sequence of \(k\) nonzero alternating samples there, of signs \(\sigma_1,\ldots,\sigma_k\).
+Then \(W(s)\) is either \(k-1\) or \(k\).
+After removing the diagonal by an integrating factor, use increments from \(h(s)\) through these samples to \(s\).
+The signs of the corresponding integrals give \(k+1\) alternating samples in \((h^2(s),h(s))\) with signs
+\[
+                 \delta\sigma_1,\ldots,\delta\sigma_k,-\delta\sigma_k.
+\]
+If \(x(h^2(s))=0\), a second application gives \(k+2\) alternating samples on the preceding interval, hence \(W(h^2(s))>W(s)\).
+Otherwise \(x\) crosses at \(h(s)\) and has sign \(\sigma_1\) immediately to its right by maximality.
+If \(W(h(s))=W(s)\), we must have \(W(s)=k\), hence \(\sigma_k=-\delta\sigma_1\).
+The last of the \(k+1\) samples then has sign \(\sigma_1\), whereas \(x\) has sign \(-\sigma_1\) immediately to the left of \(h(s)\).
+This gives another sample, a contradiction.
+
+The strict drop within \(2r\) excludes such endpoint zeros for \(s\in[t-r,t]\) on the plateau of Theorem~\ref{thm:regular}.
+Each zero on \([h(t),t]\) thus has a nonzero input and crosses in its direction.
+If \(x(h(t))=0\), the sign immediately to its right must be opposite to that of \(\delta x(t)\), since otherwise the left sign at a slightly earlier cut would add two changes.
+This proves both regularity assertions.
+
+Lemma~\ref{lem:LU} now uses only the scalar integrating factor.
+The arguments of Theorem~\ref{thm:finite} and Proposition~\ref{prop:inverse} use \(F_0=\mathrm{id},\ H=h\) and one integration per circuit.
+In Section~\ref{sec:robust} the predecessor estimate disappears from \eqref{eq:adverse}, and the remaining arguments are unchanged.
+In Section~\ref{sec:linear} one interval of length at least \(a\) suffices for the \(p+1\) independent functions and moments.
+This gives both linear and comparison results, so the proofs in Sections~\ref{sec:app} and~\ref{sec:plane} apply to the stated pair of observations.
+\end{proof}

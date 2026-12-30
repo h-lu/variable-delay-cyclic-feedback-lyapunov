@@ -1,0 +1,493 @@
+\section{A sharp delay bound for constant equations}\label{sec:boundary}
+
+The planar result used finitely many levels of the index on differences of bounded trajectories.
+A different question is whether small reverse coefficients preserve the whole infinite sequence of spectral gaps in \eqref{eq:float}.
+For constant linear equations we can answer this question and at the same time decide when a functional can be guaranteed to be finite on \emph{all} histories.
+
+Fix \(m,\delta,r,M,\beta\) as in \eqref{eq:coeff} with \(\beta\le M\), and fix the constant delays \(0\le d_j\le r\), with at least one positive delay.
+Let \(J\subset\{1,\ldots,N\}\) be the allowed reverse links as in Theorem~\ref{thm:graph}.
+Write \(D_0=\sum_{j=1}^m d_j\).
+The condition on these links is
+\begin{equation}\label{eq:mean}
+  \frac{d_j}{D_0}\in [0,1/m]\cup S_{m,\delta}\quad(j\in J),\qquad
+  S_{m,\delta}=
+   \begin{cases}
+      \{1\},&m=2\ \text{or }(m,\delta)=(3,-1),\\
+      \{1/2\},&(m,\delta)=(4,-1),\\
+      \varnothing,&\text{otherwise}.
+   \end{cases}
+\end{equation}
+We keep the forward and diagonal bounds fixed as the reverse coefficients tend to zero.
+
+\begin{mainthm}\label{thm:mean}
+If \eqref{eq:mean} holds, there exists \(\epsilon>0\) such that every constant equation \eqref{eq:lin} of this pattern satisfying \eqref{eq:coeff} and \(c_j\le\epsilon\) has both properties below.
+\begin{enumerate}
+\item For every \(T>0\), the time-\(T\) map has infinitely many nonzero multipliers and all the strict gaps \eqref{eq:float}.
+\item The equation admits a time-independent lower semicontinuous \(V:\X\to\Pset\) satisfying \ref{v:mono} and \ref{v:drop}. It is homogeneous and finite on every history.
+It is locally constant at nonzero ends of plateaux of a fixed length and satisfies \eqref{eq:allmargin}.
+\end{enumerate}
+If \eqref{eq:mean} fails, there is a sequence of constant equations with the same delays and bounds, with \(c_j>0\) on \(J\) tending to zero, for which both assertions fail.
+Each equation has at least three distinct characteristic roots with a common real part, which tends to \(-\infty\) along the sequence.
+If \(d_m>0\) we obtain two nonreal conjugate pairs.
+Each equation also has a real analytic, exponentially decaying solution on \([0,\infty)\) with recurrent adjacent zeros, extending analytically to \(\R\).
+Consequently even a time-dependent index satisfying \ref{v:mono} and \ref{v:drop} must be infinite on this solution.
+\end{mainthm}
+
+This distinguishes two finiteness requirements.
+Theorem~\ref{thm:robust} applies for all sufficiently small reverse coefficients for \emph{every} fixed delay vector considered here, with a prescribed bound on the rate of growth in the past.
+The stronger finiteness assertion in Theorem~\ref{thm:mean}(2) uses a functional depending on the individual equation.
+
+\subsection{The characteristic determinant and the high frequencies}
+
+Use \(D_0\) as the unit of time throughout the proof, so \(\sum d_j=1\).
+The coefficient bounds acquire the factor \(D_0\), which we absorb in the notation, enlarging the upper bound to at least one if necessary.
+For the characteristic matrix \(\Delta(z)\) obtained by substituting \(w\ee^{zt}\) put
+\[
+     \chi(z)=\det\Delta(z),\qquad P(z)=\prod_{i=0}^N(z-a_i),\qquad
+     B=\prod_{i=0}^N b_i .
+\]
+For \(z\ne a_i\) we have
+\begin{equation}\label{eq:matching}
+\begin{aligned}
+ \chi(z)&=P(z)F(z)-\delta B\ee^{-z},\\
+ F(z)&=\sum_S\ \prod_{j\in S}
+     \frac{-c_j b_{j-1}\ee^{-d_j z}}{(z-a_{j-1})(z-a_j)} .
+\end{aligned}
+\end{equation}
+Here \(S\subset J\) ranges over sets with no two indices consecutive, including the empty set with product one.
+Indeed a nonidentity permutation contributing to the determinant either uses the full directed circuit or consists of disjoint adjacent transpositions. For \(m=2\) expanding the two terms in the common entry gives the same formula.
+
+Localization of large zeros of exponential polynomials in logarithmic strips is classical, see \cite[\S2]{VdP}.
+Here we need to distinguish roots \emph{within} a strip.
+The real parts of successive high roots of the unidirectional equation differ by order \(1/|\Im z|\).
+The bound \(d_j\le 1/m\) will keep the correction from a small reverse coefficient within this scale.
+
+\begin{lemma}\label{lem:high}
+Suppose \eqref{eq:mean} holds. For all sufficiently small \(\epsilon>0\), the roots outside a fixed disk occur in simple nonreal conjugate pairs, with distinct real parts for different pairs outside the disk.
+On each corresponding real two-dimensional space of modes all the projections \(\pi_i^\eta\) are injective.
+The disk and the smallness bound can be chosen uniformly.
+\end{lemma}
+
+\begin{proof}
+In this proof all estimates are uniform in the coefficient bounds and the fixed delays, for \(0\le c_j\le\epsilon\le1\).
+We first treat the delays at most \(1/m\) and the exceptional half delays in dimension four. For these cases we locate the large roots in one strip, separate them and check the projections. The case of a single allowed link carrying the full delay is treated in Step~5.
+
+\step{1}{A logarithmic strip}
+When \(m=4,\ \delta=-1\) and both 1 and 3 are allowed links of delay \(1/2\), write
+\[
+              B_*=B+c_1 b_0 c_3 b_2 .
+\]
+In this case combine the term for the matching \(\{1,3\}\) in \eqref{eq:matching} with the closing term and denote the remaining sum by \(F_*\).
+In all other cases put \(B_*=B,\ F_*=F\).
+Thus \(\chi=PF_*-\delta B_*\ee^{-z}\).
+Put \(s=|z|\) and \(X=\ee^{-\Re z}/s^m\).
+At a large root,
+\[
+             B_* X\le C(1+X^{3/4}) .
+\]
+Indeed the \(j\)-th factor in \eqref{eq:matching} has modulus at most
+\(C\epsilon s^{m d_j-2}X^{d_j}\).
+For the terms with \(d_j\le1/m\) the exponent of \(s\) is at most \(-1\) and the total lag in any product of these terms is at most \(1/2\).
+In dimension four, any product remaining in \(F_*\) contains at most one half-delay factor. Its exponent of \(s\) is zero and the total lag in any remaining product is at most \(3/4\).
+Since \(|P(z)|/s^m\) is bounded, this proves the inequality.
+As \(B_*\) is bounded away from zero, \(X\) is bounded. Now \(F_*(z)=1+O(\epsilon)\), so \(X\) is bounded below by a positive constant for small \(\epsilon\).
+Thus \(\Re z=-m\log s+O(1)\). By conjugacy it suffices to work in the upper half-plane.
+
+\step{2}{All allowed delays at most \(1/m\)}
+Take \(\varphi=0\) for \(\delta=1\), \(\varphi=\pi\) for \(\delta=-1\).
+On the strip of Step 1, \(F=1+O(\epsilon/s)\).
+Taking principal logarithms term by term gives
+\begin{equation}\label{eq:logroot}
+       z+\sum_i\log(z-a_i)+\log F(z)=\log B+\ii(\varphi+2\pi n).
+\end{equation}
+Write \(y_n=\varphi+2\pi n-m\pi/2\).
+Every large upper root satisfies, with \(y=y_n\),
+\begin{equation}\label{eq:highexp}
+ \Im z=y+O(\log y/y),\qquad
+ \Re z=\log B-m\log y+
+              O\big(\epsilon/y+(\log y)^2/y^2\big).
+\end{equation}
+Indeed \(\arg(z-a_i)=\pi/2+O(\log s/s)\), giving the first estimate with \(y\sim s\).
+Then \(\log|z-a_i|=\log y+O((\log y)^2/y^2)\), giving the second.
+
+There is exactly one root, counted with multiplicity, in the disk of radius \(1/2\) about \(z_n^*=\log B-m\log y_n+\ii y_n\) for every sufficiently large \(n\).
+On this disk \(X\) is bounded and the left side of \eqref{eq:logroot} minus its right side is \(z-z_n^*+o(1)\) uniformly.
+Rouch\'e's theorem applies, and \eqref{eq:highexp} excludes any other large roots.
+The main terms of successive real parts differ by \(m\log(1+2\pi/y)\).
+Choosing \(\epsilon\) sufficiently small and the lower frequency cutoff sufficiently large gives strict decrease.
+
+\step{3}{The half delay in dimension four}
+Let \(m=4,\ \delta=-1\), and suppose \(J_*=\{j\in J:d_j=1/2\}\ne\varnothing\).
+Put \(K_j=c_j b_{j-1},\ K=\sum_{j\in J_*} K_j\) and \(Y=z^2\ee^{z/2}\).
+After multiplication by \(\ee^z\), the equation \(\chi(z)=0\) becomes
+\begin{equation}\label{eq:quad}
+                Y^2 R_0(z)-K Y R_1(z)+B_*=0 .
+\end{equation}
+Group the products in \(F_*\) according to whether they contain a half delay.
+Those without one give \(R_0\) after multiplication by \(P(z)/z^4\).
+In the others, factor out \(-K_j\ee^{-z/2}\) symbolically for the unique \(j\in J_*\) present and multiply the remaining expression by \(P(z)/z^2\).
+Sum these expressions with weights \(\theta_j=K_j/K\) to obtain \(R_1\), using any probability weights if \(K=0\).
+Since all remaining delays on allowed links are at most \(1/4\), on the strip of Step~1 we have
+\[
+ R_0=\prod_i(1-a_i/z)+O(\epsilon/s),\qquad
+ R_1=\sum_{j\in J_*}\theta_j
+       \prod_{i\notin\{j-1,j\}}(1-a_i/z)+O(\epsilon/s).
+\]
+These estimates also hold on bounded-radius disks about any of the approximate roots below, by the same bound on \(X\).
+
+The two branches \(Y=\rho_\pm(z)\) are holomorphic there near
+\[
+        \rho_\pm^0=(K\pm\ii\sqrt{4B_*-K^2})/2=\sqrt{B_*}\,\ee^{\pm\ii\theta}.
+\]
+They satisfy
+\begin{equation}\label{eq:branch}
+ \log\rho_\pm(z)=\log\rho_\pm^0
+          -\frac12\sum_i\log(1-a_i/z)+O(\epsilon/s).
+\end{equation}
+To verify this, view the logarithm of the quadratic root as a smooth function of \(R_0,R_1,K\) near \(1,1,0\).
+The bounds on \(B_*\) allow uniform derivative bounds there.
+At \(K=0\) the difference of its values at \((R_0,R_1)\) and \((1,1)\) is \(-\frac12\log R_0\).
+Changing \(K\) changes that difference by \(O(K(|R_0-1|+|R_1-1|))\), by bounded mixed derivatives. This gives \eqref{eq:branch}.
+
+Use the equations
+\[
+              z/2+2\log z=\log \rho_\pm(z)+2\pi\ii n .
+\]
+The real part of each \(\log(1-a_i/z)\) is \(O(\log s/s^2)\).
+As in Step~2 we obtain \eqref{eq:highexp} with \(B_*\) in place of \(B\) and \(y=4\pi n-2\pi\pm2\theta\).
+For each such large \(y\) there is one simple root. Indeed on the circle of radius \(1/2\) about \(z^*=\log B_*-4\log y+\ii y\) the logarithmic equation has difference \((z-z^*)/2+o(1)\).
+The two progressions of \(y\)'s together have consecutive spacings at least \(\pi\) for small \(K\), since \(\theta\) is close to \(\pi/2\).
+The real parts therefore decrease strictly in their combined order.
+
+\step{4}{The two evaluations}
+Normalize the mode by \(w^0=1\).
+In order of increasing \(i\), define
+\[
+ r_i=\frac{\delta_i b_i\ee^{-zd_{i+1}}w^{i+1}}{w^i}.
+\]
+The rows give \(r_0=z-a_0\) and
+\begin{equation}\label{eq:quotient}
+       r_i=z-a_i-\frac{c_i b_{i-1}\ee^{-zd_i}}{r_{i-1}}
+                        \qquad(1\le i\le N).
+\end{equation}
+For the upper roots under consideration, \(\Im z\sim s\) and \(|c_i b_{i-1}\ee^{-zd_i}|\le C\epsilon s^2\) by Step 1.
+Inductively \(\Im r_i\ge s/2\) for sufficiently small \(\epsilon\) and large \(s\), and each successive \(w^{i+1}\ne0\).
+Consequently the two complex entries of each projection are independent over \(\R\).
+
+\step{5}{All delay on one allowed link}
+Suppose \(d_j=1\) for \(j\in J\).
+For \(m=2\), replacing \(b_1\) by \(b_1+\delta c_1\) and \(c_1\) by zero gives the same equations with a positive forward coefficient for small \(\epsilon\). Steps~1, 2 and~4 apply.
+The only other case in \eqref{eq:mean} is \(m=3,\ \delta=-1\).
+
+Let \(k\) be the unique index outside \(\{j-1,j\}\) in \(\{0,1,2\}\) and \(K=c_j b_{j-1}\).
+By \eqref{eq:matching} the equation is
+\begin{equation}\label{eq:onefull}
+ P_0(z)\ee^z=q(z),\qquad q(z)=K(z-a_k)-B ,
+\end{equation}
+where \(P_0\) is a monic cubic with uniformly bounded real coefficients, obtained by omitting all delayed terms from the characteristic matrix.
+For a large root \(z=x+\ii y\) we have \(x<0\), since \(|q|=O(1+|z|)\).
+There \(|q|\ge c(1+K|z|)\) with uniform \(c>0\) for small \(\epsilon\), since \(B+K a_k\ge B/2\).
+Thus
+\[
+          -3\log|z|-C\le x\le -2\log|z|+C .
+\]
+It suffices to consider \(y>0\) large and \(-4\log y\le x\le-\log y\).
+On this strip write \(A=x+\log|P_0|-\log|q|\).
+Uniformly there,
+\[
+ A_x=1+O(1/y),\qquad A_y\ge (3-o(1))/y-1/y>0 .
+\]
+Indeed \(P_0'/P_0=3/z+O(1/|z|^2)\), while \(q'/q=0\) for \(K=0\) and \(q'/q=1/(z-a_k-B/K)\) otherwise.
+The values of \(A\) at the two boundaries have opposite signs, negative at the left.
+Hence \(A=0\) defines a unique strictly decreasing \(x(y)\) for large \(y\).
+Along this curve a continuous argument of \(P_0(z)\ee^z/q(z)\) has derivative \(A_x+A_y^2/A_x\) by the Cauchy--Riemann equations.
+The derivative is at least \(1/2\) for large \(y\), so the crossings of \(2\pi\Z\) give infinitely many simple conjugate pairs in strictly decreasing order of real part.
+
+For \(i\ne j\), \eqref{eq:quotient} preserves the upper half-plane, starting from \(r_0=z-a_0\).
+For \(i=j\), substitution of \eqref{eq:onefull} in \eqref{eq:quotient} gives
+\[
+ r_1=\frac{-B(z-a_1)+K c_2 b_1}{K(z-a_2)-B}\quad(j=1),\qquad
+ r_2=\frac{-B(z-a_2)}{K(z-a_0)-B}\quad(j=2).
+\]
+For example when \(j=1\), \(P_0(z)=(z-a_0)((z-a_1)(z-a_2)-c_2 b_1)\).
+Both real fractional linear transformations have determinant \(B^2+O(K)>0\).
+Thus every quotient has positive imaginary part and the projections are injective also in this case.
+\end{proof}
+
+\subsection{Extinction and the spectral tests for constant equations}
+
+To apply Theorem~\ref{thm:all} to an individual constant equation we need \eqref{eq:extinction}.
+The general theory of small solutions gives extinction times in terms of exponential types of characteristic determinants and cofactors, see \cite[Theorem 3.1 and Corollary 3.4]{VL}.
+Here the sum of the row delays gives a direct bound on continuous histories, even when terms of maximal delay cancel.
+We write \(U(t)\) for the autonomous evolution and continue to use time units with \(D_0=1\).
+
+\begin{lemma}\label{lem:smallauto}
+For every constant equation \eqref{eq:lin} satisfying \eqref{eq:coeff}, every small solution from \(x_0=\phi\) has \(U(1+r)\phi=0\).
+If \(d_m>0\) or \eqref{eq:mean} holds with sufficiently small reverse coefficients, smallness is equivalent to \(A(0,\phi)=0\).
+\end{lemma}
+
+\begin{proof}
+The Laplace transform \(X(z)=\int_0^\infty\ee^{-zt}x(t)\dif t\) of the solution is entire and satisfies
+\[
+ \Delta(z)X(z)=f(z),\quad
+ f_i(z)=\phi^i(0)+\delta_i b_i\ee^{-zd_{i+1}}
+          \int_{-d_{i+1}}^0 \ee^{-zs}\phi^{i+1}(s)\dif s .
+\]
+Every entry of row \(i\), including the right side, is bounded by
+\(C(1+|z|)\exp(d_{i+1}\max(0,-\Re z))\).
+Hence \(\chi\) and the numerators \(g_i\) in Cramer's rule are bounded by
+\(C'(1+|z|)^m\exp(\max(0,-\Re z))\) in the chosen time unit.
+Combine terms of the same lag in \(\chi\) and let \(\sigma\in[0,1]\) be the largest lag with nonzero polynomial coefficient \(Q\).
+The coefficient of lag zero is monic of degree \(m\), so such a lag exists.
+Along the negative real axis \(\chi(z)\sim Q(z)\ee^{-\sigma z}\).
+Under the extra hypotheses in the lemma, \(\sigma=1\).
+If \(d_m>0\), every other determinant term misses at least \(d_m\) of the total delay, so \(Q=-\delta B\).
+Under \eqref{eq:mean}, in Steps~1--4 of Lemma~\ref{lem:high} we have \(Q=-\delta B_*\).
+In Step~5 the combined forward coefficient is nonzero for \(m=2\), and \(Q=-q\) in \eqref{eq:onefull} for \(m=3\).
+In general \(X_i(z)\ee^{(1-\sigma)z}\) has at most polynomial growth of degree \(m\) on this axis.
+
+For completeness \(X_i=g_i/\chi\) has at most exponential growth on the whole plane.
+Center disks at a point where \(\chi\ne0\).
+On a circle of radius \(2R'\), the mean of \(\log^-|\chi|\) is at most the mean of \(\log^+|\chi|\) minus the log modulus at the center, by subharmonicity.
+Here \(\log^\pm\) are the positive and negative parts of the logarithm.
+The mean of \(\log^+|X_i|\) is therefore \(O(1+R')\), using the bound on \(g_i\).
+The Poisson bound for this subharmonic function on the disk of radius \(R'\) is at most three times that mean.
+
+The integral for \(X_i\) is bounded on the closed right half-plane.
+Apply the Phragm\'en--Lindel\"of principle to \(X_i(z)\ee^{(1-\sigma)z}/(1-z)^m\) in each left quadrant.
+This function grows at most exponentially and is bounded on the two bounding rays. Thus
+\[
+         |X_i(z)|\le C|1-z|^m\ee^{-(1-\sigma)\Re z}\qquad(\Re z\le0).
+\]
+For \(t>0\), Fourier inversion on the imaginary axis gives
+\[
+ \frac{1}{2\pi\ii}\int_{-\ii\infty}^{\ii\infty}
+       \frac{\ee^{zt}X_i(z)}{(1-z)^{m+2}}\dif z
+   =\int_t^\infty\ee^{t-u}\frac{(u-t)^{m+1}}{(m+1)!}x^i(u)\dif u .
+\]
+Indeed the right side is the convolution of \(x^i\) extended by zero on the negative half-line with the kernel
+\(\ee^t(-t)^{m+1}/(m+1)!\) on \(t\le0\), zero elsewhere.
+Shift the contour to \(\Re z=-R'\).
+The horizontal integrals tend to zero by the factor \(|1-z|^{-2}\) in the bound for the integrand.
+The shifted integral is \(O(\exp(-R'(t-1+\sigma)))\), so the convolution vanishes for \(t>1-\sigma\).
+Applying \((1-\mathrm d/\mathrm dt)^{m+2}\) there and using continuity gives \(x(t)=0\) for \(t\ge1-\sigma\).
+This proves the extinction assertion.
+
+If \(\sigma=1\), the solution is zero for \(t\ge0\).
+Each row now gives zero on the whole stored interval of its input by \(b_i>0\).
+Conversely a zero active history gives the zero solution for \(t\ge0\) by \eqref{eq:growth}.
+\end{proof}
+
+Consequently the two tests of Theorem~\ref{thm:all} characterize the indicated indices for every constant equation with positive total delay, without bounds on the size of the reverse terms beyond \eqref{eq:coeff}.
+We now combine the tests with the finite set of gaps from Theorem~\ref{thm:splitting}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:mean} under \eqref{eq:mean}]
+\partpf{1}
+Fix \(T>0\). A power of \(U(T)\) is compact, so each nonzero spectral value has a finite-dimensional generalized eigenspace.
+This space is invariant under every \(U(t)\) by commutation. The restrictions are a continuous matrix semigroup \(\ee^{tG}\).
+For each eigenvector \(\phi\) of \(G\) with eigenvalue \(z\), the formula
+\(U(t)\phi=\ee^{tz}\phi\) at the point \(-t\) for \(0\le t\le r\) gives
+\(\phi(-t)=\ee^{-tz}\phi(0)\). Thus \(\Delta(z)\phi(0)=0\).
+Conversely each characteristic mode gives the multiplier \(\ee^{zT}\).
+A simple root contributes exactly one complex dimension, since its kernel is one-dimensional and a generalized eigenvector of \(G\) of order two would give a solution \(\ee^{zt}(v+tw)\) with \(0\ne w\in\ker\Delta(z)\).
+Substitution gives \(\Delta(z)v+\Delta'(z)w=0\), contradicting \(\chi'(z)\ne0\) by the determinant derivative formula with the adjugate.
+
+Choose \(\lambda\) larger than the radius of the disk in Lemma~\ref{lem:high}.
+With the fixed delays as nominal delays, Theorems~\ref{thm:robust} and~\ref{thm:splitting} apply after reducing \(\epsilon\), since \(\int_{t-d_j}^t c_j\le\epsilon d_j\).
+Corollary~\ref{cor:floquet} gives all gaps through \(k_P\), independently of \(T\), and every remaining multiplier has modulus at most \(\ee^{-(\lambda+1)T}\).
+Thus the remaining roots all lie outside the disk. By Lemma~\ref{lem:high} each successive modulus occurs exactly twice, even if the two conjugate exponentials have the same multiplier.
+
+\partpf{2}
+Take \(T=1\).
+Each real generalized spectral space \(G_j\) for one modulus among the leading \(k_P\) dimensions is contained in some \(\mathcal B_p\), \(p\le P\), by the invariant direct sums and strict gaps of Corollary~\ref{cor:floquet}.
+Every \(\pi_i^\eta\) is injective on this space by Theorem~\ref{thm:splitting}(3).
+For the remaining moduli, part~\textup{(1)} and Lemma~\ref{lem:high} give the same injectivity, since the roots are simple and the real spaces are single conjugate pairs of modes.
+Now apply Lemma~\ref{lem:smallauto} and Theorem~\ref{thm:all}(2).
+\end{proof}
+
+\subsection{High roots with equal real parts}
+
+Suppose now that \eqref{eq:mean} fails at \(j\in J\), and write \(d=d_j\) in the normalized time unit.
+First assume \(1/m<d<1\).
+We will bring two high roots to the same real part with a reverse coefficient tending to zero.
+To get recurrent zeros of a real solution we also need a rational ratio of their imaginary parts.
+For this purpose we vary the diagonal coefficients while maintaining equality of the real parts.
+
+Fix any admissible positive forward coefficients and initially set all reverse coefficients other than \(c_j\) to zero.
+Use \(K=c_j b_{j-1}\) and \(a_i=\tau h_i\), with a real parameter \(\tau\) and positive weights of sum one.
+Choose
+\[
+    H_0=h_{j-1}+h_j=
+       \begin{cases}d,&m\ge3,\\ 1,&m=2.\end{cases}
+\]
+At \(\tau=0\) the characteristic equation becomes
+\begin{equation}\label{eq:tie}
+              z^m-K z^{m-2}\ee^{-dz}-\delta B\ee^{-z}=0 .
+\end{equation}
+For a simple nonzero root write \(V_z=K\ee^{-dz}/z^2\) and
+\[
+        D_z=1-(1-d)V_z+\frac{m-(m-2)V_z}{z}.
+\]
+Then at \(\tau=0\), holding \(K\) fixed,
+\begin{equation}\label{eq:tdiff}
+               \partial_\tau z=\frac{1-(1-H_0)V_z}{z D_z}.
+\end{equation}
+Indeed differentiating \(\ee^z P(z)F(z)-\delta B\) in \(z\) gives \(\ee^z z^m D_z\) there.
+The two products of diagonal factors in \(P F\) have \(\tau\)-derivatives \(-z^{m-1}\) and \(-(1-H_0)z^{m-3}\) before their respective multipliers.
+If \(K\) is proportional to another parameter \(\kappa>0\), then
+\begin{equation}\label{eq:kdiff}
+                   \partial_\kappa z=V_z/(\kappa D_z).
+\end{equation}
+
+\begin{lemma}\label{lem:resonance}
+There is a sequence \(K\downarrow0\) with simple roots \(z_0,z_1\) of \eqref{eq:tie} satisfying
+\[
+  0<\Im z_0<\Im z_1,\qquad \Re z_0=\Re z_1\longrightarrow-\infty .
+\]
+At these choices \(\partial_K\Re(z_1-z_0)\ne0\).
+If \(K\) is varied with \(\tau\) to keep the real parts equal, then
+\(\Im z_1/\Im z_0\) has nonzero derivative at \(\tau=0\).
+\end{lemma}
+
+\begin{proof}
+We use consecutive frequencies except in one arithmetic case where the first change in their real parts vanishes.
+
+\casepf{1}{The cosine sequence is nonconstant}
+Let \(y=\varphi+2\pi n-m\pi/2\) with \(\ee^{\ii\varphi}=\delta\), and put
+\[
+       y_l=y+2\pi l,\qquad \theta_l=\ee^{-\ii d y_l}\quad(l=0,1),
+       \qquad Z=\theta_0-\theta_1,\quad a=\Re Z,\quad b=\Im Z .
+\]
+If the sequence \(\cos(d y)\) is nonconstant, there is a subsequence \(n\to\infty\) with \(a\) bounded below by a positive constant.
+This follows by periodicity for rational \(d\) and by density for irrational \(d\).
+When \(m=2\) choose it also so that
+\begin{equation}\label{eq:phasechoice}
+                            a^2/|Z|^2>1-d
+\end{equation}
+by a fixed margin. Indeed \(a/|Z|=\sin(d y+\pi d)\) and \(d>1/2\).
+For a reduced denominator \(l'\ge4\) its maximum is at least \(\cos(\pi/l')\ge1/\sqrt 2\).
+For denominator three we have \(d=2/3\) and maximum \(\sqrt3/2\) for either sign.
+The irrational case again follows by density.
+
+Set
+\[
+                   K=B^d\kappa y^{1-md}.
+\]
+For \(\kappa\) in a fixed bounded nonnegative interval and \(\tau=0\), consider the two disks of radius \(1/2\) about
+\(z_l^*=\log B-m\log y_l+\ii y_l\).
+On each disk \(V_z=O(1/y)\).
+As in \eqref{eq:logroot}, use \(z+m\log z+\log(1-V_z)\) on the left, with the corresponding integer \(n+l\) on the right.
+Rouch\'e's theorem gives one simple root \(z_l\) per disk and \(z_l=z_l^*+O(\log y/y)\).
+In particular, uniformly on the parameter interval,
+\begin{align}
+ V_{z_l}&=-\kappa\theta_l/y+O(\log y/y^2),\label{eq:vcorr}\\
+ \Re z_l&=\log B-m\log y_l-\kappa\Re\theta_l/y
+                          +O((\log y)^2/y^2).\label{eq:rcorr}
+\end{align}
+For the second formula use \(\log|z_l|=\log y_l+O((\log y)^2/y^2)\) and
+\(-\log|1-V_{z_l}|=\Re V_{z_l}+O(1/y^2)\).
+Thus
+\begin{equation}\label{eq:cross}
+       y\,\Re(z_1-z_0)=-2\pi m+\kappa a+O((\log y)^2/y).
+\end{equation}
+Since \(a\) has a positive lower bound we can choose the parameter interval large enough that the two endpoint signs differ.
+At an equality of real parts we have \(\kappa=2\pi m/a+o(1)\).
+By \eqref{eq:kdiff},
+\[
+ \partial_\kappa z_l=-\theta_l/y+O(\log y/y^2),\qquad
+ \partial_\kappa (z_1-z_0)=Z/y+O(\log y/y^2).
+\]
+This proves the nonvanishing real derivative.
+
+We check that the frequency ratio varies on this curve of equal real parts.
+Set \(\alpha=H_0-d\).
+By \eqref{eq:tdiff} and \eqref{eq:vcorr},
+\begin{align*}
+  \partial_\tau z_l
+    &=1/z_l-m/z_l^2+\ii\alpha\kappa\theta_l/y^2
+                          +O(\log y/y^3),\\
+  \partial_\tau(z_1-z_0)
+    &=(2\pi\ii-\ii\alpha\kappa Z)/y^2+O(\log y/y^3).
+\end{align*}
+Here \(1/z_1-1/z_0=(z_0-z_1)/(z_0 z_1)=2\pi\ii/y^2+O(\log y/y^3)\).
+Write primes for total derivatives on the curve.
+The equation \(\Re(z_1'-z_0')=0\) gives
+\[
+                 \kappa'=-\alpha\kappa b/(ay)+o(1/y).
+\]
+For \(R_*=\Im z_1/\Im z_0=1+2\pi/y+O(\log y/y^2)\), use
+\(z'_0=-\ii/y+O(\log y/y^2)\) to obtain
+\begin{align}
+ y^2\Im(z_1'-R_* z_0')
+ &=4\pi-\alpha\kappa a-\alpha\kappa b^2/a+o(1)\notag\\
+ &=4\pi-2\pi m\alpha |Z|^2/a^2+o(1).\label{eq:nonflat}
+\end{align}
+For \(m\ge3\) we have \(\alpha=0\).
+For \(m=2\) the main term is bounded away from zero by \eqref{eq:phasechoice}.
+This proves \(R_*'\ne0\).
+
+\casepf{2}{The cosine sequence is constant}
+Since \(0<d<1\), constancy is possible only for \(d=1/2\) with all cosines zero. Indeed rotation by \(2\pi d\) then has an orbit on a vertical line in the unit circle, hence of order two.
+Substitution gives \(m\) even and \(\delta=(-1)^{m/2+1}\).
+As \(d>1/m\) and the exception in \eqref{eq:mean} was excluded, \(m\ge6\).
+
+Put \(k=m/2-2>0,\ y=(4n+2)\pi,\ K=\sqrt B\,\kappa y^{-k}\).
+This time use frequencies near \(y\) and \(3y\).
+In terms of \(Y=z^{m/2}\ee^{z/2}\), equation \eqref{eq:tie} is
+\[
+                  Y^2-Kz^kY-\delta B=0 .
+\]
+For \(Q=1,3\), put \(z=\log B-m\log(Qy)+\ii Qy+w\).
+Since \(\ee^{\ii Qy/2}=-1\), we have
+\(Y/(\sqrt B\,\ii^k)\to\ee^{w/2}\).
+After division by \(B\ii^m\) the equation tends to
+\begin{equation}\label{eq:halflimit}
+                 \ee^w-\kappa Q^k\ee^{w/2}+1=0 ,
+\end{equation}
+locally uniformly with derivatives in \(w,\kappa\).
+In fact, after the indicated phase substitution the coefficients depend smoothly on \(1/y\) and \((\log y)/y\) near zero.
+
+For \(\kappa>2\) choose the simple roots
+\[
+  w_1=-2\operatorname{arcosh}(\kappa/2),\qquad
+  w_3= 2\operatorname{arcosh}(3^k\kappa/2).
+\]
+The limiting difference of real parts \(-m\log 3+w_3-w_1\) has positive derivative and tends to infinity with \(\kappa\).
+At \(\kappa=2\) its continuous extension is negative, since
+\(2\operatorname{arcosh}(3^k)<2\log(2\cdot3^k)<m\log 3\).
+Thus the limiting equality occurs at a simple zero with \(\kappa>2\).
+The implicit function theorem, first for the complex roots and then for the real difference, gives simple roots \(z_0,z_1\) near these two translated roots, respectively, with equal real parts for large \(y\).
+The \(\kappa\)-derivatives of these roots are bounded and the real difference has \(\kappa\)-derivative bounded away from zero.
+
+At the root corresponding to \(Q\), we have
+\[
+           V_z\longrightarrow\kappa Q^k\ee^{-w_Q/2}=1+\ee^{-w_Q}\ne2 ,
+\]
+where the right side uses the limiting \(\kappa\).
+Since \(H_0=d=1/2\), \eqref{eq:tdiff} gives
+\(\partial_\tau z=-\ii/(Qy)+O(\log y/y^2)\).
+On the curve of equal real parts we get \(\kappa'=O(\log y/y^2)\).
+Hence \(y\Im(z_1'-R_*z_0')\to3-1/3\), proving the last assertion.
+\end{proof}
+
+\input{concentrated}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:mean}]
+For each sufficiently large frequency use the two roots in Lemma~\ref{lem:resonance} when \(d<1\) and in Lemma~\ref{lem:singlelink} when \(d=1\).
+They continue smoothly as simple roots of the full determinant when we restore the other reverse terms.
+Since \(\partial_K\Re(z_1-z_0)\ne0\), we may solve for \(K\) as a function of \(\tau\) and the other reverse coefficients, keeping the real parts equal.
+If \(z_0\) is real, it remains real by conjugacy.
+Otherwise the ratio \(\Im z_0/\Im z_1\) still has nonzero derivative in \(\tau\) on this surface for small changes.
+We can therefore choose all other allowed reverse coefficients strictly positive and then \(\tau<0\) so that the ratio is rational, including zero in the real case.
+Indeed in the nonreal case the ratio varies over an interval even for \(\tau\) restricted to an arbitrarily short open interval immediately below zero.
+All changes can be made small enough at each frequency that the reverse coefficients remain positive on \(J\) and tend to zero, \(|a_i|\to0\) and the common real parts tend to \(-\infty\).
+
+For every time step we obtain at least three independent eigenvectors on complex histories with the same multiplier modulus, using both roots and their conjugates.
+Independence follows from that of distinct exponential functions on an interval.
+Thus some gap in \eqref{eq:float} fails, since the ranks there are spaced by two.
+Normalize the two modes at \(z_0,z_1\) by \(w^0=1\), and take the difference of their real parts.
+Its first component is \(\ee^{\Re z_0\,t}(\cos(t\Im z_0)-\cos(t\Im z_1))\).
+At all integer multiples of a common period of the two cosines, both the component and its derivative vanish.
+Row zero gives a simultaneous zero in \eqref{eq:proj}.
+Since the history is never zero, finiteness of the index at any time would lead to infinitely many strict decreases from a finite value.
+\end{proof}

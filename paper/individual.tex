@@ -1,0 +1,313 @@
+\subsection{A spectral test for an individual periodic equation}\label{sub:individual}
+
+The preceding results use bounds on the coefficients of a whole family of equations.
+Suppose instead that we know the Floquet spaces of one periodic equation.
+We can then characterize existence of a periodic homogeneous index with closed sublevels, and also decide when the drop property persists under small perturbations.
+
+Fix \eqref{eq:lin} with \(T\)-periodic coefficients satisfying \eqref{eq:coeff} and continuous \(T\)-periodic delays in \([0,r]\).
+Here we impose neither \eqref{eq:small} nor any monotonicity of \(\eta_j\).
+Write \(U(t,s)\) for this fixed evolution and \(M_s=U(s+T,s)\).
+Let \(\rho_1>\cdots>\rho_q\ge1\) be the distinct moduli of its multipliers of modulus at least one, a finite list since a power of \(M_s\) is compact.
+For each \(\rho_j\) let
+\[
+ \begin{aligned}
+   K_j(s)&=\text{real span of the real and imaginary parts of eigenvectors},\\
+   G_j(s)&=\text{real span of the real and imaginary parts of generalized eigenvectors},
+ \end{aligned}
+\]
+using all eigenvalues of \(M_s\) of that modulus.
+For either family \(D_j=K_j\) or \(D_j=G_j\), consider the condition
+\begin{equation}\label{eq:spectraltest}
+  D_j(s)\cap\ker\pi_i^\eta(s)=\{0\}
+       \quad(0\le s\le T,\ 1\le j\le q,\ 0\le i\le N).
+\end{equation}
+In particular the dimension of each space tested must be at most two.
+
+Call an index homogeneous if it is invariant under multiplication of the history by any nonzero real scalar.
+We will compare the fixed equation with all solutions of \eqref{eq:incl} having the \emph{same} \(a_i,b_i,c_i\) and satisfying
+\begin{equation}\label{eq:spectralpert}
+ |\xi_j(t)-\eta_j(t)|\le\nu,\qquad
+ t-r\le\xi_j(t)\le t,\qquad |e_i(t)|\le\nu\norm{x_t}.
+\end{equation}
+In particular this allows perturbations of all row coefficients, since their changes can be included in \(e_i\).
+
+\begin{mainthm}\label{thm:individual}
+For this fixed periodic equation the following assertions hold.
+\begin{enumerate}
+\item A \(T\)-periodic homogeneous lower semicontinuous index satisfying \ref{v:mono}--\ref{v:drop} exists if and only if \eqref{eq:spectraltest} holds for \(K_j\).
+It can be chosen with finitely many finite values and the lower bound of Theorem~\ref{thm:robust}(2).
+\item One can in addition require local constancy at every nonzero endpoint of a sufficiently long finite plateau, as in Theorem~\ref{thm:robust}(3), if and only if \eqref{eq:spectraltest} holds for \(G_j\).
+In this case one such index works simultaneously for \eqref{eq:spectralpert} for all sufficiently small \(\nu>0\).
+It retains the bounds in \textup{(1)} and has uniform separation \eqref{eq:separation} on these plateaux.
+If the test for \(G_j\) fails, arbitrarily small periodic linear perturbations acting on the history, with the clocks unchanged, preclude even \ref{v:mono}--\ref{v:drop} alone. Their periods may be multiples of \(T\).
+\end{enumerate}
+For constant data the indices in both assertions can be taken time independent.
+\end{mainthm}
+
+We give the details, since the distinction between ordinary and generalized eigenspaces depends on the regularity required of the index.
+The sufficiency proof in part~\textup{(2)} uses separation of growth rates to construct cones.
+For a \(C^1\) map on a Banach space, Tere\v{s}\v{c}\'ak \cite[Theorem C, pp.~8--9]{Ter} assumes that a continuous family of compact linear operators represents differences of the map on a compact invariant set. The operators must satisfy his cone and transversality conditions.
+His result applies to maps sufficiently close in \(C^1\) on a prescribed neighbourhood of the invariant set.
+If the closure of a forward orbit stays in that neighbourhood, its omega-limit set embeds in \(\R^d\), where \(d\) is the codimension of the subspace in the transversality condition.
+For persistence of exponential separation in linear cocycles see \cite[\S3, Main Theorem]{FengP}.
+In \eqref{eq:spectralpert} the delayed evaluations need not be close in operator norm on~\(\X\).
+
+\begin{proof}
+We first collect the spectral facts used in both parts.
+Let \(P_j(s)\) denote the real spectral projection onto \(G_j(s)\), and put
+\[
+  P_{\le j}(s)=\sum_{l=1}^jP_l(s),\quad
+  E_j(s)=\operatorname{ran}P_{\le j}(s),\quad F_j(s)=\ker P_{\le j}(s)
+\]
+with \(P_{\le0}=0\).
+For \(0\le s\le T\) the maps \(A_s=U(s,0),\ B_s=U(T,s)\) satisfy
+\(M_0=B_sA_s,\ M_s=A_sB_s\).
+They intertwine the two monodromies and give bijections of the corresponding nonzero generalized eigenspaces. Indeed both compositions are invertible on these spaces.
+The nonzero spectra coincide and
+\begin{equation}\label{eq:phaseproj}
+               P_j(s)=A_s (M_0|_{G_j(0)})^{-1}P_j(0)B_s .
+\end{equation}
+This follows by intertwining the resolvents and integrating around the selected eigenvalues, then using \(A_s B_s=M_s\).
+The maps \(A_s,B_s\) are strongly continuous by the integral equation and continuous dependence, using translation in \(L^1\) for the coefficients.
+Thus the projections are strongly continuous, periodic and uniformly bounded. In particular \((s,\phi)\mapsto P_j(s)\phi\) is continuous.
+The unit spheres of \(K_j(s)\) and \(G_j(s)\), together with their phases in \([0,T]\), form compact sets, by applying \(A_s\) to bases at zero.
+The evolution carries these spaces bijectively onto the corresponding spaces at later times, with uniformly bounded inverses on bounded time intervals.
+
+On \(F_q\) the evolution decays exponentially, say with exponent \(-2\Lambda<0\).
+Also, for each \(j\ge1\) there are \(C,\alpha>0\) with
+\begin{equation}\label{eq:phasesep}
+ \norm{U(t,s)|_{F_j(s)}}\,
+ \norm{(U(t,s)|_{E_j(s)})^{-1}}\le C\ee^{-\alpha(t-s)} .
+\end{equation}
+At multiples of \(T\) starting at zero these assertions follow from the spectral radius formula, since the remaining moduli are strictly below \(1\) or \(\rho_j\), respectively.
+Factor a general interval at the first and last intervening multiples of \(T\) and use boundedness over one period, including the inverse on \(E_q\).
+Consequently every entire solution with \(|x(t)|=O(\ee^{-\Lambda t})\) as \(t\to-\infty\) lies in \(E_q(t)\) at every time. Indeed its projection onto \(F_q\) is zero by propagation from the distant past.
+
+A last fact concerns a nonzero \(\phi\in G_j(s)\).
+For some integer \(h\ge0\), some \(0\ne v\in K_j(s)\) and a sequence \(n\to\infty\),
+\begin{equation}\label{eq:twolimits}
+               \frac{M_s^{\pm n}\phi}{(\pm n)^h\rho_j^{\pm n}}\longrightarrow v
+\end{equation}
+with both signs along the same sequence. Negative powers here and below are taken on \(G_j(s)\).
+To see this, take \(n\) with all phases \((\lambda'/\rho_j)^n\to1\) for the eigenvalues \(\lambda'\) of modulus \(\rho_j\), by simultaneous approximation on a finite torus.
+On each generalized eigenspace write \(M_s=\lambda'(I+N')\) with \(N'\) nilpotent.
+Use the finite binomial expansion of \((I+N')^{\pm n}\), taking the highest degree \(h\) occurring in the vector.
+The leading vectors are eigenvectors and their sum is nonzero since the spaces form a direct sum.
+For \(\phi\in K_j(s)\) one takes \(h=0,\ v=\phi\).
+
+\partpf{1}
+Suppose the stated index exists and \(0\ne\phi\in K_j(s)\).
+The entire solution through \(\phi\) is bounded in the past since \(\rho_j\ge1\).
+By \eqref{eq:twolimits}, homogeneity, periodicity and lower semicontinuity,
+\[
+       V(s,\phi)\le\liminf_n V(s+nT,M_s^n\phi)\le V(s,\phi).
+\]
+The value is finite and by nonincrease is constant on the forward trajectory.
+Apply this also at every earlier point of the trajectory. By \ref{v:drop} no projection can vanish. This proves necessity.
+
+Conversely, if \eqref{eq:spectraltest} holds for \(K_j\), compactness gives a lower bound \(2\gamma>0\) on all the projected norms on their unit spheres.
+Use any \(\gamma>0\) if \(q=0\).
+For a solution from \(x_s=\phi\) let \(n(s,\phi)\) be the supremum of the numbers of visits at times
+\[
+       t_1\ge s+r,\qquad t_{l+1}\ge t_l+r,\qquad
+       \min_i|\pi_i^\eta(t_l)x_{t_l}|<\gamma\norm{x_{t_l}},
+\]
+including the empty sequence. Put \(V=p_0+2n\) on \(E_q(s)\) and \(V=\infty\) elsewhere, with \(E_0=\{0\}\).
+The strict inequality persists at any fixed set of elapsed times under perturbation of \((s,\phi)\), and the graph of \(E_q\) is closed.
+This gives lower semicontinuity. Periodicity and homogeneity are immediate.
+By invariance of \(E_q\) and nonincrease of the count we have \ref{v:mono}.
+At a nonzero history with an adjacent zero, prepend the current visit to any future sequence to obtain \ref{v:drop} with \(D=r\).
+The lower bound follows from bounded inversion on \(E_q\).
+
+Every backwards-bounded entire solution lies in \(E_q\).
+We show that \(n\) is uniformly bounded there.
+In fact, for a nonzero vector, outside a bounded number of periods the normalized trajectory stays close to the unit spheres of the ordinary groups.
+The initial partial period contains at most \(1+T/r\) spaced visits. Thus we may start the estimate at phase zero.
+
+Use complex Jordan coordinates on \(E_q(0)\).
+Each coordinate of \(M_0^n\phi\) is \((\lambda')^n p(n)\) with \(p\) a polynomial of degree bounded by the dimension.
+Omit identically zero coordinates.
+Given \(\epsilon>0\), for all integers \(n\ge0\) farther than \(B\) from the real parts of \emph{all} roots of these polynomials one has
+\[
+                   \left|p(n+1)/p(n)-1\right|<\epsilon .
+\]
+Indeed each factor changes by a relative amount at most \(1/B\), so \(B\) can be chosen independently of \(\phi\).
+The number of excluded integers is uniformly bounded, since the number and degrees of the polynomials are bounded.
+At each remaining integer, on every Jordan block with matrix \(\lambda'(I+N')\), the coordinate maximum norm of \(N'\) applied to the current vector is at most \(\epsilon\) times the norm of that vector.
+Consequently each nonzero group component, normalized separately, lies within \(O(\epsilon)\) of its ordinary eigenspace, by bounded inversion of \(N'\) on a complement of its kernel.
+Conjugate coordinates give the same assertion in the real spaces.
+
+Moreover, from \(n\) to \(n+1\) each nonzero group maximum in these coordinates changes by a factor between \((1-\epsilon)\rho_j\) and \((1+\epsilon)\rho_j\).
+For sufficiently small \(\epsilon\), on each interval of remaining integers the ratio of two such maxima, larger modulus over smaller, increases at least geometrically.
+It therefore lies in \([\epsilon,1/\epsilon]\) for a bounded number of integers.
+Outside these further exceptions the largest component group dominates all the others by a factor of at least \(1/\epsilon\).
+Thus the normalized history is within \(O(\epsilon)\) of a unit vector in some \(K_j(0)\).
+For sufficiently small \(\epsilon\), the normalized observations throughout the following period are at least \(\gamma\), by the bound \(2\gamma\) there and bounded inversion over one period.
+Each exceptional period admits at most \(1+T/r\) spaced visits.
+This proves the uniform bound, including \ref{v:finite}.
+
+\partpf{2}
+We first prove the two necessity assertions, then construct a common index.
+
+\step{1}{Local constancy}
+Suppose the index in (1) also has the indicated local constancy.
+For \(0\ne\phi\in G_j(s)\) use \eqref{eq:twolimits}.
+The limiting vector \(v\) has a constant finite index on its whole orbit by (1).
+Hence the index is locally constant at \((s,v)\).
+By periodicity and homogeneity, at both \(s-nT\) and \(s+nT\) on the orbit of \(\phi\) the index equals \(V(s,v)\) for large \(n\) in this sequence.
+Monotonicity gives this value on the entire orbit, so \ref{v:drop} gives \eqref{eq:spectraltest} for \(G_j\).
+
+\step{2}{Repeating a segment under arbitrarily small perturbations}
+Suppose \(\pi_i^\eta(s)\phi=0\) for \(0\ne\phi\in G_j(s)\).
+Translate \(s\) to zero and let \(x\) be the entire solution through \(\phi\) in this group.
+For the sequence in \eqref{eq:twolimits} put \(b=nT>2r\),
+\(A=(-1)^h\rho_j^{2n}\) and \(D_n=n^h\rho_j^n\).
+The two solutions \(x(t)\) and \(A x(t-2b)\) have histories at \(b\) which, after division by \(D_n\), tend to the same \(v\ne0\).
+On \([b,b+2r]\) the two normalized trajectories converge in elapsed time to the solution from \(v\), including histories. The history norms of this limit are bounded below by a positive constant there by invertibility on the group.
+
+On \([-b+r,b]\) put \(y=x\). On the next interval \([b,b+r]\) put
+\[
+        y(t)=(1-\chi(t-b))x(t)+\chi(t-b)A x(t-2b)
+\]
+with \(\chi\) smooth, zero near \(0\), one near \(r\), and \(0\le\chi\le1\).
+Extend by \(y(t+2b)=A y(t)\).
+Then \(y\) is continuous and locally absolutely continuous, and its residual \(e\) in \eqref{eq:incl} with \(\xi=\eta\) vanishes outside \([b,b+2r]+2b\Z\).
+On \([b,b+2r]\),
+\[
+           \operatorname*{ess\,sup}|e|=o(D_n),\qquad
+           \inf_{b\le t\le b+2r}\norm{y_t}\ge cD_n
+\]
+for some \(c>0\).
+Indeed the two trajectories differ by \(o(D_n)\) on the required histories.
+Their derivatives differ by \(o(D_n)\) almost everywhere by the equation, and the cutoff derivative contributes at most \(\norm{\chi'}_\infty\) times the same difference bound.
+
+This residual can be realized by a linear perturbation on the history. On \([b,b+2r]\) use
+\[
+ \ell(t)\psi=e(t)
+       \frac{\int_{-r}^0 y(t+u)\cdot\psi(u)\dif u}
+            {\int_{-r}^0 y(t+u)\cdot y(t+u)\dif u},
+\]
+zero off this interval in one period and extended \(2b\)-periodically.
+The denominator divided by \(D_n^2\) stays uniformly positive by convergence to the nonzero limiting histories. Thus \(\norm{\ell(t)}=o(1)\) uniformly up to null sets.
+The equality \(\ell(t)y_t=e(t)\) holds also on every translated interval.
+If the coefficients are continuous, \(\ell\) can be taken continuous, since the residual is continuous and zero at the ends.
+As \(|A|\ge1\), the solution \(y\) is backwards bounded.
+Its nonzero history at zero is \(\phi\), and its adjacent zero repeats every \(2b\). This contradicts \ref{v:mono}--\ref{v:drop} for the perturbed equation.
+
+If the test for \(K_j\) holds, we can even change just \(a_i,b_i\) in the original rows.
+In fact the limiting histories on the joining interval belong to \(K_j\).
+Thus each pair \((u_i,v_i)=(y^i(t),\delta_i y^{i+1}(\eta_{i+1}(t)))\) has norm at least \(c'D_n\) on \([b,b+2r]\) for some \(c'>0\).
+Add \(e_i(t)(u_i,v_i)/(u_i^2+v_i^2)\) to \((a_i,b_i)\) there and extend as before.
+The changes are uniformly small and preserve strict positivity of \(b_i\).
+
+\step{3}{Tests based on the spectral projections}
+Assume \eqref{eq:spectraltest} for \(G_j\) and for now take \(q\ge1\).
+Let \(c>0\) bound all the projected norms below on the unit spheres of \(G_j(s)\).
+Choose \(0<\epsilon<1/(4q)\) so small that
+\(c(1-q\epsilon)-q\epsilon>c/2\).
+For \(1\le j\le q\) let \(S_j(s)\) consist of zero and all histories passing the tests
+\begin{equation}\label{eq:spectralstart}
+   \max_{l\le j}\norm{P_l(s)\widehat\phi}\ge\epsilon,\qquad
+       \dist(\widehat\phi,\mathcal L_K)\le\theta ,
+\end{equation}
+where \(K\) will be large and \(\theta>0\) small.
+We take \(0<\nu\le1\) in \eqref{eq:spectralpert}, so \eqref{eq:globalbound} holds.
+
+There are \(L>2r,\ K,\theta,\nu>0\) and \(b_0>0\) such that all solutions of \eqref{eq:spectralpert} from \(0\ne x_s\in S_j(s)\) satisfy
+\begin{align}
+ \norm{P_{\le j}(s+h)x_{s+h}}&\ge b_0\norm{x_s}
+                                       &&(0\le h\le 2L),\label{eq:spectralbridge}\\
+ \norm{(I-P_{\le j}(s+h))\widehat{x_{s+h}}}&\le\epsilon,\quad
+          \Lip(\widehat{x_{s+h}})\le K/2
+                                       &&(L\le h\le2L).\label{eq:spectralend}
+\end{align}
+To prove these estimates first consider the unperturbed equation and only the first test.
+There is a uniform \(c_1>0\) with \(\norm{P_{\le j}(s)x_s}\ge c_1\epsilon\norm{x_s}\), by applying one of the bounded \(P_l(s)\).
+For any fixed \(L\), bounded inversion over \(2L\) on \(E_j\) gives \eqref{eq:spectralbridge} with a positive constant.
+By \eqref{eq:phasesep} the ratio of the norm in \(F_j\) to that in \(E_j\) at \(s+h\) is at most \(C'\ee^{-\alpha h}/\epsilon\).
+Choose \(L\) so that the first bound in \eqref{eq:spectralend} holds with \(\epsilon/2\) even for \(h\ge L-2r\).
+Over the last \(2r\) before each \(s+h,\ h\ge L\), the norm is therefore at most twice the norm of the projection onto \(E_j\).
+Uniform boundedness of this projection and of the inverse over \(2r\) gives a constant \(K\) large enough that
+\[
+       4M\sup_{s+h-2r\le u\le s+h}|x(u)|\le (K/4)\norm{x_{s+h}} .
+\]
+Enlarge \(K\) to bound also four times the Lipschitz constants of all unit vectors in \(E_q(s)\), using the same inverse bound and the equation.
+
+These strict estimates imply \eqref{eq:spectralbridge}--\eqref{eq:spectralend}, halving the lower constant, for all sufficiently small \(\theta,\nu>0\).
+Otherwise let both parameters tend to zero and normalize the starts.
+Their phases have a convergent subsequence and the initial histories are precompact by the second test.
+The solutions converge along a subsequence on the fixed time interval to unperturbed solutions. As in Lemma~\ref{lem:compact}, this follows by uniform convergence of the delayed values, here using periodicity and translation in \(L^1\) for the fixed coefficients.
+The first test persists by \eqref{eq:phaseproj}, and the Lipschitz bound follows from \eqref{eq:globalbound} and the strict estimate over the preceding \(2r\).
+This contradicts failure of the asserted bounds.
+
+\step{4}{The common index}
+Use Construction~\ref{con:reach} with \(S_j(s)\) in place of \(E_p^\rho(s)\), level \(p=p_0+2(j-1)\) and duration at most \(L\).
+The sublevels are nested by \eqref{eq:spectralstart}.
+At time \(s+L\) condition \eqref{eq:spectralend} gives a return to \(S_j\), since the maximum in \eqref{eq:spectralstart} is at least \((1-\epsilon)/q>2\epsilon\).
+We can iterate in steps of \(L\).
+The proof of Lemma~\ref{lem:invariant} applies with this fixed return time and \eqref{eq:spectralbridge}, using boundedness of the projections to obtain a norm bound. For passage to the closure use the same elapsed controls for the arguments and errors, and \(L^1\) continuity of translations for \(a_i,b_i,c_i\).
+This gives invariance and the lower bound on every bounded interval.
+Moreover the sublevel at \(p\) contains \(E_j(s)\), by \eqref{eq:spectralstart}, and misses \(F_j(s)\) except at zero by \eqref{eq:spectralbridge} and \eqref{eq:globalbound}, including after closure.
+Its rank is therefore \(\dim E_j(s)\).
+
+At time \(L\) after entry into the sublevel, \eqref{eq:spectralend} holds for a nonzero solution. Indeed before closure the elapsed time from the starting test lies in \([L,2L]\), and both estimates pass to the limit.
+The history is then interior to the graph of the test \(S_j\).
+If the index still equals \(p\), it is outside the previous closed sublevel.
+This gives local constancy and, since the second test in \eqref{eq:spectralstart} holds, every projection \(P_l\) with \(l<j\) has normalized norm less than \(\epsilon\).
+The normalized history is consequently within \(q\epsilon\) of its \(G_j\) projection.
+By the choice of \(\epsilon\), each nominal observation has norm at least \(c/2\) on this normalized history. For the actual observations use the Lipschitz bound in \eqref{eq:spectralend}, decreasing \(\nu\) to ensure \(K\nu/2<c/4\).
+
+Finally consider a nonzero backwards-bounded entire solution.
+It has arbitrarily early infinite records as in \eqref{eq:record}, with the exponent \(\Lambda>0\) fixed by the decay on \(F_q\).
+For all sufficiently small \(\nu\), every such record lies in \(S_q\).
+Indeed a sequence of failures with \(\nu\to0\), translated to the records and normalized by the current value, has a nonzero unperturbed entire limit by compactness and the record bound.
+This limit lies in \(E_q\), strictly within both tests at the record, a contradiction.
+This proves finiteness.
+If \(q=0\) the same record argument precludes a nonzero backwards-bounded entire solution for all sufficiently small \(\nu\). Use value \(p_0\) at zero and \(\infty\) elsewhere.
+All constructions preserve the period, and for constant data the monodromy and projections are independent of phase and so are the constructed indices.
+\end{proof}
+
+The two tests in Theorem~\ref{thm:individual} can differ even with two components and constant positive gains.
+
+\begin{example}\label{ex:triple}
+Take \(d_1=d_2=1,\ \delta=-1,\ b_0=1,\ b_1=2,\ c_1=10,\ a_0=2,\ a_1=4\).
+The characteristic function is
+\[
+       f(z)=(z-2)(z-4)-10\ee^{-z}+2\ee^{-2z}.
+\]
+It has a triple root at zero with \(f'''(0)=-6\), hence also a strictly positive root by its sign for large real \(z\).
+For real \(y\ne0\),
+\[
+ |(\ii y-2)(\ii y-4)|^2=64+20y^2+y^4
+       >64+40(1-\cos y)=|10\ee^{-\ii y}-2\ee^{-2\ii y}|^2 .
+\]
+Multiplying both delayed terms in \(f\) by a common factor in \([0,1)\) gives exactly two roots in the open right half-plane, counted with multiplicity, by Rouch\'e's theorem on a sufficiently large half-disk.
+At factor one there can be at most two there, since any finite selection would persist with multiplicities on small enclosing circles.
+The strictly positive root thus precludes any nonreal pair in that half-plane.
+Consequently all roots in the closed right half-plane are real.
+
+For a constant equation the eigenvectors of the time-\(T\) map for nonzero multipliers are spanned by characteristic modes with those multipliers.
+Indeed on each such finite-dimensional eigenspace the commuting operators \(U(t,0)\) form a continuous matrix semigroup \(\ee^{tG}\).
+Since \(\ee^{TG}\) is scalar there, \(G\) is diagonalizable. Each of its eigenvectors gives an exponential solution, as is seen by evaluating the histories at zero and recovering their past values by translation.
+In this example the nonnegative real roots give distinct multipliers and each real eigenspace is a line, since row zero determines the second amplitude from the first.
+Both observations are injective on each line, by their use of the current or delayed first component.
+Yet \(G_j\) for modulus one contains three independent histories.
+Differentiate
+\[
+         x^0(t)=\ee^{zt},\qquad x^1(t)=(z-2)\ee^{z(t+1)}
+\]
+at zero to orders \(0,1,2\). The residual in row 1 is \(\ee^{z(t+1)} f(z)\), so these derivatives are solutions and their first coordinates are \(1,t,t^2\).
+Thus only the first test holds.
+
+Even constant perturbations can destroy \ref{v:mono}--\ref{v:drop} here.
+For small \(\omega>0\) choose
+\[
+ c_1=\frac{\omega^2+2(1-\cos 2\omega)}{1-\cos\omega},\quad
+ a_0+a_1=\frac{c_1\sin\omega-2\sin 2\omega}{\omega},\quad
+ a_0a_1=c_1-2.
+\]
+The three right sides tend to \(10,6,8\), respectively, so real diagonals can be chosen near \(2,4\).
+Substitution gives roots \(0,\pm\ii\omega\).
+Take \(x^0(t)=1-\cos(\omega t)\) and \(x^1(t)=(x^0)'(t+1)-a_0x^0(t+1)\).
+The adjacent zero in row zero repeats every \(2\pi/\omega\).
+\end{example}

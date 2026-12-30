@@ -1,0 +1,83 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage[a4paper,left=28mm,right=28mm,top=25mm,bottom=25mm]{geometry}
+\usepackage{microtype}
+\DeclareHookRule{begindocument}{microtype}{before}{amsart}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage{xcolor}
+\definecolor{linkblue}{RGB}{21,76,136}
+\definecolor{citegreen}{RGB}{0,103,91}
+\usepackage[unicode,colorlinks,linkcolor=linkblue,citecolor=citegreen,urlcolor=linkblue,
+  pdftitle={Discrete Lyapunov functionals for cyclic feedback with several variable delays},
+  pdfauthor={Haibo Lu},pdfsubject={Delay differential equations and dynamical systems}]{hyperref}
+\usepackage{bookmark}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\texttt{#1}}}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{construction}[theorem]{Construction}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\setlist[enumerate,1]{label=\textup{(\arabic*)},ref=\textup{(\arabic*)},leftmargin=*}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\X}{\mathcal X}
+\newcommand{\D}{\mathcal D}
+\newcommand{\Pset}{\mathcal P}
+\newcommand{\T}{\mathbb T}
+\newcommand{\C}{\mathbb C}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\dif}{\,\mathrm d}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\bigabs}[1]{\bigl\lvert#1\bigr\rvert}
+\newcommand{\cl}[1]{\overline{#1}}
+\newcommand{\partpf}[1]{\par\noindent\textup{(#1)}\enspace}
+\newcommand{\step}[2]{\par\noindent\textbf{Step #1. #2.}\enspace}
+\newcommand{\casepf}[2]{\par\noindent\textbf{Case #1. #2.}\enspace}
+\DeclareMathOperator{\Lip}{Lip}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\sgn}{sgn}
+\DeclareMathOperator{\diag}{diag}
+\title[Discrete Lyapunov functionals for cyclic feedback]{Discrete Lyapunov functionals for cyclic feedback with several variable delays}
+\author{Haibo Lu}
+\address{Shanghai Institute of Technology}
+\date{}
+\keywords{Cyclic feedback, variable delay, sign changes, discrete Lyapunov functional, Poincar\'e--Bendixson theorem}
+\begin{document}
+\begin{abstract}
+Consider cyclic feedback with \(m\ge2\) components.
+We seek a functional \(V\) with values in \(\{0,1,\ldots\}\cup\{\infty\}\), nonincreasing along every solution and finite on entire solutions bounded in the past.
+For some \(D>0\) fixed per equation, we require \(V(t-D)>V(t)\) whenever the equation holds on \([t-D,t]\), the terminal history is nonzero, \(V(t)<\infty\) and a component and its delayed input vanish at \(t\).
+We construct linear counterexamples with one instantaneous reverse link for either feedback sign and any prescribed continuous strictly increasing delayed times with bounded, uniformly positive lags.
+Assume uniform bounds on coefficients and reciprocal forward gains, a common continuity modulus for delayed times and their inverses, and a uniformly positive circuit delay.
+For fixed delayed times and envelopes with sufficiently small integrals over the corresponding memory intervals, one such functional works for all nonnegative reverse gains these envelopes dominate.
+Under two-solution comparison bounds we obtain a Poincar\'e--Bendixson alternative for bounded autonomous trajectories.
+\end{abstract}
+\maketitle
+\input{introduction}
+\input{obstructions}
+\input{cuts}
+\input{regularity}
+\input{estimates}
+\input{perturbations}
+\input{splitting}
+\input{morse}
+\input{applications}
+\input{planar}
+\input{boundary}
+\input{closing}
+\input{references}
+\end{document}

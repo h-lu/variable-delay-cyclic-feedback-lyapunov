@@ -1,0 +1,194 @@
+\section{Sign changes on ordered histories}\label{sec:cuts}
+
+The obstruction in Section~\ref{sec:neg} uses a reverse term acting on a component whose earlier values are still needed.
+We begin the positive theory with the condition
+\begin{equation}\label{eq:gate}
+                     c_j(t)d_j(t)=0\quad\text{a.e.},\qquad 1\le j\le N .
+\end{equation}
+The reverse terms may therefore switch on and off with the delays.
+For \(0\le c_j\le M\), condition \eqref{eq:gate} is equivalent to
+\(\int_{\eta_j(t)}^t c_j=0\) for every \(t\).
+Indeed, if \(\eta_j(t)<t\) then \(\eta_j(u)<u\) throughout \([\eta_j(t),t]\), by strict increase.
+Conversely every \(u\) with \(\eta_j(u)<u\) lies in the interior of such an interval for a rational \(t>u\) close enough to \(u\).
+
+\subsection{The count and the observation times}
+
+We use an ordered list of intervals, each carrying real values, allowing singletons.
+To include the sign of the closing link, we extend the list by successive copies, multiplying the values by \(\delta\) at each repetition.
+
+\begin{definition}\label{def:word}
+For a finite nonempty selection \(w_1,\ldots,w_l\) of nonzero values in order, its cost is
+\begin{equation}\label{eq:cost}
+ \sum_{k=1}^{l-1}{\bf 1}_{w_kw_{k+1}<0}+{\bf 1}_{\delta w_l w_1<0}.
+\end{equation}
+The variation of the list is the supremum of these costs, with value \(p_0\) if there is no nonzero value.
+We call a finite selection a witness for its cost.
+\end{definition}
+
+The last summand in \eqref{eq:cost} rounds the internal number of changes up to \(\Pset\). Inserting a nonzero sample never lowers cost, by the triangle inequality on the two signs. Between two consecutive samples one may insert a nonnegative linear combination of their values without increasing variation. Zeros in this operation are omitted, and across the closing link one uses the signed copy. These statements follow by including the two neighbouring samples in any witness whenever they are nonzero.
+
+To compare delayed inputs at different times we need both the interval still stored by each sender and its current value at the selected time.
+
+\begin{definition}\label{def:cuts}
+A cut is a vector \(s=(s_0,\ldots,s_N)\) such that
+\[
+ s_0\ge s_1\ge\cdots\ge s_N,\qquad
+                   \eta_j(s_{j-1})\le s_j\quad(1\le j\le N).
+\]
+Its ordered history is
+\begin{equation}\label{eq:list}
+ x^0|_{[\eta_m(s_N),s_0]},\
+ x^1|_{[\eta_1(s_0),s_1]},\ \ldots,\
+ x^N|_{[\eta_N(s_{N-1}),s_N]},
+\end{equation}
+each interval in increasing order. Write \(W(s;x)\) for the variation.
+For the common cut \(s_i=t\), write \(W(t,\phi)\) for this count with \(x_t=\phi\). The maximum absolute value on the same list is \(A(t,\phi)\), the active norm.
+For \(\rho\ge0\) let \(W_\rho(t,\phi)\) count only values of modulus \(>\rho\norm{\phi}\), so \(W_0=W\).
+We abbreviate \(W(t,x_t),A(t,x_t)\) by \(W(t),A(t)\).
+\end{definition}
+
+The active norm is a seminorm on the full history space.
+It is continuous jointly in the history and the interval endpoints. The counts \(W_\rho\) are lower semicontinuous in the same variables, since each interval can be read on a fixed unit interval by affine parametrization and strict witnesses persist. This also works at collapsed intervals.
+If a variation is finite and the list is nonzero, some witness attains it.
+
+An important second choice of cut uses
+\begin{equation}\label{eq:F}
+ F_0=\mathrm{id},\qquad F_j=\eta_j\circ F_{j-1}\quad(1\le j\le N),
+ \qquad H=\eta_m\circ F_N .
+\end{equation}
+The cut \(s_j=F_j(t)\) will be called the aligned cut at \(t\).
+Its list is \(x^0|_{[H(t),t]}\) followed by the single values \(x^j(F_j(t))\), \(1\le j\le N\).
+All \(F_j,H\) are increasing homeomorphisms of \(\R\) with \(t-R\le H(t)\le F_j(t)\le t\). In Figure~\ref{fig:cuts} the blue segments and dots show the stored intervals and singletons. The dashed arrows indicate successive applications of \(\eta_1\) and \(\eta_2\) on the aligned cut, and their separate applications at \(t\) on the common cut.
+\input{cut-figure}
+
+\subsection{Variation under an advance of the cut}
+
+Advancing one component can lengthen its stored interval, while the receiving component consumes the initial part of that interval.
+The difficulty is the predecessor term in the advancing row. Under \eqref{eq:gate} it acts only when that row has no stored interval of positive length.
+
+\begin{proposition}\label{prop:move}
+Under \eqref{eq:gate}, if \(s\le s'\) componentwise are cuts, then
+\[
+                     W(s';x)\le W(s;x).
+\]
+Here \(x\) supplies the initial list and satisfies the equations during every advance from \(s_i\) to \(s'_i\). A zero list stays zero.
+For this proposition \(b_i\ge0\) suffices in place of the lower bound in \eqref{eq:coeff}.
+\end{proposition}
+
+\begin{proof}
+We first describe an admissible motion, then approximate it by elementary changes of the list.
+
+\step{1}{Moving times}
+For a scalar parameter \(u\), put \(s_i(u)=\min\{s_i',\max\{s_i,u\}\}\).
+The ordering of the coordinates persists.
+If \(s_j(u)=s'_j\), feasibility follows from the final cut. Otherwise \(s_j(u)\ge u\), and either \(s_{j-1}(u)\le u\) or \(s_{j-1}(u)=s_{j-1}\). Feasibility follows from retardation or the initial cut.
+Split the path at the finitely many endpoints \(s_i,s'_i\). In each open piece a time is either fixed or moving at \(u\).
+When \(j\ge1\) moves and \(d_j(u)=0\), we have
+\[
+         u\le s_{j-1}(u),\qquad
+         \eta_j(s_{j-1}(u))\le u=\eta_j(u).
+\]
+Thus \(s_{j-1}(u)=u\), and the \(j\)-th interval is a singleton.
+
+\step{2}{Elementary updates}
+Partition each piece into cells \(I\) of length at most \(h<1/M\).
+Starting with the original list, extend each moving signal by its latest value between updates, always discarding the prefixes excluded by the moving cut.
+For a moving \(j\) with \(\int_I c_j>0\), choose one interior point of \(I\) at which \(d_j=0\). At this point add to the current \(j\)-th value the current value on its left times \(\int_I c_j\). This is a replacement of a singleton by Step~1.
+At the right end of \(I\), for every moving \(i\) replace the endpoint value \(w\) by
+\begin{equation}\label{eq:euler}
+                  \left(1+\int_I a_i\right)w+
+                      \left(\int_I b_i\right)w_{\rm right},
+\end{equation}
+where \(w_{\rm right}\) is the first value of the next interval, signed by \(\delta_i\).
+Coincident operations are performed successively with the latest available values.
+At a replacement we may first insert the new value next to the old one and then delete the old endpoint. The nonnegative combinations in both operations, copying and deletion cannot raise variation by \eqref{eq:cost}. They also preserve the zero list.
+
+\step{3}{Passage to the solution}
+On a cell of length \(l\) the supremum grows by a factor at most \((1+2Ml)^{2m}\). Thus all approximate values are bounded on the fixed path, and the change in each moving endpoint within a cell is \(O(l)\).
+Take a common modulus \(\omega(h)\to0\) for the exact signals on the path and the signals composed with the clocks on the relevant compact intervals.
+If \(E_k\) bounds the errors of all constructed values through the beginning of a cell, each sample used in an update differs from its exact counterpart anywhere in the corresponding integral by at most
+\(E_k+C(h+\omega(h))\).
+Indeed an earlier constructed sample has its stored error, and a sample constructed within the cell differs from its value at the beginning by \(O(l)\) plus the exact modulus.
+For the predecessor update the exact predecessor has time \(u\) there by Step~1.
+Comparing the sum of the increments with the integral equation gives, for the errors at cell ends,
+\[
+ E_{k+1}^{\,\rm end}\le(1+Cl)E_k+Cl(h+\omega(h)).
+\]
+More explicitly, one can take \(E_k\) to be the maximum error at \emph{mesh endpoints} through cell \(k\), starting with zero on the initial list. Every sample strictly inside an earlier cell differs from its left mesh value by \(O(h)\), so the same sample estimate applies with this choice and the recurrence holds for \(E_{k+1}\) itself.
+Iteration gives uniform convergence at the mesh endpoints and then on the lists.
+Every finite witness on the final list persists in the approximations. This proves the proposition.
+\end{proof}
+
+Bal\'azs and Garab \cite[\S5]{BG} also ask about piecewise continuous delayed times. For monotonicity alone one can allow arbitrary jumps of nondecreasing arguments.
+
+\begin{corollary}\label{cor:jumps}
+For common cuts, \(W\) is nonincreasing if every \(\eta_j\) is merely nondecreasing with \(t-r\le\eta_j(t)\le t\), provided \eqref{eq:gate} and the coefficient bounds hold.
+This includes sample-and-hold inputs with those bounds.
+\end{corollary}
+
+\begin{proof}
+Move all components at once. A predecessor update still acts on a singleton because the cut is common, and jumps of the clocks only delete prefixes.
+In the error estimate let \(\omega_x\) be a modulus of continuity of \(x\) on the relevant compact interval.
+In a cell \(I=[v,w]\) the extra error due to the forward samples in row \(i\) is bounded by
+\[
+ M|I|\,\omega_x(\eta_{i+1}(w)-\eta_{i+1}(v)).
+\]
+For each \(\epsilon>0\), cells with argument increment exceeding \(\epsilon\) have total length at most \(h\) times the total increment divided by \(\epsilon\).
+On the other cells the modulus is at most \(\omega_x(\epsilon)\). Thus the total error tends to zero as \(h\to0\) and then \(\epsilon\to0\).
+The proof of Proposition~\ref{prop:move} now applies.
+\end{proof}
+
+For a nonzero solution we will also need to exclude loss of the entire active history.
+
+\begin{lemma}\label{lem:noext}
+Assume \eqref{eq:coeff} and \eqref{eq:gate}. If \(A(u)>0\), the first later time \(t\) with \(A(t)=0\), if any, satisfies \(H(t)=t\), so every delay vanishes at \(t\).
+In particular \(A\) remains positive if \(H<\mathrm{id}\). It also remains positive if all clocks are the identity.
+The following bound holds for any \(u\) in the evolution interval, even without \eqref{eq:gate},
+\begin{equation}\label{eq:growth}
+                     |x(t)|\le A(u)\ee^{3M(t-u)}\qquad(t\ge u).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Every value sampled at a time before \(u\) in the subsequent evolution lies in the list at \(u\), by monotonicity of the clocks.
+The integral inequality for the running supremum gives \eqref{eq:growth}.
+For identity clocks backward uniqueness of the linear ordinary differential equation suffices.
+
+Let \(t>u\) be the first time when \(A(t)=0\).
+Suppose \(H(t)<t\). Then some \(d_j(t)>0\), using \(j=m\) for component zero.
+The sender vanishes on \([\eta_j(t),t]\) and has no predecessor term on a left neighbourhood of \(t\) by \eqref{eq:gate} or the absence of \(c_0\).
+Its equation and \(b_i\ge\beta\) imply that the next sender vanishes on the image of this neighbourhood under the next clock. A continuous sampled signal zero almost everywhere there is zero everywhere.
+The image extends strictly to the left of the next stored interval and joins it at its left endpoint.
+Thus the next sender vanishes from strictly before that interval up to \(t\).
+Repeating the argument around the cycle, the predecessor now vanishes near \(t\) at each step.
+After a full circuit every stored interval, including the first one, has been extended to the left by a positive amount.
+By continuity of the clocks \(A(v)=0\) for \(v<t\) sufficiently close to \(t\), a contradiction.
+\end{proof}
+
+\subsection{When the explicit count can increase}
+
+The smallness assumption in Theorem~\ref{thm:robust} cannot be used to keep this same formula for \(V\).
+There is a local characterization for each linear equation.
+A related restriction on a prescribed sign count appears in Fusco and Rocha \cite[Theorem 6.1 and Lemma 6.2]{FR}. Under domain assumptions on a scalar semigroup on \(C[0,1]\), they deduce locality of its generator. Here a reverse input can introduce a new sign at the end of a stored interval.
+
+\begin{proposition}\label{prop:necessary}
+For \(m\ge3\), \(W\) is nonincreasing for every initial time and history in \eqref{eq:lin} if and only if \eqref{eq:gate} holds.
+For \(m=2\) the necessary and sufficient conditions, almost everywhere, are
+\[
+ c_1=0\ \text{where }d_1,d_2>0,\qquad
+ b_1+\delta c_1\ge0\ \text{where }d_1>0,\ d_2=0 .
+\]
+\end{proposition}
+
+\begin{proof}
+Sufficiency follows from Proposition~\ref{prop:move}. In the two-dimensional case, where \(d_1>0,\ d_2=0\), replace \(b_1\) by \(b_1+\delta c_1\) and \(c_1\) by zero without changing the equation.
+
+If a condition fails on a set of positive measure, take a common Lebesgue point \(t\) of the coefficients there and an offending \(j\).
+We have \(d_j(t)>0\). Prescribe \(x^j(t)=0\) with \(x^j\) strictly negative earlier in its history.
+Choose \(x^{j-1}(t)\) large positive and \(\delta_j x^{j+1}(\eta_{j+1}(t))=-1\), so the right derivative of \(x^j\) at \(t\) is positive.
+For \(m\ge3\) constant nonzero histories in all other coordinates suffice.
+For \(m=2,\ d_2(t)>0\), join \(x^0(\eta_2(t))=-\delta\) to \(x^0(t)>0\) linearly, taking the older part constant.
+In the remaining case \(\delta=-1,\ d_2(t)=0,\ c_1(t)>b_1(t)\), use \(x^0=1\) on the initial history.
+The asserted right derivative follows in each case by averaging the integral equation at \(t\).
+For small advances, a negative sample in the interior of the \(j\)-th history persists, as does the negative signed input on its right. All old changes can still be witnessed. The new positive endpoint between these two signs adds two changes.
+\end{proof}

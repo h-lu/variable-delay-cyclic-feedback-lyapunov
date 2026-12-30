@@ -1,0 +1,179 @@
+\subsection{A sharp condition on the iterates under a growth bound}\label{sub:growth}
+
+We now return to the nonlinear one-way system of \cite{BG}, including the scalar case,
+\begin{equation}\label{eq:bg}
+ \dot x^i=f^i(t,x^i,x^{i+1})\quad(i<N),\qquad
+ \dot x^N=f^N(t,x^N,x^0(\eta(t))) .
+\end{equation}
+Here \(\eta=\eta_m\) and \(W\) counts the interval \([\eta(t),t]\) of \(x^0\) followed by the other current components, if any.
+We assume \textup{(H1)--(H3)} as in Section~\ref{sec:intro} and use classical solutions as in \cite[\S2.1]{BG}.
+Condition \textup{(H4)} requires, on each bounded box, a constant \(C\) independent of time with
+\begin{equation}\label{eq:sourcegrowth}
+                    |f^i(t,u,v)|\le C(|u|+|v|).
+\end{equation}
+Bal\'azs and Garab \cite[Theorems 3.9 and 3.10]{BG} impose a common Lipschitz bound on all iterates of \(\eta\).
+We determine exactly how fast a bound can grow if it is to guarantee their finiteness conclusion for every equation.
+
+Let \(L_0=1\) and let \(1\le L_n<\infty\) be nondecreasing with \(L_{n+j}\le L_nL_j\).
+Given any nondecreasing bounds \(B_n\ge1\) for \(\Lip(\eta^n)\), we may first take their submultiplicative minorant
+\[
+            L_n=\min\{B_{j_1}\cdots B_{j_k}:j_l\in\N,\ j_l\ge1,\ \textstyle\sum_l j_l=n\},\qquad n\ge1.
+\]
+The bounds on the iterates are equivalent by composition. Concatenating partitions gives submultiplicativity, and shortening a partition by one unit gives monotonicity.
+
+\begin{theorem}\label{thm:growth}
+Fix \(m=N+1\ge1\) and either sign \(\delta\).
+\begin{enumerate}
+\item If \(\sum_{n\ge1}L_n^{-1}=\infty\), then for every equation \eqref{eq:bg} satisfying \textup{(H1)--(H4)} and \(\Lip(\eta^n)\le L_n\) the following conclusions hold.
+A backwards-bounded entire solution with \(x(\eta^n(\sigma))=0\) for all \(n\ge0\) at some \(\sigma\) is identically zero. Every backwards-bounded entire solution has \(W(t)<\infty\) for all \(t\). For a nonzero such solution each component has finitely many zeros on compact intervals.
+\item If \(\sum_{n\ge1}L_n^{-1}<\infty\), there is such a system with smooth rows and a smooth clock satisfying
+\[
+ \begin{gathered}
+ \Lip(\eta^{\pm n})\le L_n,\qquad
+ 0<\inf_t(t-\eta(t))\le\sup_t(t-\eta(t))<\infty,\\
+ f^i(t,0,v)=\delta_i v,\qquad |f^i(t,u,v)|\le |v| .
+ \end{gathered}
+\]
+It has a nonzero entire solution bounded by one, with \(x(\eta^n(0))=0\) for all \(n\ge0\) and infinitely many sign changes of \(x^0\) on \([\eta(0),0]\).
+With \eqref{eq:sourcegrowth} in place of the last bound, one can also require this orbit to lie on a backwards-bounded pullback attractor.
+\end{enumerate}
+\end{theorem}
+
+For example, if \(L_n=(1+\epsilon n)^p\) with \(\epsilon>0\) and \(p\ge0\), the series diverges exactly for \(p\le1\).
+In particular the one-step speed bounds in part~\textup{(2)} can be arbitrarily close to one.
+
+\begin{proof}
+\partpf{1}
+The argument uses a weighted maximum over the earlier samples. Its successive levels play a role similar to the levels of the derivative maximum in Bang's proof of quasianalyticity, see \cite[\S2, Lemma 2.1 and Corollary 2.3]{NSV}.
+Here the differentiation is with respect to different increasing functions in each row.
+
+We give the estimate for several clocks. Let the entire solution be backwards bounded. Suppose \eqref{eq:samples} holds with \(H^n(\sigma)\to-\infty\), and on the past of \(\sigma\) we have
+\begin{equation}\label{eq:multi-growth}
+ |\dot x^i|\le C\big(|x^i|+|x^{i+1}\circ\eta_{i+1}|
+                         +\mathbf 1_{\{d_i=0\}}|x^{i-1}|\big),
+\end{equation}
+omitting the predecessor for \(i=0\).
+On \(J=[H(\sigma),\sigma]\) put
+\[
+     G_{i,n}=F_i\circ H^n,\qquad z_{i,n}=x^i\circ G_{i,n},\qquad
+     Z=\max_{i,n\ge0}\ee^{-n}|z_{i,n}| ,
+\]
+where \(0\le i\le N\) and \(n\ge0\).
+The maximum is continuous by uniform decay of the weighted tail. Both endpoint values are zero.
+The variation measure of \(\ee^{-n}z_{i,n}\) is bounded by
+\[
+                  C(2+\ee) Z\,\mathrm dG_{i,n}.
+\]
+Indeed when the predecessor contributes we have \(G_{i-1,n}=G_{i,n}\) there, and only the last row uses a term with index \(n+1\).
+
+Suppose \(Z\) attains a positive value.
+For every sufficiently large integer \(k\), take the interval \(J_k\) from the first attainment of \(\ee^{-k}\) to the first attainment of \(\ee^{1-k}\), reading from the left endpoint of \(J\).
+Their interiors are disjoint.
+At the higher end choose an attaining pair \(i,n\).
+By boundedness in the past we have \(n\le k+c\) with a fixed integer \(c\ge0\).
+Taking the increment of this weighted coordinate gives
+\begin{equation}\label{eq:levels}
+      \int_{J_k}\mathrm dG_{i,n}\ge (1-\ee^{-1})/(C(2+\ee)).
+\end{equation}
+If \(\mathrm dG_{i,n}\le L_n\mu\) on \(J\) for a fixed finite atomless measure \(\mu\), summation gives a contradiction since \(\sum_k1/L_{k+c}=\infty\).
+Thus all the aligned coordinates vanish on \(J\) and every preceding circuit.
+They cover the past up to their respective \(F_i(\sigma)\).
+In the one-way system \(F_i=\mathrm{id}\), \(H=\eta\), and ordinary length serves as \(\mu\).
+Here the iterates tend to \(-\infty\) by strict retardation and continuity.
+All components consequently vanish up to \(\sigma\), hence everywhere by \eqref{eq:sourcegrowth} and Gronwall's inequality.
+
+In fact every component of a nonzero solution has only finitely many distinct zeros on each compact interval.
+We need only propagation of accumulating zeros, a variant of the propagation of alternating signs in \cite[Lemma 3.7]{BG}.
+If a component has distinct zeros converging monotonically to \(\sigma\), its input must also have zeros accumulating at \(\sigma\) on the same side.
+Otherwise the input has constant strict sign there, so by \textup{(H2)} all the component zeros there are simple crossings in the same direction, which is impossible.
+Across the last row these input zeros are zeros of \(x^0\) accumulating at \(\eta(\sigma)\) by strict increase.
+Starting at an accumulation for \(x^0\) and repeating around the circuit now gives the sampled vector zeros, a contradiction.
+
+For several clocks, the conclusions on sampled zeros and finite variation apply under \eqref{eq:multi-growth} whenever the local linear representation of \eqref{eq:lin}, \eqref{eq:coeff}, \eqref{eq:gate} holds with bounds on compact time intervals.
+Indeed one then uses Proposition~\ref{prop:move} from the aligned cut at \(\sigma\) and the local argument of Theorem~\ref{thm:finite}(2), including the case of a finite limiting iterate.
+It suffices to have the measure condition for each \(\sigma\) with \(H^n(\sigma)\to-\infty\).
+Another sufficient condition is uniform integrability of the densities of all \(\mathrm dG_{i,n}\) relative to a finite measure on \(J\).
+This too contradicts \eqref{eq:levels}, since the measures of the pairwise disjoint interiors tend to zero and the \(\mathrm dG_{i,n}\) have no atoms.
+
+\partpf{2}
+We first transfer functions on a reference interval to successive delay intervals. We then construct smooth rows realizing the prescribed orbit and add dissipation outside a box.
+The construction of the reference functions occupies the next subsection.
+
+\step{1}{From reference functions to physical time}
+Write \(a_n=1/L_n\). We use functions \(X_k,T_k,P_k^*\) on \([-1,0]\), \(k\ge0\), with the following properties.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item The \(X_k\) are smooth, bounded by one, vanish at both endpoints and change sign infinitely often near zero.
+We have \(X_k'=T_k X_{k+1}\), with \(T_k\) smooth and equal to one on a neighbourhood of the zero set of \(X_k\).
+\item The \(P_k^*\) are nonnegative and smooth, with uniformly bounded integrals, and \(P_k^*\ge |T_k|\) wherever \(|T_k|>1\).
+For each \(n\ge0\) the function
+\begin{equation}\label{eq:smoothsum}
+       W_n^*(s)=\sum_{j\ge0}a_{|n-j|}
+                      \sum_{i=0}^N P_{jm+i}^*(s)
+\end{equation}
+is continuous, smooth in the interior, zero at the endpoints and identically zero near every interior zero of any \(X_k\).
+\end{enumerate}
+Lemma~\ref{lem:array} below proves their existence.
+
+Choose \(g(v)=1+\int_0^v h(w)\dif w\), where \(h\) is smooth, takes values in \([0,1]\), is zero below \(1/2\) and one above \(1\).
+Then \(\max(1,v)\le g(v)\le1+v\) for \(v\ge0\), and \(vg'(v)\le g(v)\).
+Use \(D_n=g(W_n^*)\) as a density of physical time.
+It is smooth and identically one near both endpoints.
+Since \(\sum a_j<\infty\), the numbers \(l_n=\int_{-1}^0 D_n\) lie in \([1,C_m]\) for some finite \(C_m\).
+Submultiplicativity and monotonicity give
+\(a_b a_{|n-j|}\le a_{|n+b-j|}\le L_b a_{|n-j|}\).
+Since \(g\) is nondecreasing and \(g(v)/v\) is nonincreasing on \(v>0\), we have
+\begin{equation}\label{eq:time-ratio}
+                         a_b\le D_{n+b}/D_n\le L_b .
+\end{equation}
+
+Place consecutive intervals of lengths \(l_n\) backwards from zero, starting with \(n=0\).
+Let \(t_n:[-1,0]\to\R\) parametrize interval \(n\) increasingly by \(t_n'=D_n\).
+Set
+\[
+       \eta(t_n(s))=t_{n+1}(s),\qquad
+       x^i(t_n(s))=\delta^n X_{nm+i}(s).
+\]
+The lag is at least one, by integrating \(D_n\) on \([-1,s]\) and \(D_{n+1}\) on \([s,0]\), and at most \(2C_m\).
+Continue \(\eta(t)=t-l_0\) for \(t\ge0\).
+The clock is smooth across the joins since the densities are one near the endpoints.
+The derivative of \(\eta^b\) on interval \(n\) is \(D_{n+b}/D_n\).
+Starting at positive time one first takes translations, then at most \(b\) steps from interval zero.
+Hence \eqref{eq:time-ratio} gives both Lipschitz bounds in the theorem.
+
+\step{2}{The row functions}
+On interval \(n\), put \(k=nm+i\) and \(d_i^*(t_n(s))=T_k(s)/D_n(s)\).
+By \eqref{eq:smoothsum}, \(|d_i^*|\le1\).
+Moreover \(d_i^*=1\) on a neighbourhood of the zero set of \(x^i\) in the interval.
+Choose a smooth even function \(\psi_k:\R\to[0,1]\), zero near zero and one at all \(x^i(t)\) with \(d_i^*(t)\ne1\).
+This is possible since the closure of these times is compact and disjoint from the zero set.
+Set
+\begin{equation}\label{eq:growthrow}
+           f^i(t,u,v)=\delta_i v\big[1+(d_i^*(t)-1)\psi_k(u)\big].
+\end{equation}
+These functions equal \(\delta_i v\) near the joins.
+For the last input the signs agree since \(\delta\delta^{n+1}=\delta^n\).
+The differential equations follow from \(X_k'=T_kX_{k+1}\), including at the joins where the derivatives are zero.
+The block endpoints include every \(\eta^n(0)\).
+
+For positive time replace the bracket in \eqref{eq:growthrow} by \(1-\chi(t)\psi(u)\) with smooth cutoffs in \([0,1]\), \(\chi=0\) near zero, \(\chi=1\) for \(t\ge1/4\), \(\psi=0\) near zero and \(\psi=1\) for \(|u|\ge1\).
+The method of steps gives the forward solution.
+Starting with current values zero and past bounded by one, \(|f^i|\le |v|\) gives \(|x(t)|\le\ee^t-1\) up to \(1/4\), by Gronwall's inequality for the running supremum.
+After that time the velocities vanish at and beyond the faces \(|x^i|=1\), giving the asserted bound.
+
+\step{3}{A pullback attractor}
+To impose dissipation replace \(f^i\) by
+\(\zeta(u)f^i-(1-\zeta(u))u\), with a smooth cutoff \(\zeta\in[0,1]\) equal to one for \(|u|\le1\) and zero for \(|u|\ge2\).
+This preserves the solution and all the source conditions \textup{(H1)--(H4)}.
+Each component now has velocity \(-x^i\) for \(|x^i|\ge2\).
+Hence the closed history ball of radius two is forward invariant and absorbs every bounded set in a time uniform in the start, allowing \(r\) units for the initial past to pass.
+This holds on the full history space or the reduced space of \cite[(2.1)]{BG}.
+At each terminal time take the intersection of the closures of the images of this ball from all earlier starting times.
+These sets are nested and compact once the elapsed time exceeds \(r\), by the uniform derivative bound on the ball.
+The intersection attracts every bounded set as the starting time tends to \(-\infty\), by absorption and nested compactness.
+The solution maps are continuous by the integral equation and local derivative bounds.
+They map these intersections onto one another, by factoring at the intermediate time and using continuity on nested compact sets.
+Thus the intersections form a backwards-bounded pullback attractor.
+It contains the constructed orbit, whose count at zero is infinite.
+\end{proof}
+
+\input{array}

@@ -1,0 +1,154 @@
+\subsection{Prescribed clocks}
+
+Suppose \eqref{eq:pattern} fails at \(j\in J\).
+We prescribe \(p=x^{j-1}\) and \(q=x^j\) on intervals separated by long gaps. At a zero of \(q\), the current and delayed values entering its equation will determine which direction of crossing is possible.
+In each construction the magnitudes of all allowed links are uniformly positive.
+
+We use continuous tent functions on specified intervals, linear on both halves with value one at the midpoint and zero at and beyond the ends.
+For a continuous signal \(f\) of constant sign and modulus at least \(\kappa>0\) on an interval of length \(l\), its integral against such a tent has modulus at least \(\kappa l/2\).
+Thus a nonnegative multiple of the tent added to a coefficient can change the corresponding integral by any amount of the indicated sign, with a uniform bound on the multiple for bounded amounts and fixed \(\kappa,l\).
+
+\begin{proof}[Proof of necessity in Theorem~\ref{thm:graph}]
+We treat both delay classes together except for the placement of the zeros in the positive two-component case.
+
+\casepf{1}{\(m\ge3\) or \(\delta=-1\)}
+In both classes there is \(a>0\) such that \(d_j(T)\ge a\) at arbitrarily large \(T\).
+Choose a sequence of these \(T\)'s more than \(100r\) apart. In each block put
+\[
+ u=\eta_j(T)+a/4,\qquad t=\eta_j^{-1}(u).
+\]
+Then \(T<t\le T+r\) and \(t-u\ge3a/4\).
+We will have \(p(t)=q(u)=0\) but \(p(u)>0\).
+On \([u-8r,u+8r]\) let
+\begin{equation}\label{eq:pulse}
+                q(s)=(s-u)\left(1-\frac{(s-u)^2}{64r^2}\right)^2 ,
+\end{equation}
+and let \(q=0\) outside all these intervals.
+Then \(q\) is \(C^1\), \(q'(u)=1\) and \(|q'|\le1\).
+For \(m\ge3\) take the other components besides \(p,q\) constant of modulus one, choosing \(\delta_j x^{j+1}=-1\).
+In row \(j-1\) write \(g=0\) unless \(j-1\in J\), in which case \(g\) is a small positive multiple of the constant \(x^{j-2}\).
+
+On each \([l_-,l_+]=[t-12r,t+12r]\) take a continuous cutoff \(\chi\) equal to one on \([t-10r,t+10r]\), linear down to zero at \(l_\pm\) and zero outside the blocks.
+We prescribe
+\begin{equation}\label{eq:primitive}
+ p'=\chi\big(b_{j-1}(q\circ\eta_j)+g\big),\qquad
+             p(l_-)=1,\quad p(t)=0,\quad p(l_+)=1 .
+\end{equation}
+We start with \(b_{j-1}=b_*>0\), with \(b_*,|g|\) so small that the integral of the absolute value on the right of \eqref{eq:primitive} over a block is less than \(1/8\).
+We then add nonnegative multiples of tents on \([t-3r,t-2r]\) and \([t+2r,t+3r]\) to \(b_{j-1}\) to attain the two increments \(-1,1\).
+Indeed \(r\le|\eta_j(s)-u|\le4r\) on both supports, and \(q(\eta_j(s))\) is negative on the first and positive on the second.
+The multiples are uniformly bounded.
+Let \(p=1\) between blocks. Outside \([t-3r,t+3r]\) in each block we have \(p\ge7/8\), by integration from the nearer endpoint.
+Thus \eqref{eq:primitive} is the required equation with continuous bounded diagonal
+\[
+ a_{j-1}=(\chi-1)(b_{j-1}(q\circ\eta_j)+g)/p
+\]
+where \(\chi\ne1\), and zero elsewhere.
+
+Set \(v=1\) for \(m\ge3\) and \(v=p\circ\eta_2\) for \(m=2,\ \delta=-1\).
+We claim that for sufficiently small \(|g|\),
+\begin{equation}\label{eq:denom}
+                    \inf_{\R}(p+q^2)>0,\qquad \inf_{\R}(v+q^2)>0 .
+\end{equation}
+For \(g=0\) the function \(p\) is nonnegative, nonincreasing up to \(t\) and nondecreasing afterwards in each block.
+For \(|s-u|\le a/8\), both \(s,\eta_2(s)\) precede \([u+a/4,u+a/2]\).
+On this interval
+\[
+                 u-r\le\eta_j\le\eta_j(T)=u-a/4 ,
+\]
+so the integral of \(b_*|q\circ\eta_j|\) there gives a uniform positive lower bound for \(p(s)\) and \(p(\eta_2(s))\).
+If either value is below \(7/8\) then \(s\in[t-3r,t+4r]\) for some block.
+Here \(|s-u|\le5r\), so \eqref{eq:pulse} bounds \(|q|\) away from zero outside the \(a/8\)-neighbourhood of \(u\).
+This proves \eqref{eq:denom} at \(g=0\).
+Changing \(g\) changes each prescribed integral before the tent adjustment by at most \(24r|g|\), and hence \(p\) by at most \(48r|g|\), using the common endpoint data. This proves the claim.
+
+Now let
+\[
+ A=\frac{2+q'}{p+q^2},\qquad B=\frac{2}{v+q^2},\qquad
+ c_j=A,\quad b_j=B,\quad a_j=(A-B)q .
+\]
+Then \(q'=A p-B v+a_jq\).
+In each constant row take unit magnitudes for the permitted links and solve for the diagonal by division by that constant.
+All coefficients have the required bounds, and \(q(t)>0\) at the adjacent zeros in row \(j-1\).
+
+\casepf{2}{\(m=2,\ \delta=1\)}
+Both inputs to \(q\) have positive coefficients. We arrange for \(q\) to cross upwards at \(u_1\) with
+\[
+              p(u_1)>0,\qquad p(\eta_2(u_1))=0 .
+\]
+Thus the adjacent zero will occur in row \(1\).
+
+We first choose the times. In each block write
+\[
+ u_0=\eta_1(t_0),\qquad w=\eta_2(u_1),\qquad t_1=\eta_1^{-1}(u_1).
+\]
+We need constants \(h,b>0\), common to all blocks, such that
+\begin{equation}\label{eq:schedule}
+\begin{aligned}
+ w+2h&\le t_0,\qquad t_0+2h\le u_1,\qquad u_1+3h\le t_1,\\
+ \eta_1(w+h)&\le u_0-b,\qquad
+ u_0+b\le\eta_1(u_1+h)\le\eta_1(u_1+2h)\le u_1-b,\\
+ \eta_2(s)&\le w-h\qquad (|s-u_0|\le b).
+\end{aligned}
+\end{equation}
+We take \(b\le h\) and keep the different \(t_0\)'s more than \(100r\) apart.
+
+\partpf{1}
+Suppose both delays are at least \(a>0\).
+Put \(h=a/4\). Among \(\lceil8r/a\rceil\) consecutive intervals of length \(h\) starting arbitrarily late, some interval has \(\eta_1\)-increment at least \(h/2\), since the total increment is at least the total length minus \(r\).
+Choose \(t_0\) with \(u_0\) the midpoint of the image of this interval.
+Then \(\eta_1(t_0-h)\le u_0-h/4\) and \(\eta_1(t_0+h)\ge u_0+h/4\).
+Take \(w=t_0-2h,\ u_1=\eta_2^{-1}(w)\).
+The two lower bounds on the delays now give \eqref{eq:schedule} with \(b=h/4\), using \(u_0\le t_0-4h\) for the last inequality.
+
+\partpf{2}
+Suppose \(d\) is recurrent and both delays are positive at \(u_*\).
+Take \(u_1=u_*+s_n\) along the returning sequence, and set \(t_0=(w+u_1)/2\).
+After translation back by \(s_n\) these times converge to the corresponding times obtained from \(u_*\).
+This holds also for \(t_1\), by bounded delays and strict increase of the limiting clock.
+In the limit \(w<t_0<u_1<t_1\) and \(\eta_2(u_0)<w\).
+Choose \(h>0\) small and then \(b>0\) small so that all the required margins in \eqref{eq:schedule} hold strictly in the limit, using strict increase of \(\eta_1\) and continuity of \(\eta_2\).
+They then hold on a subsequence.
+
+In either class, let \(L=u_1-u_0\) and put
+\[
+ q(s)=-\frac{L}{\pi}\sin\frac{\pi(s-u_0)}{L}\qquad(u_0\le s\le u_1).
+\]
+Elsewhere use \(q(s)=(2r/\pi)\sin(\pi\min\{z,r\}/(2r))\), where \(z\) is the distance to the union of these intervals.
+Thus \(q\) is \(C^1\) with slopes \(-1,1\) at \(u_0,u_1\), and \(2h\le L\le2r\).
+
+On \([l_-,l_+]=[w-3r,t_1+3r]\) choose \(\chi\) as in Case~1, now equal to one on \([w-2r,t_1+2r]\).
+Use \(p'=\chi b_0(q\circ\eta_1)\) to attain
+\[
+              p(l_-)=-1,\quad p(w)=0,\quad p(t_0)=1,\quad p(l_+)=-1 .
+\]
+Outside the blocks we set \(p=-1\).
+We start with \(b_0\) a positive constant so small that \(\int_{l_-}^{l_+}\chi b_0|q\circ\eta_1|<1/8\) on every block.
+For the three increments we add nonnegative multiples of tents on
+\([w-h,w]\), \([w,w+h]\) and \([u_1+h,u_1+2h]\), respectively.
+By \eqref{eq:schedule} the signal \(q\circ\eta_1\) has the required signs \(+,+,-\) there, with uniform lower bounds in modulus. Thus all three increments can be attained with bounded multiples.
+We have \(|p|\le9/8\), with \(p\le-7/8\) up to \(w-h\) in the block and \(p\ge7/8\) on \([t_0,u_1+h]\).
+As in \eqref{eq:primitive}, we use the diagonal to implement the cutoff where \(p\) is bounded away from zero.
+
+Write \(v=p\circ\eta_2\).
+Near \(u_0\) we have \(v\) below \(-1/2\) by \eqref{eq:schedule}, while near \(u_1\) we have \(p>1/2\).
+These neighbourhoods have uniformly positive widths.
+For \(y_\pm=\max(\pm y,0)\), put
+\[
+ F=q'-(p+v)/16,\qquad D_\pm=\frac{F_\pm}{q^2+p_\pm^2+v_\pm^2},
+\]
+taking zero when the numerator vanishes.
+On uniform neighbourhoods of \(u_0,u_1\), \(F\) has the sign of the corresponding slope. The denominator for that sign is bounded away from zero there, and \(|q|\) is bounded below elsewhere.
+Thus \(D_\pm\) are bounded and continuous. Finally
+\[
+ c_1=1/16+D_+p_++D_-p_-,\qquad
+ b_1=1/16+D_+v_++D_-v_-,\qquad a_1=(D_+-D_-)q
+\]
+give \(q'=c_1p+b_1v+a_1q\).
+At each \(u_1\) we have \(q(u_1)=v(u_1)=0\) and \(p(u_1)>0\), as required.
+\end{proof}
+
+Case~1 used only \(\limsup_{t\to\infty}d_j(t)>0\) for one \(j\in J\).
+In Case~2 it suffices that some sequence of translates converge locally uniformly to delays with strictly increasing clocks and a common instant of positive delay.
+In particular this holds if the clocks and their inverses have a common modulus of continuity and \(\limsup_{t\to\infty}\min(d_1(t),d_2(t))>0\), by compactness on bounded intervals.
+

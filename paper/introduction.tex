@@ -1,0 +1,225 @@
+\section{Introduction}\label{sec:intro}
+
+A sign change in a delayed signal remains relevant until the receiving equation has used it.
+For a cyclic chain with one delay, Mallet-Paret and Sell
+\cite{MPS1,MPS2} count sign changes along the stored signal and the current components in succession.
+Bal\'azs and Garab \cite{BG} developed this theory for a unidirectional chain with a variable delay. They conjectured an extension to
+\begin{equation}\label{eq:source}
+\begin{aligned}
+ \dot x^0(t)&= f^0(t,x^0(t),x^1(t-\tau_1(t))),\\
+ \dot x^i(t)&= f^i(t,x^{i-1}(t),x^i(t),x^{i+1}(t-\tau_{i+1}(t))),
+                    &&1\le i\le N ,
+\end{aligned}
+\end{equation}
+possibly under additional delay hypotheses \cite[\S5, (5.1)]{BG}.
+We set \(x^{N+1}=x^0\) as functions, applying the delay in the last row once. In \cite[(2.2)]{BG} the endpoint notation already includes that delay.
+The essential difficulty is that row \(1\) reads \(x^0(t)\) even when row \(0\) reads a past value of \(x^1\).
+We show that this two-way interaction alone can prevent strict drops for \emph{any} continuous strictly increasing delayed times with delays bounded above and away from zero.
+We also prove a recovery theorem allowing every link in \eqref{eq:source} to be present at all times.
+
+\subsection{The question about strict drops}
+
+Write \(m=N+1\ge2\), let \(\delta\in\{1,-1\}\), and set \(\delta_i=1\) for \(i<N\) and \(\delta_N=\delta\).
+For a delay \(d_j=\tau_j\) put \(\eta_j(t)=t-d_j(t)\), \(1\le j\le m\).
+We call \(\eta_j\) a clock. We first consider linear equations
+\begin{equation}\label{eq:lin}
+ \dot x^i(t)=a_i(t)x^i(t)+c_i(t)x^{i-1}(t)
+           +\delta_i b_i(t)x^{i+1}(\eta_{i+1}(t)),\qquad 0\le i\le N .
+\end{equation}
+The term with \(c_0\) is absent. All clocks are continuous and strictly increasing with \(0\le d_j\le r\), \(r>0\).
+The coefficients are measurable and, for some \(M\ge1\) and \(0<\beta\le M\), satisfy
+\begin{equation}\label{eq:coeff}
+ |a_i|\le M,\qquad 0<\beta\le b_i\le M,\qquad 0\le c_i\le M .
+\end{equation}
+Thus \(b_{j-1}\) measures the influence of component \(j\) on component \(j-1\), and \(c_j\) measures the reverse influence.
+We will also apply \eqref{eq:lin} and its perturbations to differences of nonlinear solutions.
+
+For \(d_1=\cdots=d_N=0\), \(d_m>0\) and \(c_i=0\), the count in \cite[\S2.2]{BG} uses \(x^0|_{[\eta_m(t),t]}\) followed by \(x^1(t),\ldots,x^N(t)\).
+One omits zeros and rounds the number of changes up to even parity for \(\delta=1\) and odd parity for \(\delta=-1\).
+In the nonlinear version, \cite[(H1)--(H3)]{BG} require continuity in time, \(C^1\) dependence on the two state arguments, and
+\[
+  \delta_i v f^i(t,0,v)>0\ (v\ne0),\qquad
+  \delta_i D_3 f^i(t,0,0)>0
+\]
+with a continuous strictly increasing delayed time \(\eta_m\) and \(0<d_m\le r\).
+Suppose the final segment is nonzero and the indicated times belong to the solution interval. Their Theorems 3.3--3.5 give nonincrease and, for finite final count, a strict drop from \(\eta_m^2(t)\) to \(t\) at an adjacent pair of zeros.
+Equality of finite counts at \(\eta_m^3(t)\) and \(t\) implies regularity of the final segment, in particular simplicity of the zeros on its active interval.
+For finiteness on backwards-bounded entire solutions, their Theorem 3.9 also assumes a uniform linear growth estimate on bounded sets and a common Lipschitz bound for all iterates of \(\eta_m\).
+
+The normalized bidirectional system of Mallet-Paret and Sell has simultaneous internal neighbours and a single unit delay in the last equation.
+Since the full text of \cite{MPS1} was unavailable, we use the authors' restatement in \cite[\S4, (4.1)--(4.5), Theorems 4.1 and 4.2]{MPS2}.
+Let \(x\) be a nontrivial solution whose interval contains both \(t-3\) and \(t\).
+By their Theorem~4.2 the count \(v\) satisfies \(v(t-3)>v(t)\) or \(v(t)=\infty\) in either of two cases at \(t\).
+In part~(a) two adjacent entries vanish. In part~(b) \(x^i(t)=0\) for some \(i\ge1\) and its two signed neighbours have the same strict sign.
+In both cases the last row uses the delayed successor.
+
+Time shifts can collect constant delays in a one-way cycle \cite[\S2.1]{G20}.
+In \eqref{eq:source} an increasing homeomorphism of time in each component conjugates the composition of argument maps around each loop. On the loop between \(j-1\) and \(j\) this composition is \(\eta_j\), so both inputs can be simultaneous only if \(d_j\equiv0\).
+For translations this is the delay-sum invariant of \cite[Lemma 2]{LPK}.
+
+We specify the part of the conjecture that the counterexamples address.
+Write \(x_t(\theta)=x(t+\theta)\) for \(-r\le\theta\le0\), and let
+\(\X=C([-r,0],\R^m)\) with the supremum norm induced by the maximum norm on \(\R^m\).
+Let \(\N_0=\{0,1,\ldots\}\), \(\Pset=\{p\in\N_0:(-1)^p=\delta\}\) and \(p_0=\min\Pset\).
+For clocks \(\eta\) set
+\begin{equation}\label{eq:proj}
+ \pi_i^\eta(t)\phi=(\phi^i(0),\phi^{i+1}(-d_{i+1}(t)))\qquad(0\le i\le N).
+\end{equation}
+An adjacent zero at \(t\) means \(\pi_i^\eta(t)x_t=0\) for some \(i\).
+We ask for a function \(V:\R\times\X\to\N_0\cup\{\infty\}\) satisfying the following conditions, writing \(V(t)=V(t,x_t)\) along a solution.
+\begin{enumerate}[label=\textup{(V\arabic*)},ref=\textup{(V\arabic*)}]
+\item\label{v:mono} \(V\) is nonincreasing along every solution.
+\item\label{v:finite} \(V\) is finite on every backwards-bounded entire solution.
+\item\label{v:drop} For some \(D>0\), if \(x_t\ne0\), \(V(t)<\infty\) and there is an adjacent zero at \(t\), then \(V(t-D)>V(t)\) whenever the equation holds on \([t-D,t]\).
+\end{enumerate}
+The lookback \(D\) may depend on the system. The source conjecture does not specify a drop criterion for \eqref{eq:source}. Condition \ref{v:drop} uses exactly the delayed input in the row where the output vanishes.
+
+Our first result concerns uniformity over all strengths of a prescribed set of links.
+Fix the clocks and a set \(J\subset\{1,\ldots,N\}\) of allowed reverse links. Require \(c_j=0\) off \(J\).
+The bounds in \eqref{eq:coeff} may depend on the equation.
+Call the delay vector \(d\) recurrent if \(d(\cdot+s_n)\to d\) locally uniformly for some \(s_n\to+\infty\).
+This includes periodic and Bohr almost periodic delays.
+
+\begin{mainthm}\label{thm:graph}
+Every equation of this pattern admits a functional satisfying \ref{v:mono}--\ref{v:drop} if
+\begin{equation}\label{eq:pattern}
+ \begin{cases}
+ d_j\equiv0\quad(j\in J),&m\ge3\ \text{or}\ \delta=-1,\\
+ d_1d_2\equiv0\quad\text{if }1\in J,&m=2,\ \delta=1 .
+ \end{cases}
+\end{equation}
+The condition is also necessary for this universal assertion in either of the following classes of prescribed delays.
+\begin{enumerate}
+\item Each delay is either identically zero or bounded away from zero.
+\item The delay vector is recurrent.
+\end{enumerate}
+If \eqref{eq:pattern} fails in either class, there are continuous coefficients with all \(c_j\), \(j\in J\), bounded away from zero, and a bounded entire solution with \(x_t\ne0\) and an adjacent zero at arbitrarily large times \(t\).
+\end{mainthm}
+
+Thus for delays bounded away from zero, restrictions on the clocks alone cannot give the three properties over all feedback strengths if even one reverse link is allowed.
+In the positive two-component cycle, the two inputs in row \(1\) coincide when \(d_2=0\), which explains the exception in \eqref{eq:pattern}.
+For prescribed constant delays violating \eqref{eq:pattern}, one can take constant coefficients except when \(m=2,\ \delta=-1,\ d_2=0\) (Corollary~\ref{cor:constantgraph}).
+In Theorem~\ref{thm:fixed} we construct two imaginary characteristic roots. A rational frequency ratio gives repeated zeros of any three fixed linear observations on some nonzero solution. An irrational ratio gives an invariant minimal two-torus.
+With several disjoint delayed pairs the dimension of the torus can grow with the number of pairs.
+
+\subsection{Recovery with all reverse links present}
+
+The values of component \(j\) on \([\eta_j(t),t]\) are still needed at time \(t\). We measure the reverse coupling by its integral over this interval.
+Take fixed measurable envelopes \(0\le C_j,E\le M\) and require
+\begin{equation}\label{eq:small}
+ \sup_t\int_{\eta_j(t)}^t C_j(s)\dif s\le\nu\quad(1\le j\le N),\qquad
+ \sup_t\int_{t-r}^t E(s)\dif s\le\nu .
+\end{equation}
+For \(c_j\le C_j\), consider all solutions of
+\begin{equation}\label{eq:incl}
+ \dot x^i(t)=a_i(t)x^i(t)+c_i(t)x^{i-1}(t)
+        +\delta_i b_i(t)x^{i+1}(\xi_{i+1}(t))+e_i(t),
+\end{equation}
+where \eqref{eq:coeff} holds and the measurable arguments and errors satisfy
+\begin{equation}\label{eq:errors}
+ t-r\le\xi_j(t)\le t,\qquad |\xi_j(t)-\eta_j(t)|\le\nu,\qquad
+ |e_i(t)|\le E(t)\norm{x_t}.
+\end{equation}
+We refer to \(\eta\) as the nominal clocks and \(\xi\) as the actual arguments.
+The map \(\pi_i^\xi(t)\) is given by \eqref{eq:proj} with lag \(t-\xi_{i+1}(t)\).
+
+For uniform constants fix a common modulus of continuity for the nominal clocks and their inverses. Assume either
+\begin{equation}\label{eq:gap}
+ H=\eta_m\circ\cdots\circ\eta_1,\qquad
+ t-H(t)\ge a>0\quad(t\in\R),
+\end{equation}
+or \(\eta_j=\mathrm{id}\) for all \(j\).
+The latter choice allows arbitrary measurable delays in \([0,\nu]\).
+
+\begin{mainthm}\label{thm:robust}
+Fix \(m,\delta,r,M,\beta,a\), the modulus, \(\lambda>0\) and a desired finite level \(p_*\in\N_0\).
+There are \(\nu_0>0,\ D>0,\ P\in\Pset\) with \(P\ge p_*\), and \(\gamma>0\) with the following property.
+Given the nominal clocks, \(0<\nu\le\nu_0\) and envelopes satisfying \eqref{eq:small}, there is one functional \(V\) for the entire class \eqref{eq:incl}--\eqref{eq:errors}.
+Its finite values belong to \(\Pset\cap[0,P]\). Each sublevel is closed in \(\R\times\X\) and contains \((t,\alpha\phi)\) whenever it contains \((t,\phi)\), for every \(\alpha\in\R\).
+\begin{enumerate}
+\item \(V\) is nonincreasing and finite along every entire solution satisfying
+\(\sup_{s\le0}\ee^{\lambda s}|x(s)|<\infty\). Nonincrease holds for arbitrary initial histories.
+\item For each \(B>0\) there is \(\gamma_B>0\), uniform over this class, such that \(V(s)<\infty\) implies
+\(\norm{x_{s+h}}\ge\gamma_B\norm{x_s}\) for \(0\le h\le B\) in the solution interval.
+\item If the solution evolves on \([t-D,t]\), \(x_t\ne0\) and \(V(t-D)=V(t)<\infty\), then \(V\) is constant on a neighbourhood of \((t,x_t)\) and
+\begin{equation}\label{eq:separation}
+ \min_{0\le i\le N}\min\big\{
+    |\pi_i^\eta(t)x_t|,\ |\pi_i^\xi(t)x_t|
+ \big\}\ \ge\ \gamma\norm{x_t}.
+\end{equation}
+\end{enumerate}
+The functional is time independent for constant nominal delays and constant envelopes. It is periodic for periodic data with a common period, using the delays \(d_j\) as data.
+\end{mainthm}
+
+Thus \ref{v:drop} holds for both the nominal and the actual arguments.
+At fixed coefficient bounds, sufficiently short delays work for all reverse terms in \eqref{eq:coeff}.
+Long independent delays allow weak reverse terms and even large ones on short intervals.
+
+The constants \(\nu_0,D,P,\gamma\) are uniform over the admissible nominal clocks and envelopes.
+We choose \(V\) after fixing \(\eta,\nu,(C_j),E\) and use it for every admissible continuation.
+Under stronger bi-Lipschitz and pointwise bounds, Proposition~\ref{prop:common} gives a single function of the current delays and the history for all admissible paths.
+
+We first treat zero integrals in \eqref{eq:small} with \(\xi=\eta\).
+The reverse coefficients then satisfy \(c_jd_j=0\) almost everywhere, condition \eqref{eq:gate}.
+We vary the times at which the components are read and count sign changes on the resulting ordered histories. A triangular factorization reduces the oscillation estimates to successive signed integrations.
+Under \eqref{eq:coeff} this explicit count satisfies \ref{v:mono}--\ref{v:drop} without bounds on iterated clocks, even if all delays vanish at some instants.
+Positive integrals, however small, can lead to increases of the count.
+We construct new sublevels by taking closures of sets reachable from histories with controlled oscillation under all admissible continuations.
+
+For nonlinear rows a uniform Lipschitz bound and a sign condition at zero self value suffice for the explicit count when reverse terms are absent on delayed links.
+For the one-way system with only the growth bound of \cite[(H4)]{BG} in addition to (H1)--(H3), we obtain a sharp alternative (Theorem~\ref{thm:growth}).
+Suppose \(\Lip(\eta_m^n)\le L_n\), where \(L_n\ge1\) is nondecreasing and submultiplicative.
+Finiteness on backwards-bounded entire solutions holds universally exactly when \(\sum_n 1/L_n=\infty\).
+For a convergent series the counterexamples have smooth rows and clocks.
+
+\subsection{Spectral and dynamical consequences}
+
+Under \eqref{eq:gap}, the sublevel at each \(p\in\Pset\) through \(P\) has rank \(p+1\). It contains a linear space of this dimension and meets a closed complement only at zero.
+For linear equations we prove exponential separation at each such rank in Theorem~\ref{thm:splitting}.
+For periodic data this gives a gap after the first \(p+1\) Floquet multipliers counted with multiplicity. Under \eqref{eq:gap} and \eqref{eq:gate}, without perturbations, every \(p\in\Pset\) is available.
+
+For a fixed \(T\)-periodic linear equation, consider the Floquet multipliers of modulus at least one.
+For each such modulus take the real span of the real and imaginary parts of the corresponding eigenvectors.
+By Theorem~\ref{thm:individual}, a \(T\)-periodic lower semicontinuous index invariant under nonzero scaling and satisfying \ref{v:mono}--\ref{v:drop} exists exactly when every projection \eqref{eq:proj} is injective on each of these spaces at every phase.
+If injectivity holds also for the corresponding spaces of generalized eigenvectors, one index works for all sufficiently small perturbations in \eqref{eq:spectralpert}.
+If this stronger test fails, arbitrarily small periodic linear perturbations acting on the full history can preclude even \ref{v:mono}--\ref{v:drop}.
+In this converse the clocks stay fixed and the perturbation period may be an integer multiple of \(T\).
+
+For constant equations with positive total delay the tests at \emph{all} nonzero moduli characterize existence with finiteness everywhere, respectively without and with local constancy at nonzero ends of long plateaux (Theorem~\ref{thm:all}).
+Without periodicity, Theorem~\ref{thm:nonperiodic} tests visits to adjacent zeros on a finite-dimensional solution space.
+Even with two smooth positive delays, \ref{v:mono}--\ref{v:drop} can admit a Borel index but no lower semicontinuous one.
+
+For constant equations fix delays with positive sum and bounds on the diagonal and forward coefficients.
+By Theorem~\ref{thm:mean}, small reverse gains preserve the gaps at \emph{every} \(p+1\), \(p\in\Pset\), precisely when each \(d_j\), \(j\in J\), is at most the mean \(\sum_j d_j/m\), with two exceptions.
+Half the total delay is also allowed in a negative four-component cycle, and the entire delay in dimension two or in a negative three-component cycle.
+The same criterion guarantees an index finite on every history.
+Outside this range arbitrarily small reverse gains can give rapidly decaying analytic solutions with recurrent adjacent zeros.
+
+For ordinary differential equations, related results include cyclic variation diminution \cite[Theorems 5--7]{BASM} and embeddings of period-map limit sets \cite[Theorems 4.1--4.2]{GZ}.
+Tere\v{s}\v{c}\'ak \cite[(8.2)--(8.3) and Theorem 8.2, pp.~66--67]{Ter} treats monotone cyclic systems under his dissipativity condition \textup{(D)}.
+His Poincar\'e--Bendixson theorem applies to regularizing semiflows satisfying his \(C^0\) and \(C^1\) bounds on the time maps for \(1/2\le t\le1\), provided the positive orbit closure stays in the prescribed set.
+For bidirectional negative cycles under strong dissipativity, Cheng and Zhou \cite[(SD) and Theorem 4.1, pp.~12--13]{CZ} allow small multiples of a bounded \(C^1\) vector field.
+If a solution stays in the domain for all forward time and its omega-limit set contains no equilibrium, that set is a nonconstant periodic orbit.
+
+Here the index on differences of solutions gives planar embeddings of limit sets at fixed phase and a Poincar\'e--Bendixson alternative for bounded autonomous trajectories under the comparison hypotheses of Section~\ref{sec:app}.
+For a single trajectory we allow several state-dependent delays without requiring weak dependence on the state.
+Theorem~\ref{thm:morse} gives a finite Morse decomposition by the constant-index method of \cite{MP,G20,BGR}, using the spectral groups at zero.
+For threshold delays we treat locally Lipschitz rates without the constancy near zero in \cite[Theorem 4.1]{BGR} (Corollary~\ref{cor:threshold}).
+Mere continuity even with that constancy can allow nonuniqueness (Proposition~\ref{prop:nonunique}).
+
+\par\noindent\textbf{Organization.}
+Section~\ref{sec:neg} proves necessity in Theorem~\ref{thm:graph}.
+Sections~\ref{sec:cuts}--\ref{sec:regular} prove nonincrease and strict drops for the explicit count.
+In Section~\ref{sec:est} the factorization in Lemma~\ref{lem:LU} gives the finiteness result of Theorem~\ref{thm:finite}, completing Theorem~\ref{thm:graph}.
+For Theorem~\ref{thm:robust} one can then go directly to the estimate for earlier histories in Proposition~\ref{prop:inverse} and the construction in Section~\ref{sec:robust}.
+Theorem~\ref{thm:growth} and Lemma~\ref{lem:array} treat a separate problem. They give a sharp criterion on clock iterates for a one-way chain under the weaker nonlinear growth bound.
+Section~\ref{sec:linear} uses sublevel ranks to order linear growth rates. In Section~\ref{sec:morse} the rates at the origin determine its position in the Morse decomposition.
+Sections~\ref{sec:app}--\ref{sec:plane} apply Theorem~\ref{thm:robust} to differences of solutions to obtain planar dynamics, including for perturbations depending on the whole history.
+Section~\ref{sec:boundary} combines finite sets of gaps with high-frequency estimates to prove Theorem~\ref{thm:mean}.
+Section~\ref{sec:range} gives sufficient bounds and examples.
+
+\par\noindent\textbf{Conventions and notation.}
+We set \(R=mr\), use maximum norms on real coordinate spaces and omit \(c_0x^{-1}\) throughout.
+Coefficient inequalities hold almost everywhere, argument constraints pointwise.
+Numbered citations refer to the linked preprint when one is listed, including the version of 24 October 1994 for \cite{MPS2}.
+Solutions are continuous including their histories and locally absolutely continuous during evolution, with the equations holding almost everywhere. Entire solutions are defined on \(\R\), and are backwards bounded if bounded on \((-\infty,0]\).

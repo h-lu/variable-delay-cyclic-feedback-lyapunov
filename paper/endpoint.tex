@@ -1,0 +1,54 @@
+
+\subsection{An index determined by the current delays}\label{subsec:common}
+
+Construction~\ref{con:reach} uses the given nominal clocks and envelopes.
+When the delays are themselves observable functions of the history, it is useful to have a single function of the current delays and the history, valid for every continuation of the clocks.
+The extra requirement for such a construction is the ability to join nearby delay vectors.
+
+Fix \(L_c>1\) and let
+\[
+ \mathcal D_a=\{d\in[0,r]^m:\max_j d_j\ge a\}.
+\]
+Allow all nominal delay paths \(d(t)\in\mathcal D_a\) whose clocks satisfy
+\begin{equation}\label{eq:bi}
+ L_c^{-1}(v-u)\le\eta_j(v)-\eta_j(u)\le L_c(v-u)\qquad(u<v).
+\end{equation}
+Assume \eqref{eq:coeff}, \(|\xi_j-\eta_j|\le\nu,\ t-r\le\xi_j(t)\le t\) and
+\begin{equation}\label{eq:point}
+ c_j(t)d_j(t)\le\nu/L_c,\qquad
+             |e_i(t)|\le\min\{M,\nu/r\}\norm{x_t}.
+\end{equation}
+These data meet the previous hypotheses. Indeed \(H(t)\le\eta_j(t)\) for each \(j\), so \eqref{eq:gap} holds.
+Use \(C_j(t)=\min\{M,\nu/(L_c d_j(t))\}\) with value \(M\) at zero delay.
+For \(\eta_j(t)\le u\le t\),
+\[
+ d_j(u)\ge u-\eta_j(t)+(t-u)/L_c\ge d_j(t)/L_c .
+\]
+Hence \(\int_{\eta_j(t)}^t C_j\le\nu\). The constant error envelope in \eqref{eq:point} also satisfies \eqref{eq:small}.
+
+\begin{proposition}\label{prop:common}
+Under these assumptions the conclusions of Theorem~\ref{thm:robust} and Proposition~\ref{prop:rank} hold for one function
+\[
+                  V(t,\phi)=\mathcal V(d(t),\phi)
+\]
+common to all the paths, with constants uniform for sufficiently small \(\nu>0\).
+The sublevels of \(\mathcal V\) are closed in \(\mathcal D_a\times\X\), and local constancy at the end of a plateau holds in this product.
+The identification \eqref{eq:identified} holds with this index as well.
+\end{proposition}
+
+\begin{proof}
+Both tests in Definition~\ref{def:tests} use only the delay vector at the observation time. We take the closure in \(\mathcal D_a\times\X\) of all pairs \((d(t),x_t)\) in \eqref{eq:reachable}, now allowing every path satisfying \eqref{eq:bi} and \eqref{eq:point}. Any finite delay path can be extended by constant delays at either end.
+The return and lower bounds of Lemma~\ref{lem:restart} are uniform over this family. Concatenation of paths with matching delay vectors preserves \eqref{eq:bi} by addition of increments and preserves \eqref{eq:point}.
+
+For passage to the closure, suppose reachable pairs \((d_n,\phi_n)\) converge to \((d,\phi)\).
+Join \(d_n\) to \(d\) by a straight segment to their componentwise maximum and a straight segment from there to \(d\), using slopes of absolute value at most \(1-1/L_c\) in each coordinate. The duration can be taken at most \(2|d_n-d|/(1-1/L_c)\).
+On each segment the vector dominates one of its endpoints in \(\mathcal D_a\), and \eqref{eq:bi} holds.
+During this short connection we set the reverse coefficients and errors equal to zero.
+The resulting histories still converge to \(\phi\), by \eqref{eq:globalbound} and uniform convergence of the initial histories.
+We can now append the prescribed continuation with identical controls and delays in elapsed time. By Gronwall's inequality the solutions converge uniformly on compact intervals of elapsed time.
+
+Thus the argument of Lemma~\ref{lem:invariant} gives invariance, \eqref{eq:lower} and a return to the closed second test within \(L\) after the connection. For the latter, take the first return at or after its endpoint before passing to the limit.
+The record argument is unchanged.
+The proof of \eqref{eq:identified} uses only this return, uniform compactness as \(\nu\to0\) and the two tests. In the product topology the same interior and closed-set argument gives local constancy.
+Finally the proof of Proposition~\ref{prop:rank} allows varying paths throughout, and all moments depend only on \(d(t)\) and the history.
+\end{proof}

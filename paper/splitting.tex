@@ -1,0 +1,353 @@
+\section{Ranks, exponential separation and Floquet multipliers}\label{sec:linear}
+
+We next determine the ranks of the sublevels in Construction~\ref{con:reach}.
+In a linear equation they distinguish growth rates.
+Tere\v{s}\v{c}\'ak \cite[Theorem B, p.~7]{Ter} proves exponential separation for a continuous family of compact linear maps over a homeomorphism of a compact metric space.
+For a fixed complemented cone \(C\) of finite rank, he assumes that for each fibre map \(T\) and each \(v\in C\setminus\{0\}\) there is a neighbourhood \(U\) of \(v\) with \(T(U)\subset C\setminus\{0\}\).
+Related results concern measurable invariant cone families \cite[Theorem 1]{LW} and decompositions for several strongly invariant cones \cite[Theorem A]{Feng}.
+Here the cones can vary with time and we have uniform estimates directly on the time axis.
+We construct both complementary subspaces and then use the observations on finite-dimensional solution spaces to test individual equations, first with periodic coefficients and then without periodicity.
+
+\subsection{Moment coordinates on a sublevel}
+
+A closed set invariant under real scaling has rank \(k\) if it contains a \(k\)-dimensional subspace and none of larger dimension.
+Following the complemented cone convention of \cite[p.~7]{Ter}, we also exhibit a closed subspace of codimension \(k\) meeting it only at zero.
+For \(p\in\Pset,\ p\le P\), put
+\begin{equation}\label{eq:rank}
+ k_p=
+ \begin{cases}
+ p+1,&\text{under \eqref{eq:gap}},\\
+ \min(p+1,m),&\text{for identity nominal clocks}.
+ \end{cases}
+\end{equation}
+Read every interval of the common cut on one unit of length, including singletons.
+For \(0\le n<k_p\) define
+\begin{equation}\label{eq:moments}
+ (Q_p(t)\phi)_n=
+       \sum_{i=0}^{N}\int_0^1(i+z)^n\phi^i\big(-(1-z)d_{j(i)}(t)\big)\dif z,
+\end{equation}
+where \(j(0)=m\) and \(j(i)=i\) for \(i>0\).
+These linear maps are uniformly bounded and \(Q_p(t)\phi\) depends continuously on \((t,\phi)\).
+
+\begin{proposition}\label{prop:rank}
+The choices in Theorem~\ref{thm:robust} can be made such that for all allowed \(p\le P\) the following hold with uniform \(b,\kappa>0\).
+\begin{enumerate}
+\item \(\mathcal R_p(t)\) has rank \(k_p\). There are nested \(k_p\)-planes \(Y_p(t)\subset\mathcal R_p(t)\), and
+\begin{equation}\label{eq:momentbound}
+         |Q_p(t)\phi|\ge b\norm{\phi}\qquad(\phi\in\mathcal R_p(t)).
+\end{equation}
+\item For every admissible continuation from a nonzero \(x_s\in\mathcal R_p(s)\) and every \(t\ge s+D\),
+\begin{equation}\label{eq:strong}
+       \{\psi:\norm{\psi-x_t}\le\kappa\norm{x_t}\}\subset\mathcal R_p(t).
+\end{equation}
+\item A solution with \(x_v\notin\mathcal R_P(v)\setminus\{0\}\) for every \(v\ge s\) satisfies
+\begin{equation}\label{eq:fastest}
+       \norm{x_t}\le C\ee^{-(\lambda+1)(t-s)}\norm{x_s}\qquad(t\ge s),
+\end{equation}
+with a uniform \(C\).
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+\partpf{1}
+Under \eqref{eq:gap} a uniform \(h_*>0\) satisfies \(\max_j d_j(t)\ge h_*\).
+Otherwise, after translation and passage to a subsequence, all limiting clocks fix zero, contrary to \eqref{eq:gap}.
+Enlarge \(K\) in \eqref{eq:slack} before choosing any tolerances so that \(K\ge 2(P+1)/h_*\).
+Divide a longest stored interval into \(P+1\) equal pieces. On each use a continuous piecewise linear function vanishing off the piece and at its two endpoints, with value one at its midpoint and linear on both halves. All other components are zero.
+The span of the first \(p+1\) functions satisfies \eqref{eq:wide} for every \(\rho>0\).
+Indeed \(A=\norm{\phi}\), the normalized Lipschitz constant is at most \(K\), and the list has at most \(p\) internal changes.
+For identity clocks take the span of constant histories on the first \(k_p\) coordinate axes.
+These give the planes \(Y_p(t)\).
+
+To prove \eqref{eq:momentbound}, first consider a history with \(A>0,\ W\le p\).
+The list on the \(m\) unit intervals has at most \(k_p-1\) internal changes, since in the identity case there are also at most \(m-1\).
+There is a real polynomial of degree at most \(k_p-1\) of matching sign wherever the list is nonzero, apart from its roots and the finitely many interval endpoints.
+Indeed, place one root between consecutive runs of opposite nonzero signs, using a common boundary point if their closures meet. Choose the overall sign on the first run.
+Every nonzero sample has a one-sided neighbourhood of that sign in its own unit interval.
+The integral of the product is therefore positive, so \(Q_p(t)\phi\ne0\).
+
+Now let \(\rho_n,\nu_n\to0\), with \(\sqrt{\nu_n}<\rho_n\).
+If no uniform lower bound holds for sufficiently small parameters, take normalized histories in the sublevels with moment vectors tending to zero, fixing \(p\) along a subsequence.
+By joint continuity for each fixed system we may take histories before closure in \eqref{eq:reachable}, changing the normalized moments by \(o(1)\).
+Translate to the start of each such reach and normalize the starting history instead.
+The starts are precompact by \eqref{eq:wide}, with limiting \(A\ge1/K\) and \(W\le p\).
+The durations have a limit in \([0,L]\).
+Lemma~\ref{lem:compact} gives a limiting exact solution, whose terminal history has \(A>0,\ W\le p\) by Lemma~\ref{lem:noext} and Proposition~\ref{prop:move}.
+Its moments vanish, a contradiction. Thus we can fix \(\rho\) sufficiently small and then choose \(\nu_0\) as in Theorem~\ref{thm:robust}, reducing it if necessary.
+Since \(Q_p(t)\) is injective on \(Y_p(t)\), its kernel has codimension \(k_p\), and \eqref{eq:momentbound} precludes any larger subspace in \(\mathcal R_p(t)\).
+
+\partpf{2}
+Use the argument for \eqref{eq:identified} starting at \(t-D\), now with \(V(t-D)\le p\).
+The return in Lemma~\ref{lem:invariant} still belongs to \(S_p^\nu\).
+In any sequence with \(\nu\to0\) a subsequence of normalized terminal histories converges, with the interval endpoints, to a normalized history with \(W\le p,\ A\ge4/K,\ \Lip\le K/4\), by \eqref{eq:slack}.
+If \eqref{eq:strong} failed for arbitrarily small \(\nu,\kappa\), we could take normalized terminal histories and points outside \(E_p^\rho\) at distance tending to zero from them.
+By the fixed-\(\rho\) assertion after Definition~\ref{def:tests}, all such points belong to \(E_p^\rho\) for sufficiently large indices, a contradiction. We reduce \(\nu_0\) accordingly.
+
+\partpf{3}
+There can be no record of length \(l_*\) at any \(v\ge s+l_*\), since Lemma~\ref{lem:restart}(2) gives a nonzero return to \(S_P^\nu\) from such a record.
+Consequently the maximum of \(\ee^{(\lambda+1)(v-s)}|x(v)|\) over \(s\le v\le t\) is attained within the first \(l_*\) units of time. Otherwise a positive maximizing value would be a record.
+Using \eqref{eq:globalbound} on that initial interval and allowing \(r\) more units for the histories proves \eqref{eq:fastest}.
+\end{proof}
+
+\input{endpoint}
+
+\subsection{Linear evolution in the cone and its complement}
+
+Fix the measurable coefficients and arguments of \eqref{eq:incl}.
+Here we allow \(e_i(t)=\ell_i(t)x_t\) with linear functionals \(\ell_i(t)\in\X^*\), measurable on each fixed history and with \(\norm{\ell_i(t)}\le E(t)\).
+This defines bounded real linear solution operators \(U(t,s)\) on \(\X\), \(t\ge s\).
+Indeed the evaluation on any continuous path of histories is measurable by approximation by simple functions, and the argument for \eqref{eq:globalbound} applies.
+All bounds below are uniform over these operators. We may use the cones of Proposition~\ref{prop:rank} or, when applicable, the common construction of Proposition~\ref{prop:common}.
+
+The strict inclusion \eqref{eq:strong} gives a direct comparison of two trajectories without any invertibility assumption on \(U(t,s)\).
+
+\begin{lemma}\label{lem:separate}
+There are constants \(C,\alpha>0\) such that, if \(0\ne x_s\in\mathcal R_p(s)\) and \(y_v\notin\mathcal R_p(v)\setminus\{0\}\) throughout \([s,t]\), then
+\begin{equation}\label{eq:expsep}
+     \frac{\norm{y_t}}{\norm{x_t}}
+       \le C\ee^{-\alpha(t-s)}
+          \frac{\norm{y_s}}{\norm{x_s}}
+\end{equation}
+for the solutions of the same linear equation.
+\end{lemma}
+
+\begin{proof}
+Write \(C_v=\mathcal R_p(v)\). For \(s\le v\le t-D\),
+\begin{equation}\label{eq:ang}
+                    \dist(y_v,C_v)\ge b_0\norm{y_v}
+\end{equation}
+with a uniform \(b_0>0\).
+Indeed, if \(\norm{y_v-z}<b_0\norm{y_v}\) for \(z\in C_v\), the image of \(z\) after \(D\) has norm at least \(\gamma_D(1-b_0)\norm{y_v}\) by Theorem~\ref{thm:robust}(2).
+The difference of images has norm at most \(\ee^{4MD} b_0\norm{y_v}\).
+Choose \(0<b_0<1\) with \(\ee^{4MD}b_0<\kappa\gamma_D(1-b_0)\) and take \(\kappa<1\). By \eqref{eq:strong}, \(y_{v+D}\) would be a nonzero element of \(C_{v+D}\), a contradiction.
+This proves \eqref{eq:ang} even if \(y\) reaches zero. In that event \eqref{eq:expsep} follows immediately, so assume now that \(y_t\ne0\).
+
+For \(s+D\le v\le t-D\) let \(r_v\) be the largest \(r'\) for which \(x_v+\theta y_v\in C_v\) whenever \(|\theta|\le r'\).
+Closedness, scaling, \eqref{eq:strong} and \eqref{eq:ang} give
+\begin{equation}\label{eq:radius}
+ \kappa\frac{\norm{x_v}}{\norm{y_v}}\le r_v
+              \le b_0^{-1}\frac{\norm{x_v}}{\norm{y_v}} .
+\end{equation}
+In fact \(y_v+x_v/r_v\in C_v\) for the upper bound.
+If \(v+D\le t-D\), both vectors \(x_{v+D}\pm r_v y_{v+D}\) have norm at least \(b_0 r_v\norm{y_{v+D}}\) by \eqref{eq:ang} and \(x_{v+D}\in C_{v+D}\).
+The whole old interval of parameters remains admissible. Applying \eqref{eq:strong} to its two endpoints and using linearity therefore gives
+\[
+                     r_{v+D}\ge(1+\kappa b_0)r_v .
+\]
+Iterate from \(s+D\) in steps of \(D\) through the last such time at most \(t-D\).
+Equation \eqref{eq:radius} gives \eqref{eq:expsep} with \(\alpha=D^{-1}\log(1+\kappa b_0)\), after adjusting \(C\) for the first and last time intervals of length at most \(2D\).
+On those intervals and for \(t-s<2D\) use \eqref{eq:globalbound} and Theorem~\ref{thm:robust}(2).
+\end{proof}
+
+We construct the leading subspace by advancing planes from the past.
+The complementary subspace consists of histories whose future never enters the nonzero part of the cone.
+
+\begin{mainthm}\label{thm:splitting}
+Under the choices in Proposition~\ref{prop:rank}, every linear evolution just described has splittings, for \(p\in\Pset,\ p\le P\),
+\begin{equation}\label{eq:splitting}
+ \X=\mathcal E_p(s)\oplus\mathcal F_p(s),\qquad
+ \dim\mathcal E_p(s)=k_p .
+\end{equation}
+The projections are uniformly bounded, and for \(t\ge s\),
+\begin{equation}\label{eq:invariance}
+ U(t,s)\mathcal E_p(s)=\mathcal E_p(t),\qquad
+ U(t,s)\mathcal F_p(s)\subset\mathcal F_p(t).
+\end{equation}
+The \(\mathcal E_p\) increase and the \(\mathcal F_p\) decrease with \(p\).
+More precisely,
+\begin{enumerate}
+\item \(\mathcal F_p(s)\) consists of the histories whose forward solutions avoid \(\mathcal R_p(t)\setminus\{0\}\) for every \(t\ge s\).
+The space \(\mathcal E_p(s)\) consists of the histories at \(s\) of entire solutions with \(V\le p\) everywhere.
+\item For \(0\ne x_s\in\mathcal E_p(s),\ y_s\in\mathcal F_p(s)\), estimate \eqref{eq:expsep} holds.
+On \(\mathcal F_P\) we have the absolute estimate \eqref{eq:fastest}.
+\item Set \(\mathcal F_{p_0-2}=\X,\ k_{p_0-2}=0\). The spaces
+\[
+ \mathcal B_p(s)=\mathcal E_p(s)\cap\mathcal F_{p-2}(s)
+\]
+are mapped bijectively onto \(\mathcal B_p(t)\) by \(U(t,s)\), have dimensions \(k_p-k_{p-2}\le2\), and
+\(\mathcal E_p(s)=\bigoplus_{q\in\Pset,\ q\le p}\mathcal B_q(s)\).
+Every nonzero solution in \(\mathcal B_p\) has constant index \(p\) and satisfies \eqref{eq:separation} at all times.
+\end{enumerate}
+\end{mainthm}
+
+\begin{proof}
+\partpf{1}
+Fix \(p\) and write \(C_s=\mathcal R_p(s)\), \(Y_s=Y_p(s)\), \(Q_s=Q_p(s)\), and \(k=k_p\).
+We first let the terminal time tend to infinity in the kernel of the terminal moments. The complementary space so obtained will serve as a fixed kernel for the projections onto planes advanced from the past.
+
+\step{1}{The complementary space}
+For each \(T\ge s+D\) take
+\[
+                     F_s^T=\ker(Q_T U(T,s)).
+\]
+This is a closed complement of \(Y_s\), since the operator maps \(Y_s\) bijectively to \(\R^k\) by \eqref{eq:momentbound} and nonextinction.
+Every solution from \(F_s^T\) avoids \(C_v\setminus\{0\}\) up to \(T\). Entry at any time would give a nonzero element of \(C_T\) with zero moments.
+Thus \eqref{eq:ang} holds for \(y_s\in F_s^T\).
+In particular in the decomposition \(z=x+y,\ x\in Y_s,\ y\in F_s^T\), we have \(\norm{y}\le b_0^{-1}\norm{z}\), by comparison to \(-x\).
+The projections \(P_s^T\) onto \(Y_s\) along \(F_s^T\) are uniformly bounded.
+
+For \(T'>T\) and \(y\in F_s^{T'}\), write \(y=x+z,\ x=P_s^T y,\ z\in F_s^T\).
+If \(x\ne0\), compare \(y,z\) separately to \(x\) in \eqref{eq:expsep} through time \(T\).
+By \(U(T,s)x=U(T,s)y-U(T,s)z\) we obtain
+\[
+         \norm{x}\le C\ee^{-\alpha(T-s)}(\norm{y}+\norm{z}).
+\]
+Since \(P_s^T-P_s^{T'}=P_s^T(I-P_s^{T'})\), the projections are Cauchy in operator norm.
+Let \(F_s\) be the kernel of their limit, a projection onto \(Y_s\).
+For \(y\in F_s\) use \(y^T=(I-P_s^T)y\to y\).
+At each fixed \(v\ge s\), \eqref{eq:ang} applied at \(v\) for \(T\ge v+D\) passes to the limit, including a possible zero image.
+Thus \(U(v,s)y\) avoids \(C_v\setminus\{0\}\).
+Conversely, for any \(y\) with this avoidance property, the estimate for \(P_s^T y\) just proved holds for all \(T\), using \(y\) in place of a vector of \(F_s^{T'}\).
+Hence \(y\in F_s\).
+This proves the characterization and forward invariance of \(F_s\).
+It also gives uniform bounds for the projections onto \emph{any} \(k\)-plane in \(C_s\) along \(F_s\), by the angle estimate and \(\operatorname{codim}F_s=k\).
+
+\step{2}{The leading space}
+For fixed \(t\) and \(s<t\), let \(E_t^s=U(t,s)Y_s\), a \(k\)-plane in \(C_t\).
+Write \(P_t^s\) in this step for the projection onto \(E_t^s\) along \(F_t\).
+For \(s'<s<t\) and \(x\in Y_s\), decompose \(x=y+f\) along
+\[
+               U(s,s')Y_{s'}\oplus F_s .
+\]
+We have \(\norm{f}\le b_0^{-1}\norm{x}\).
+By Lemma~\ref{lem:separate},
+\[
+ \norm{U(t,s)f}\le C b_0^{-1}\ee^{-\alpha(t-s)}\norm{U(t,s)x}.
+\]
+The projection of \(U(t,s)x\) onto \(E_t^{s'}\) along \(F_t\) is \(U(t,s)y\).
+Since both projections have the same kernel, the estimate and uniform boundedness imply
+\(\norm{P_t^s-P_t^{s'}}\le C'\ee^{-\alpha(t-s)}\).
+Their limit as \(s\to-\infty\) is a projection with kernel \(F_t\) and range \(E_t\subset C_t\).
+Indeed the limit annihilates \(F_t\) and the difference between any vector and its image is in \(F_t\).
+Thus \(\dim E_t=k\).
+The identity \(U(v,t)E_t^s=E_v^s\) for \(s<t\le v\) gives \(U(v,t)E_t\subset E_v\) by passage to the limit, and injectivity on \(E_t\) gives equality.
+In particular, each vector in \(E_t\) has an entire continuation in the leading spaces, by inverting these finite-dimensional restrictions.
+
+If an entire solution stays in \(C_s\) at every \(s\), project \(x_s\) onto \(F_s\) along \(E_s\), with result \(f_s\).
+Then \(f_t=U(t,s)f_s\) by invariance.
+For a nonzero such solution, Lemma~\ref{lem:separate} gives
+\[
+                   \norm{f_t}\le C b_0^{-1}\ee^{-\alpha(t-s)}\norm{x_t}.
+\]
+Letting \(s\to-\infty\) proves \(x_t\in E_t\).
+Both nesting assertions follow from the characterizations and nesting of the sublevels.
+
+\partpf{2}
+The estimate follows from (1) and Lemma~\ref{lem:separate}, and \eqref{eq:fastest} follows from Proposition~\ref{prop:rank}(3).
+
+\partpf{3}
+By nesting, projection along \(\mathcal F_{p-2}\) onto \(\mathcal E_{p-2}\) splits \(\mathcal E_p\) as \(\mathcal E_{p-2}\oplus\mathcal B_p\), with the first summand zero at the initial level.
+The dimensions and direct sum follow by induction.
+Equation \eqref{eq:invariance} gives inclusion of each image in the corresponding \(\mathcal B_p\), and injectivity and equal dimensions give equality.
+Every nonzero history there belongs to \(\mathcal R_p\) and to no lower sublevel, by (1). Inverting the restricted evolution gives an entire trajectory with that same value, so Theorem~\ref{thm:robust}(3) applies at all times.
+\end{proof}
+
+In particular, one can read the eventual finite level and the leading term of a forward solution from a single history.
+
+\begin{corollary}\label{cor:leading}
+For any \(x_s\notin\mathcal F_P(s)\) there is exactly one \(p\) with \(x_s\in\mathcal F_{p-2}(s)\setminus\mathcal F_p(s)\).
+Then \(V(t,x_t)=p\) for all sufficiently large \(t\).
+There is a unique \(z_s\in\mathcal B_p(s)\) with \(x_s-z_s\in\mathcal F_p(s)\), and \(z_s\ne0\).
+Writing \(z_t=U(t,s)z_s\), we have
+\[
+               \frac{\norm{x_t-z_t}}{\norm{z_t}}
+          \le C\ee^{-\alpha(t-s)}\frac{\norm{x_s-z_s}}{\norm{z_s}}
+          \qquad(t\ge s).
+\]
+For the exact equation on the same clocks, the eventual value of \(W\) is also \(p\).
+\end{corollary}
+
+\begin{proof}
+Nesting gives the unique \(p\). By Theorem~\ref{thm:splitting}(1) the orbit enters \(\mathcal R_p\setminus\{0\}\) and avoids the nonzero part of every lower sublevel.
+Write \(x_s=z_s+y_s\) in \(\mathcal E_p(s)\oplus\mathcal F_p(s)\).
+Since \(x_s,y_s\in\mathcal F_{p-2}(s)\) and \(x_s\notin\mathcal F_p(s)\), we have \(0\ne z_s\in\mathcal B_p(s)\).
+The estimate follows from \eqref{eq:expsep}, and the assertion about \(W\) from the exact version of \eqref{eq:identified}.
+\end{proof}
+
+\subsection{All levels for the exact equation}
+
+For \eqref{eq:lin} satisfying \eqref{eq:gate} we may take \(C_j=c_j,\ E=0,\ \xi_j=\eta_j\).
+Then \eqref{eq:small} holds for every \(\nu>0\).
+For each finite collection of levels, Theorem~\ref{thm:splitting} applies.
+The resulting spaces have the following intrinsic description.
+
+\begin{corollary}\label{cor:exact}
+For the exact equations with \eqref{eq:gap} or identity clocks and the common modulus as in Theorem~\ref{thm:robust}, the splittings exist simultaneously for all \(p\in\Pset\).
+The histories in \(\mathcal E_p(s)\) are exactly those of entire solutions with \(W\le p\) everywhere.
+The histories in \(\mathcal F_p(s)\) are exactly those with \(A(s)=0\) or with \(W(t)>p\) at every \(t\ge s\).
+In particular, for \(A(s)>0\),
+\[
+  \lim_{t\to\infty}\ee^{\sigma(t-s)}\norm{x_t}=0\ \text{for every }\sigma>0
+     \quad\Longleftrightarrow\quad
+  W(t)=\infty\ \text{for every }t\ge s .
+\]
+\end{corollary}
+
+\begin{proof}
+Fix \(p\) and choose \(P\ge p\) in the construction.
+For any exact solution, a nonzero point at the end of a \(V\)-plateau of length \(D\) has \(V=W\) by the proof of \eqref{eq:identified}.
+On a nontrivial entire solution with \(V\le p\), this applies throughout a sufficiently early half-line, since there are only finitely many levels below \(p\).
+Thus \(W\le p\) everywhere by nonincrease.
+Conversely, \(W\le p\) on an entire solution implies \eqref{eq:slack} at every time by starting sufficiently far back, and hence membership in \(E_p^\rho\) everywhere. This proves the characterization of \(\mathcal E_p\).
+
+With \(A(s)>0\), if \(W\) ever falls to \(p\) or below, the same estimate gives nonzero membership in \(E_p^\rho\) at all sufficiently late times.
+If instead there is entry into \(\mathcal R_p\setminus\{0\}\), \(V\) eventually stabilizes and \(W=V\le p\) thereafter.
+A history with \(A(s)=0\) leads to zero after time \(r\) and so cannot enter the nonzero cone, by Theorem~\ref{thm:robust}(2).
+This proves the characterization of \(\mathcal F_p\).
+In particular, all these spaces are independent of the auxiliary choices, including the number of levels.
+
+If \(W(t)\) remains infinite, the solution belongs to \(\mathcal F_P\) for the construction with any prescribed \(\lambda>0\).
+Now use \eqref{eq:fastest}. If \(W\) is ever finite, \eqref{eq:inverse} precludes such decay when \(A(s)>0\).
+\end{proof}
+
+\subsection{Periodic coefficients}
+
+Ivanov and Lani-Wayda \cite[Proposition 2.10(a)--(c), pp.~13--14]{ILW} give the spectral ordering for the constant-coefficient negative cycle as a specialization of the Floquet theory of Mallet-Paret and Sell \cite{MPS1}.
+For the scalar unit-delay equation with periodic coefficients see \cite[Theorem 5.1]{MPN}.
+Here the subspaces come from the histories on the original intervals of all senders.
+
+Suppose all data of the linear equation, including the offsets \(t-\xi_j(t)\), the nominal delays and the envelopes, have period \(T>0\).
+For each \(s\) the monodromy operator is \(M_s=U(s+T,s)\).
+Some power of \(M_s\) is compact by \eqref{eq:globalbound} and Arzel\`a--Ascoli, taking the elapsed time at least \(r\).
+We take spectra after complexification, and count nonzero eigenvalues with algebraic multiplicity.
+
+\begin{corollary}\label{cor:floquet}
+Under the assumptions of Theorem~\ref{thm:splitting}, the leading \(k_p\) multipliers are the eigenvalues of \(M_s|_{\mathcal E_p(s)}\).
+They are nonzero and of strictly larger modulus than any remaining spectral value.
+The product of the multipliers on every nonzero \(\mathcal B_p(s)\) is positive.
+The spectrum outside the leading \(k_P\) lies in \(\{|z|\le\ee^{-(\lambda+1)T}\}\).
+
+For an exact periodic system with \(H(t)<t\) for all \(t\), the nonzero spectrum consists of infinitely many multipliers. In nonincreasing order of modulus they satisfy
+\begin{equation}\label{eq:float}
+      |\lambda_{p+1}|>|\lambda_{p+2}|\qquad(p\in\Pset).
+\end{equation}
+There may be additional gaps within groups.
+On the real space \(\mathcal B_p(s)\setminus\{0\}\) the explicit count is \(p\).
+\end{corollary}
+
+\begin{proof}
+The characterizations in Theorem~\ref{thm:splitting}(1) imply \(T\)-periodicity of the spaces.
+For each positive integer \(n\), exponential separation gives
+\[
+ \norm{M_s^n|_{\mathcal F_p(s)}}\,
+ \norm{(M_s^n|_{\mathcal E_p(s)})^{-1}}
+                   \le C\ee^{-\alpha nT}.
+\]
+Taking \(n\)-th roots, the spectral radius on \(\mathcal F_p(s)\) is at most \(\ee^{-\alpha T}\) times the smallest modulus on \(\mathcal E_p(s)\), by the spectral radius formula. Complexification changes the bounds at most by fixed factors.
+Together with \eqref{eq:fastest} this proves the spectral bounds.
+To check the sign, choose a real basis of \(\mathcal E_p(s)\).
+The determinant of \(Q_p(v)U(v,s)\) on this basis is continuous and nonzero for \(s\le v\le s+T\), by \eqref{eq:momentbound}.
+Since \(Q_p(s+T)=Q_p(s)\), the quotient of its final and initial determinants is \(\det(M_s|_{\mathcal E_p(s)})>0\).
+Taking ratios for successive levels proves the sign assertion.
+
+For an exact periodic system the positive continuous periodic function \(t-H(t)\) has a positive minimum. The clocks and their inverses have a common modulus by periodicity of their offsets.
+We may therefore take \(p_*\) and \(\lambda\) arbitrarily large in Theorem~\ref{thm:robust}, keeping the system fixed. Corollary~\ref{cor:exact} identifies the spaces for every such choice.
+Since \(k_p=p+1\), this proves \eqref{eq:float} and exhausts the nonzero spectrum.
+On \(\mathcal B_p\) use Theorem~\ref{thm:splitting}(3) and the exact version of \eqref{eq:identified}.
+\end{proof}
+
+\input{individual}
+
+\input{all-histories}
+
+\input{nonperiodic}

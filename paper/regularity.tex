@@ -1,0 +1,237 @@
+\section{Strict drops and the signs at interval endpoints}\label{sec:regular}
+
+We now assume \eqref{eq:coeff} and \eqref{eq:gate}.
+A \emph{plateau} is an interval on which \(W(t)\) is constant and finite.
+If \(A(t)>0\) at its right endpoint, then every cut between the two common endpoint cuts has the same variation and is nonzero, by Proposition~\ref{prop:move}.
+We use this observation to examine the input of each row without advancing any time past the plateau.
+
+\subsection{A pair of consecutive zeros}
+
+For \(0\le l\le N\) consider the cuts
+\begin{equation}\label{eq:partial}
+ G_i(u)=u\quad(i\le l),\qquad G_i(u)=\eta_i(G_{i-1}(u))\quad(i>l),
+ \qquad h(u)=\eta_m(G_N(u)).
+\end{equation}
+Write \(z_i(u)=x^i(G_i(u))\), \(v(u)=\delta x^0(h(u))\).
+For \(i\ge l\) the equation in integral form is
+\begin{equation}\label{eq:stieltjes}
+ \dif z_i=\big[(a_i\circ G_i)z_i+(c_i\circ G_i)z_{i-1}
+                   +(b_i\circ G_i)z_{i+1}\big]\dif G_i,\qquad z_{N+1}=v .
+\end{equation}
+For \(i>l\), if \(c_i(G_i(u))\ne0\), then
+\(\eta_i(G_i(u))=G_i(u)=\eta_i(G_{i-1}(u))\), so \(G_i(u)=G_{i-1}(u)\).
+This holds almost everywhere for \(\mathrm dG_i\), since \(G_i\) carries this measure to Lebesgue measure.
+Thus the change of variable in \eqref{eq:stieltjes} requires no differentiability.
+These measures are atomless and positive on open intervals. Gronwall estimates in either orientation follow by using \(\sum_i G_i\) as time, in which every \(\mathrm dG_i\) has density at most one.
+
+Here is the local argument we will use repeatedly.
+When a right neighbour is zero at the terminal time, its earlier signs must also be located in the ordered history.
+
+\begin{lemma}\label{lem:pair}
+Suppose the lists of \eqref{eq:partial} are nonzero and have the same finite variation for \(u\) in a left neighbourhood of \(w\), including \(w\).
+Assume \(z_i(w)=z_{i+1}(w)=0\) for some \(l\le i<N\).
+Let \(k\) be the last index of the consecutive zeros starting at \(i\), stopping at \(N\) if necessary.
+This is impossible in either of the following situations.
+\begin{enumerate}
+\item \(k<N\).
+\item \(k=N\) and \(v\) has one weak sign just to the left of \(w\), with nonzero values arbitrarily close to \(w\) there. If \(h(w)=w\) and \(x^0(w)=0\), assume also that \(x^0\) has a strict sign just to the left of \(w\).
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+In both situations the input to \(z_k\) has a weak sign \(r_*\in\{1,-1\}\) with nonzero values in every sufficiently short left interval. In (1) this is the sign of \(z_{k+1}(w)\).
+We first compare witnesses and then integrate backwards.
+
+\step{1}{The cost between two fixed signs}
+Let \(y=z_{k-1}\) and \(z=z_k\).
+Choose a maximizing witness at \(w\), including the immediate exterior neighbours of these two current entries whenever they are nonzero. In particular include \(z_{k+1}(w)\) in (1) and the signed first value of the next copy in (2) when it is nonzero.
+Let \(P,Q\) denote the consecutive witness signs enclosing \(y,z\), reading in the extended list of Definition~\ref{def:word}. They may come from a single sample in consecutive copies.
+If the left neighbour of \(y\) is a predecessor current used with nonzero coefficient at nearby times, we can include it at \(w\) when nonzero. Indeed, if \(k-1=l>0\), such use arbitrarily close to \(w\) requires \(d_l(w)=0\), and the interval of component \(l\) is then a singleton at \(w\).
+
+For all \(u<w\) sufficiently close to \(w\), the witness signs persist in their order. Between \(P\) and \(Q\) we can insert \(y(u),z(u)\) and then the sign \(r_*\), allowing the last sign to be \(Q\) itself.
+In (1) this follows by continuity.
+In (2), if \(h(w)<w\), the history of \(x^0\) at \(u\) contains \([h(u),h(w)]\).
+This supplies a signed sample of sign \(r_*\) before all the old samples of this interval, which can be kept at or to the right of \(h(w)\).
+If \(h(w)=w\), the first signed value at \(u\) has sign \(r_*\) by continuity or the extra sign assumption.
+Any left current contributing to the predecessor term of \(y\) at \(u\) is either \(P\) or between \(P\) and \(y(u)\) in the same comparison. If it was zero at \(w\), it is an additional sample there.
+
+The entire insertion may cost at most \({\bf1}_{P\ne Q}\) changes. If \(P=r_*\), all entries through the inserted sign must have weak sign \(r_*\).
+If \(P=-r_*\), the signs through that sample can change only once, from \(P\) to \(r_*\).
+These conclusions hold at every sufficiently close earlier cut.
+
+\step{2}{Backward integration}
+If \(P=r_*\), both \(y,z\) have weak sign \(r_*\).
+Removing the diagonal in the equation for \(z\) and integrating back from \(z(w)=0\) gives \(r_*z(u)<0\), since the right input is nonzero on an open subinterval and \(b_k\ge\beta\).
+This is impossible.
+
+For \(P=-r_*\), change all signs if necessary so \(P=1,\ r_*=-1\).
+A negative entry cannot precede a positive one in the insertion.
+Where \(y>0\) its predecessor contribution is nonnegative. Where \(z<0\) its right input is nonpositive.
+Writing \(Y=y_++z_-\), backward integration of the positive and negative parts in \eqref{eq:stieltjes} gives
+\[
+       Y(u)\le M\int_u^w Y(\xi)\,\mathrm d(G_{k-1}+G_k)(\xi).
+\]
+The chain rule for the parts applies in the common time used after \eqref{eq:stieltjes}.
+Thus \(y\le0,\ z\ge0\). The equation for \(z\) now gives \(z(u)>0\) throughout a short left interval.
+Hence \(y=0\) there and its predecessor contribution is nonnegative by Step~1.
+The strictly positive right contribution to \(y\) contradicts \eqref{eq:stieltjes}.
+\end{proof}
+
+\subsection{From the aligned cuts to each delayed pair}
+
+The input \(v\) in Lemma~\ref{lem:pair} can vanish on a whole interval.
+For the full alignment \(l=0\) we can move to the start of such an interval. This gives the missing sign information for all the other alignments.
+
+For the statement, let \(j(i)=i\) for \(i>0\), \(j(0)=m\), and put
+\begin{equation}\label{eq:neighbors}
+ I_i(t)=[\eta_{j(i)}(t),t],\quad
+ U_i(s)=\delta_i x^{i+1}(\eta_{i+1}(s)),\quad
+ L_i(t)=
+ \begin{cases}x^{i-1}(t),&i>0,\\ \delta x^N(t),&i=0.\end{cases}
+\end{equation}
+Thus \(L_i(t)\) is the signed entry just before \(I_i(t)\).
+At a zero with a nonzero input, to cross in the direction of the input means to have its sign just after the zero and the opposite sign just before, on the sides under consideration.
+
+\begin{theorem}\label{thm:regular}
+Assume \(A(t)>0\) and \([t-5R,t]\) is a plateau contained in the evolution interval.
+Then the following assertions hold.
+\begin{enumerate}
+\item For every \(s\in[t-r,t]\) and \(0\le i\le N\), \((x^i(s),U_i(s))\ne(0,0)\).
+\item On each nonsingleton \(I_i(t)\) the zeros of \(x^i\) are finite in number and cross in the direction of \(U_i\). At a zero of \(x^i\) at the left endpoint \(w\) of any \(I_i(t)\), including a singleton, \(L_i(t)U_i(w)<0\).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\partpf{1}
+We use three stages, beginning with row zero.
+
+\step{1}{Zeros of \(x^0\) on the full alignment}
+At any \(w\in[t-2R,t]\) use \(l=0\), hence \(G_i=F_i,\ h=H\).
+Suppose \(x^0(w)=x^1(\eta_1(w))=0\).
+If \(H(w)=w\), the list consists of singletons and is nonzero, so Lemma~\ref{lem:pair}(1) applies.
+For \(H(w)<w\) the lemma applies unless \(x^0\circ H\) vanishes on a left interval at \(w\).
+Indeed the finite variation of a slightly earlier aligned list excludes arbitrarily many sign alternations just to the left of \(H(w)\).
+
+In the exceptional case \(x^0\) vanishes on a left interval ending at \(H(w)\).
+On any such interval all \(z_i\) vanish, by applying \eqref{eq:stieltjes} successively with positive forward coefficients and measures of full support.
+Let \(b\) be the left endpoint of the maximal terminal zero interval in \([H^2(w),H(w)]\).
+Then \(b>H^2(w)\), since otherwise the aligned list at \(H(w)\) would be zero.
+At \(b\) all \(z_i\) vanish, but \(x^0\circ H\) cannot vanish on a left interval ending at \(b\). If it did, the finite linear chain \eqref{eq:stieltjes} with zero input and terminal vector zero would be zero there by backward uniqueness.
+This contradicts the choice of \(b\).
+Since the aligned list at \(b\) is nonzero while all its current entries vanish, \(H(b)<b\).
+Now Lemma~\ref{lem:pair} applies at \(b\), again using finite variation.
+All these cuts are inside the plateau, since \(b>H^2(w)\ge t-4R\) and the component times are at most \(R\) earlier.
+
+We conclude that \(x^0(w)=0\) implies \(U_0(w)\ne0\).
+As \(c_0\) is absent, the integrating factor for \(a_0\) shows that \(x^0\) crosses in the direction of \(U_0(w)\), on the available sides.
+
+\step{2}{Internal rows}
+Fix \(s\in[t-r,t]\) and \(i<N\).
+Use \(l=i\) in \eqref{eq:partial}. The consecutive entries \(z_i(s),z_{i+1}(s)\) are exactly \(x^i(s),U_i(s)\).
+Here \(h(s)\in[t-2R,t]\), so the input \(v\) has a strict sign just to the left of \(s\), by Step~1 or continuity.
+This also covers \(h(s)=s\).
+Lemma~\ref{lem:pair} excludes the simultaneous zeros.
+
+\step{3}{Closing row}
+Suppose \(x^N(s)=x^0(w)=0\), \(w=\eta_m(s)\), and use common cuts.
+By Step~1, \(\delta x^0\) has sign \(r_*\) just before \(w\) and sign \(-r_*\) just after \(w\) if \(w<s\).
+If \(w=s\), the next signed value \(\delta U_0(s)\) has sign \(-r_*\).
+In a maximizing witness at \(s\), include this following sign \(-r_*\) (a sample just after \(w\) when \(w<s\)).
+At a slightly earlier \(u\) the inserted sign \(r_*\) now follows \(x^N(u)\) and precedes \(-r_*\).
+The cost comparison of Lemma~\ref{lem:pair} requires the preceding witness sign to be \(r_*\) and \(x^N(u)\) to have weak sign \(r_*\).
+Its predecessor contribution has that same weak sign whenever present, since in that case \(I_N(u)\) is a singleton.
+But \(\delta x^0(\eta_m(u))\) has strict sign \(r_*\).
+Backward integration from \(x^N(s)=0\) gives the opposite sign, a contradiction.
+
+\partpf{2}
+On a nonsingleton \(I_i(t)\) the predecessor term vanishes almost everywhere by \eqref{eq:gate} and strict increase of the clock, or by \(i=0\).
+At a zero, (1) gives \(U_i\ne0\), so after removal of the diagonal the signal is strictly monotone nearby in the direction of \(U_i\).
+Hence the zeros are isolated and finite on the compact interval.
+
+Suppose the left endpoint \(w<t\) is a zero.
+The preceding value \(L_i(t)\) is nonzero by (1) in the preceding row.
+The sign immediately to the right of \(w\) is that of \(U_i(w)\).
+At slightly earlier common cuts the opposite sign is inserted before it, since the same crossing holds just to the left of \(w\) by continuity of the positive delay there.
+Thus \(L_i(t)\) must have the opposite sign to \(U_i(w)\), or the two extra changes contradict the plateau.
+
+If \(w=t\), again both neighbours are nonzero by (1).
+Were their signs equal, the predecessor contribution near \(t\) would have the common weak sign and the forward term the common strict sign.
+For row zero only the latter is used.
+Backward integration gives the opposite sign just before \(t\), adding two changes between the persisting neighbours. This too contradicts the plateau.
+\end{proof}
+
+In particular, at an adjacent zero with \(A(t)>0\) and \(W(t)<\infty\) we have \(W(t-5R)>W(t)\) if the indicated interval is available.
+If \(H<\mathrm{id}\) or all clocks are the identity, \(x_t\ne0\) already implies \(A(t)>0\) after at least \(r\) of evolution, by Lemma~\ref{lem:noext}.
+
+\subsection{Disappearance of the active history}
+
+If the delays vanish simultaneously, a nonzero history may outlast its active part.
+We prove a strict drop also at such a history.
+
+\begin{corollary}\label{cor:extinction}
+For arbitrary continuous strictly increasing clocks with \(0\le d_j\le r\), \(W\) satisfies \ref{v:drop} with \(D=6R\).
+\end{corollary}
+
+\begin{proof}
+It remains to exclude \(x_t\ne0,\ A(t)=0\) and \(W(t-6R)=W(t)=p_0\).
+Choose \(u\in[t-r,t)\) with \(x(u)\ne0\), and let \(b>u\) be the first time with \(A(b)=0\).
+By Lemma~\ref{lem:noext} all clocks fix \(b\).
+Use the full alignment, so \(G_i=F_i,\ h=H\) in \eqref{eq:stieltjes} and \(z(b)=0\).
+At every \(s\in(u,b)\) the aligned list has variation \(p_0\) and \(A(s)>0\).
+Theorem~\ref{thm:regular} applies at \(s\) since \(s-5R>t-6R\).
+
+For \(s<b\) sufficiently close to \(b\), put
+\[
+ Z=\max_{s\le q\le b}|z(q)|,\qquad
+ \epsilon=3M\max_i(b-F_i(s))<1/2 .
+\]
+If \(H(s)=s\), integration backwards on \([s,b]\) gives \(Z\le\epsilon Z\).
+Then the aligned list at \(s\) is zero, a contradiction.
+Thus \(H(s)<s\).
+
+Suppose \(x^0(s)=0\). After changing all signs we have \(z_1(s)>0\) and \(x^0\) negative immediately to the left of \(s\).
+For \(\delta=1\) this already contradicts \(W=p_0\).
+For \(\delta=-1\), variation one implies \(z_i(s)\ge0\) for all \(i\) and \(x^0\le0\) on \([H(s),s]\).
+Integrate \eqref{eq:stieltjes} forward, separating out the input known at \(s\). Write \(e_N\) for the last coordinate vector and set
+\[
+ d=z(s)+e_N\int_s^{H^{-1}(s)}
+          (b_N\circ F_N)(q)\,\delta x^0(H(q))\,\mathrm dF_N(q).
+\]
+All partial sums of these known contributions lie componentwise between \(0\) and \(d\), and \(d\ne0\).
+The other integrals are bounded by \(\epsilon Z\) in maximum norm.
+Hence \(Z\le |d|+\epsilon Z\) and \(|d|=|d-z(b)|\le\epsilon Z\), a contradiction.
+
+It follows that \(x^0\) has one strict sign \(\sigma\) just to the left of \(b\).
+The same is true of \(x^0\circ H\).
+Integrate backwards from \(b\) in the variables \((-1)^{m-i}\delta\sigma z_i\).
+The off-diagonal coefficients are now nonnegative and the last input is strictly positive before \(b\).
+All transformed coordinates are positive just to the left of \(b\). Indeed, removal of the diagonal and iteration of the integral equation give nonnegativity, then strict positivity propagates from the last row by full support of the measures.
+Thus the \(m\) entries \(z_i(s)\) alternate strictly in sign.
+This exceeds \(p_0\) for \(m\ge3\) and also for \(m=2,\ \delta=1\).
+For \(m=2,\ \delta=-1\) it gives \(\sgn z_0(s)=-\sigma\), again impossible.
+\end{proof}
+
+The condition on the full circuit has a role even for strictly increasing individual clocks. A single common instant of zero lag can permit extinction.
+
+\begin{example}\label{ex:extinction}
+Let \(\delta=(-1)^m,\ b_i=2,\ c_i=0\). All components have the same delay
+\[
+ d(t)=
+ \begin{cases}
+  \min(1/2,-t),& t<0,\\
+  \min(1/2,t/2),&t\ge0.
+ \end{cases}
+\]
+The clocks are bi-Lipschitz and \(H(t)=t\) only at zero.
+Use the distribution function of Fabius \cite[(1)]{Fab}, namely the distribution function \(F\) of \(S=\sum_{n\ge1}2^{-n}U_n\) for independent uniform random variables on \([0,1]\).
+In law \(S=(U_1+S')/2\) for an independent copy \(S'\).
+Conditioning first shows that \(F\) is continuous and then gives
+\(F'(v)=2(F(2v)-F(2v-1))\) by integration over \(U_1\).
+Also \(F(v)>0\) for \(v>0\), as is seen by bounding a finite initial sum and the remaining tail.
+Set \(x^i(t)=(-1)^iF(-t)\) and \(a_i(t)=0\) for \(t\ge-1/2\).
+For \(v>1/2\) put
+\[
+                  a_i(-v)=\frac{2F(v+1/2)-F'(v)}{F(v)} .
+\]
+These coefficients are continuous and bounded. Direct substitution gives a bounded entire solution of \eqref{eq:lin}. It has \(A(t)>0\) for \(t<0\) and \(A(0)=0\).
+\end{example}

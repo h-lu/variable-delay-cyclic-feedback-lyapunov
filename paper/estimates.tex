@@ -1,0 +1,293 @@
+\section{Finiteness and estimates for earlier segments}\label{sec:est}
+
+A strict drop is useful only on solutions with finite count.
+We prove finiteness for \eqref{eq:lin} under \eqref{eq:coeff} and \eqref{eq:gate} by factoring the aligned system on one interval at a time.
+The same factorization yields a bound for earlier segments in terms of the final active norm. This second estimate will be used to construct sublevels for perturbed equations.
+
+\subsection{Reduction to successive integrations}
+
+Take \(l=0\) in \eqref{eq:partial}, so \(z_i=x^i\circ F_i\) and \(v=\delta x^0\circ H\).
+The predecessor terms in \eqref{eq:stieltjes} obstruct direct iteration of the integrals. A lower triangular substitution removes them while preserving the first output and the last input.
+
+\begin{lemma}\label{lem:LU}
+On a compact interval \(I=[u,w]\) of length at most \(L\) where the aligned equations hold, there is a continuous invertible lower triangular change \(y=Tz\) such that
+\begin{equation}\label{eq:chain}
+ \mathrm d y_i=y_{i+1}\,\mathrm d\mu_i\quad(i<N),\qquad
+ \mathrm d y_N=\delta(x^0\circ H)\,\mathrm d\mu_N,\qquad
+ y_0=g x^0 .
+\end{equation}
+For a constant \(C\ge1\) depending only on \(m,M,\beta,r,L\),
+\[
+  \norm{T},\norm{T^{-1}}\le C,\qquad C^{-1}\le g\le C,\qquad
+              C^{-1}\,\mathrm d F_i\le\mathrm d\mu_i\le C\,\mathrm d F_i .
+\]
+In particular the \(\mu_i\) have bounded total masses and no atoms.
+\end{lemma}
+
+\begin{proof}
+Use \(q=\sum_{i=0}^N(F_i(s)-F_i(u))\) as time. Its range has length at most \(m(L+R)\).
+Write \(\rho_i=\mathrm dF_i/\mathrm dq\), so \(0\le\rho_i\le1\).
+With primes denoting derivatives in \(q\), the system is
+\[
+ z'=Az+e_N\rho_N(b_N\circ F_N)v ,
+\]
+where \(e_N\) is the last coordinate vector. The tridiagonal matrix \(A\) has bounded entries, nonnegative off-diagonals and \(A_{i,i+1}=\rho_i(b_i\circ F_i)\).
+Let \(U'=AU,\ U(0)=I_m\).
+
+We need uniform lower bounds for the leading principal minors of \(U\).
+For each \(k\), differentiate the minors formed from the first \(k\) columns and arbitrary increasing \(k\)-tuples of rows. The diagonal coefficient of a minor is the sum of the selected diagonal entries of \(A\).
+All other terms replace one row index by an adjacent one. A repeated row gives zero, and the remaining replacements preserve order, with nonnegative coefficients.
+This linear system preserves nonnegativity, as one sees by adding \(kM\) to its diagonal via a scalar integrating factor and iterating the integral equation.
+Initially the leading minor is one and all others are zero. Hence the leading minor is at least \(\ee^{-kMq}\).
+
+Consequently Gaussian elimination gives \(U=LB\) with \(L\) unit lower triangular and \(B\) upper triangular, both absolutely continuous.
+The factors and their inverses are uniformly bounded, since the entries of \(U\) are bounded by Gronwall's inequality and each pivot is a ratio of successive leading minors.
+For \(w=L^{-1}z\) the new coefficient matrix is
+\[
+             B'B^{-1}=L^{-1}AL-L^{-1}L'.
+\]
+It is upper triangular by the left side. On the right \(L^{-1}L'\) is strictly lower triangular, and \(L^{-1}AL\) has no entries above the first superdiagonal and agrees with \(A\) on that superdiagonal.
+Thus the new diagonal entries \(D_i\) are bounded and the only other entries are \(A_{i,i+1}\). Also \(L^{-1}e_N=e_N\) and \(w_0=z_0\).
+Set \(g_i(q)=\exp(-\int_0^q D_i)\), \(y_i=g_iw_i\).
+For \(i<N\) the measures in \eqref{eq:chain} are
+\((g_i/g_{i+1})(b_i\circ F_i)\,\mathrm dF_i\), and the last is \(g_N(b_N\circ F_N)\,\mathrm dF_N\).
+These formulas give all the bounds.
+\end{proof}
+
+\subsection{Zeros on a sequence of circuits}
+
+The interval lengths of iterates of a clock need not be comparable.
+Instead of comparing their derivatives, we follow a product of sample magnitudes. Only the total mass in each integration will enter.
+
+\begin{theorem}\label{thm:finite}
+Assume \eqref{eq:coeff} and \eqref{eq:gate}. Let \(x\) solve \eqref{eq:lin} on \(\R\) with
+\(\sup_{s\le0}\ee^{\lambda s}|x(s)|<\infty\) for some \(\lambda\ge0\).
+\begin{enumerate}
+\item If for some \(\sigma\) with \(H^n(\sigma)\to-\infty\) we have
+\begin{equation}\label{eq:samples}
+               x^i(F_i(H^n(\sigma)))=0
+             \quad(0\le i\le N,\ n\ge0),
+\end{equation}
+then \(x\equiv0\).
+\item The variation \(W(t)\) is finite for every \(t\), including when \(H\) has fixed points.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\partpf{1}
+Let \(J_n=[H^{n+1}(\sigma),H^n(\sigma)]\).
+These intervals have length at most \(R\) and cover \((-\infty,\sigma]\) by assumption.
+Apply Lemma~\ref{lem:LU} separately on every \(J_n\), with common bounds.
+All \(y_i\) vanish at both ends by \eqref{eq:samples}.
+If \(x^0\) vanishes on every \(J_n\), then \eqref{eq:chain} and full support of the measures give \(y_i=0\) there for all \(i\).
+Every aligned list at times \(\le\sigma\) is then zero. Proposition~\ref{prop:move} gives zero common lists, and \eqref{eq:growth} gives the assertion.
+
+Suppose \(x^0\) is nonzero somewhere in \(J_n\).
+On that interval let \(y_{N+1}=\delta x^0\circ H\).
+If \(y_i\) has \(K\) nonzero samples of alternating signs, its increments from the left endpoint through the samples to the right endpoint have alternating signs.
+Each increment is an integral of \(y_{i+1}\) against a positive atomless measure.
+Thus \(y_{i+1}\) has \(K+1\) alternating samples, one in each open gap.
+As \(H\) maps \(J_n\) increasingly onto \(J_{n+1}\), each full circuit adds \(m\) samples of \(x^0\) on the next interval.
+In particular we can reach any prescribed number \(K\).
+
+Fix \(K\) and now keep just \(K\) samples at each step.
+For \(t_1<\cdots<t_K\) in \(J_n\) as above let \(t_0\) be its left endpoint.
+In \((t_{j-1},t_j)\) there is a sample of \(y_{i+1}\) of the sign of \(y_i(t_j)\) and of magnitude at least
+\[
+              \frac{|y_i(t_j)|}{2\mu_i((t_{j-1},t_j))}.
+\]
+Indeed the increment has that sign and magnitude at least \(|y_i(t_j)|\).
+If \(C_1\) bounds each total mass, the product of the \(K\) gap masses is at most \((C_1/K)^K\) by the arithmetic-geometric mean inequality.
+Writing \(c>0\) for the common lower bound on \(g\), the product of the absolute values of \(K\) samples of \(x^0\) therefore increases from \(J_n\) to \(J_{n+1}\) by a factor at least
+\begin{equation}\label{eq:amgm}
+                    \left[c\left(\frac{K}{2C_1}\right)^m\right]^K .
+\end{equation}
+Choose \(K\) with \(c(K/(2C_1))^m>\ee^{\lambda R}\).
+Iteration of \eqref{eq:amgm} contradicts the growth bound, since \(H^n(\sigma)\ge\sigma-nR\).
+
+\partpf{2}
+If a common list has infinite variation, the aligned list at the same time has infinite variation by Proposition~\ref{prop:move}.
+Only its interval of \(x^0\) can have infinitely many changes.
+On a compact interval this gives a strictly monotone sequence of alternating nonzero samples tending to some \(\sigma\). Indeed some point has unbounded variation in every neighbourhood, by a finite covering argument. One side then has both signs arbitrarily near the point.
+
+Apply Lemma~\ref{lem:LU} on a neighbourhood of \(\sigma\).
+Since \(y_0=g x^0\) with \(g>0\), integration between consecutive samples gives alternating samples tending to \(\sigma\) for \(y_1\), then for every \(y_i\) and finally for \(x^0\circ H\).
+Consequently \(z(\sigma)=0\) and \(x^0\) has accumulating alternations at \(H(\sigma)\).
+Repetition gives \eqref{eq:samples}.
+Here \(H(t)<t\), since the aligned list at \(t\) has infinite variation.
+Thus \(H(\sigma)<\sigma\) for \(\sigma\in[H(t),t]\) by strict increase.
+If \(H^n(\sigma)\) has a finite limit \(b\), then \(H(b)=b\), all clocks fix \(b\) and \eqref{eq:samples} gives \(x(b)=0\).
+Hence \(A(b)=0\) and \eqref{eq:growth} gives \(x^0=0\) on \([b,\infty)\), contradicting the alternations at \(\sigma>b\).
+In the remaining case (1) gives the contradiction.
+\end{proof}
+
+In the single-delay setting \eqref{eq:samples} is the simultaneous vanishing condition of \cite[Theorem 3.9(i)]{BG}.
+Theorem~\ref{thm:finite} needs no uniform modulus even for the individual clocks.
+Its uniform coefficient bounds are stronger than the growth condition (H4) of \cite{BG} alone for a nonlinear equation.
+The proof also works for the scalar equation \(\dot x=a x+\delta b(x\circ\eta_1)\) with the indicated coefficient bounds and \(\eta_1(t)<t\), by taking \(y_0\) from the scalar integrating factor and using just one integration per circuit.
+
+\begin{remark}\label{rem:mass}
+For \ref{v:mono}--\ref{v:drop} in the case \eqref{eq:gate}, the uniform lower bound on each \(b_i\) can be replaced by nonnegativity and \(\int_I b_i>0\) on every nondegenerate interval \(I\).
+Indeed the strict sign arguments above require only that \((b_i\circ G_i)\,\mathrm dG_i\) give positive mass to every open interval. This follows by change of variables.
+In Lemma~\ref{lem:LU} one then compares \(\mathrm d\mu_i\) with \((b_i\circ F_i)\,\mathrm dF_i\), retaining full support and the uniform upper bound on the masses used in \eqref{eq:amgm}.
+In particular linear coefficients positive at every time may approach zero in the remote past.
+\end{remark}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:graph}]
+Suppose \eqref{eq:pattern} holds.
+In the positive two-component case, on \(\{d_1>0,\ d_2=0\}\) combine \(c_1\) with \(b_1\) as in Proposition~\ref{prop:necessary}.
+The resulting equation has the same clocks, satisfies \eqref{eq:gate} and still has the bounds \eqref{eq:coeff}, with \(2M\) in place of \(M\).
+In every other case \eqref{eq:gate} holds directly.
+Proposition~\ref{prop:move}, Theorem~\ref{thm:finite} and Corollary~\ref{cor:extinction} give \ref{v:mono}--\ref{v:drop} with \(V=W\), \(D=6R\).
+Section~\ref{sec:neg} proved necessity in both classes.
+\end{proof}
+
+\subsection{Nonlinear signed feedback along a single solution}
+
+For the original nonlinear rows it is useful to impose a sign condition only at zero self value, as in the signed systems of \cite[\S4, (4.1)--(4.2)]{MPS2}.
+We include the sign of the link in the last variable. Thus, writing \(p\) for the predecessor and \(u\) for the self value, let
+\[
+       g_i(t,p,u,s)=f^i(t,p,u,\delta_i s),
+\]
+omitting \(p\) and taking it to be zero in row zero.
+On an argument box containing zero in its interior, suppose \(g_i\) is measurable in time and Lipschitz in the three state variables separately with bounds \(C_i(t),M,M\), where \(0\le C_i\le M\).
+Suppose \(g_i(t,0,0,0)=0\) and
+\begin{equation}\label{eq:signed}
+       s\,g_i(t,p,0,s)>0\qquad(s\ne0,\ ps\ge0).
+\end{equation}
+Then \(p\,g_i(t,p,0,0)\ge0\) by continuity.
+
+\begin{proposition}\label{prop:signed}
+Under these assumptions a solution staying in the box satisfies \eqref{eq:lin} with measurable coefficients \(|a_i|\le M,\ 0\le c_i\le C_i,\ 0<b_i\le M\).
+In particular \(W\) satisfies \ref{v:mono}--\ref{v:drop} on such solutions when \(C_jd_j=0\) almost everywhere.
+If the left side of \eqref{eq:signed} is at least \(\beta s^2\) on the indicated set, one may take \(b_i\ge\beta\), so Theorem~\ref{thm:robust} also applies under \eqref{eq:small}.
+\end{proposition}
+
+\begin{proof}
+Fix a row and a time, suppressing these indices. Take \(a\) from the difference quotient in \(u\), with \(a=0\) at \(u=0\).
+It remains to write \(g(p,0,s)=cp+bs\).
+If \(s=0\), take \(b=M\) and divide by \(p\) for \(c\), taking \(c=0\) if \(p=0\). If \(p=0,\ s\ne0\), take \(c=0\) and divide by \(s\) for \(b\).
+Otherwise write \(P'=|p|,\ S=|s|\) and \(G=\sgn(s)g(p,0,s)\).
+For \(ps>0\) we have \(0<G\le MS+CP'\), and take
+\[
+                 b=\min(M,G/S),\qquad c=(G-bS)/P'.
+\]
+For \(ps<0\), comparison with \(g(0,0,s)\) and \(g(p,0,0)\), respectively, gives \(-CP'<G\le MS\).
+In this case take
+\[
+                 b=\min(M,(G+CP')/S),\qquad c=(bS-G)/P'.
+\]
+These expressions are measurable and give the stated bounds, including \(b\ge\beta\) in the quantitative case since then \(G+CP'\ge\beta S\) for \(ps<0\).
+Apply Remark~\ref{rem:mass} for the qualitative assertion.
+\end{proof}
+
+For monotone inputs we can dispense with the Lipschitz condition on the rows in this argument.
+Suppose \(g_i\) is measurable, nondecreasing in \(p,s\), independent of \(p\) when \(C_i=0\), and
+\[
+    |g_i(t,p,u,s)|\le C_i(t)|p|+M(|u|+|s|),\qquad
+                 s g_i(t,0,0,s)>0\quad(s\ne0).
+\]
+Then the qualitative assertion of Proposition~\ref{prop:signed} holds with \(2M,2C_i\) as bounds.
+Indeed, again suppressing the indices, project \(g\) onto
+\[
+                 [-Cp_- - Ms_-,\ Cp_+ + Ms_+].
+\]
+Here \(p_+,p_-\) are the nonnegative positive and negative parts.
+Monotonicity and the growth bound show that the error is at most \(M|u|\).
+Each endpoint is \(cp+bs\) with \(0\le c\le C,\ 0\le b\le M\), using just the terms of one sign.
+By interpolation the same holds for the projection.
+For \(u\ne0\) increase \(b\), if necessary, to \(M|u|/(|u|+|s|)\), and absorb the error into \(au\), with \(|a|\le2M\).
+At \(u=0\), use the formulas in the proof of Proposition~\ref{prop:signed} with \(2C\) in place of \(C\).
+Indeed for \(ps<0\) we have \(-CP'\le G\le MS\), with \(G>0\) when \(C=0\), so \(G+2CP'>0\).
+For \(ps\ge0,\ s\ne0\) the strict sign follows from monotonicity.
+If \(g-\beta s\) is nondecreasing in \(s\), projection for this difference with bound \(M+\beta\) and subsequent addition of \(\beta s\) give \(b\ge\beta\) and \(c\le C\) directly.
+
+\input{growth}
+
+\subsection{An inverse estimate at bounded variation}
+
+For constant delays and a one-way chain, Garab \cite[Lemma 2.4 and Proposition 2.5]{G20} obtains an estimate for a preceding segment by finding small values on subintervals and then producing large alternating values.
+We use this method on the transformed chain \eqref{eq:chain}. The intervals now move with the clocks, and the norm controlling the estimate uses only the active part of the final history.
+
+\begin{proposition}\label{prop:inverse}
+Fix the uniform data of Theorem~\ref{thm:robust}, and assume \eqref{eq:lin}, \eqref{eq:coeff}, \eqref{eq:gate} with either \eqref{eq:gap} or identity clocks.
+For each \(p\in\Pset\) there exist \(B_p,K_p<\infty\) such that
+\begin{equation}\label{eq:inverse}
+ W(u)\le p,\quad t-u\ge B_p
+ \quad\Longrightarrow\quad
+ \sup_{t-2r\le s\le t}|x(s)|+\Lip(x_t)\le K_p A(t)
+\end{equation}
+whenever \([u,t]\) is an interval of evolution.
+\end{proposition}
+
+\begin{proof}
+It suffices to estimate the supremum, since \eqref{eq:lin} then bounds the Lipschitz constant.
+We may require \(B_p\ge2r\). If \(A(t)=0\), Lemma~\ref{lem:noext} gives \(A=0\) throughout the preceding evolution interval.
+For identity clocks we use backward Gronwall over \(2r\).
+In the remaining case suppose the estimate fails.
+Translate \(t\) to zero and rescale to obtain solutions \(x_n\) with starting times \(u_n\to-\infty\) such that
+\[
+ W_n(u_n)\le p,\qquad A_n(0)=1,\qquad
+                 \sup_{[-2r,0]}|x_n|\longrightarrow\infty .
+\]
+We may continue each solution forward by \eqref{eq:lin}, which has a unique global continuation by the integral equation and the bounded coefficients.
+All translated clocks and their inverses have a subsequence converging uniformly on compact intervals, by equicontinuity and bounded lags. The limits are mutually inverse homeomorphisms.
+We use subscripts \(n\) on the maps in \eqref{eq:F} and no subscript for their limits.
+Starting with a bounded interval in row zero, we will find bounded samples on earlier intervals. Between such samples, each large value will yield two large increments of opposite signs.
+
+\step{1}{A bounded final interval}
+Put
+\[
+ T_n=F_{N,n}^{-1}(0)+r,\qquad T=\lim T_n,\qquad
+ s_{j,n}=H_n^j(T_n),\quad s_j=H^j(T).
+\]
+Then \(r\le T_n\le R+r\), and \(H_n(T_n)\ge\eta_{m,n}(0)\).
+By \eqref{eq:growth}, \(x_n^0\) is uniformly bounded on \([s_{1,n},T_n]\).
+For \(K=p+m+1\) we choose \(J\) large enough that
+\[
+                   s_J<-2r-KR-r,
+\]
+which is possible by \eqref{eq:gap}.
+Use Lemma~\ref{lem:LU} once on \([s_{J,n},T_n]\). Its length is at most \(JR\), so all bounds are uniform.
+Write \(y_{i,n}\) for the transformed coordinates. On the portion for which \(H_n(s)\ge s_{J,n}\), we can write the last row as
+\begin{equation}\label{eq:lastmeasure}
+ \mathrm d y_{N,n}=\delta(y_{0,n}\circ H_n)\,\mathrm d\widehat\mu_{N,n},
+ \qquad
+ \mathrm d\widehat\mu_{N,n}=\frac{\mathrm d\mu_{N,n}}{g_n\circ H_n}.
+\end{equation}
+All measures in use have uniformly bounded mass and their mass on every fixed interior interval of positive length is bounded below for large \(n\). This follows from Lemma~\ref{lem:LU} and strict increase of the limiting \(F_i\).
+
+\step{2}{Bounded samples on earlier intervals}
+For each \(i\) and every fixed open subinterval of \((s_J,T)\) there is a sample of \(y_{i,n}\) bounded in absolute value independently of large \(n\). The bound may depend on the subinterval.
+
+It suffices to work on the open intervals \((s_{j+1},s_j)\) in order of increasing \(j\). For \(i=0,\ j=0\), Step~1 gives the assertion.
+If it holds for \(y_{i,n}\), take bounded samples in the first and last thirds of a compact subinterval of positive length.
+For \(i<N\), integration between the samples bounds the modulus of the integral of \(y_{i+1,n}\).
+Either this continuous function has a zero between the samples, or its minimum modulus there is bounded by the integral bound divided by the mass on the middle third.
+For \(i=N,\ j+1<J\) use \eqref{eq:lastmeasure}. Given an open subinterval of \((s_{j+2},s_{j+1})\), choose a compact interval of positive length in \((s_{j+1},s_j)\) mapped strictly inside it by \(H\). The same inclusion holds for \(H_n\) for large \(n\).
+We obtain a bounded sample of \(y_{0,n}\) in the prescribed subinterval.
+This proves the assertion by induction, since every open interval contains a subinterval away from the finitely many endpoints \(s_j\).
+
+\step{3}{Alternating samples with diverging magnitudes}
+Some component of \(x_n\) has samples tending to infinity in modulus in \([-2r,0]\), after passage to a subsequence.
+Their aligned times lie in \([-2r,T_n-r]\), by \(F_{j,n}^{-1}\le F_{N,n}^{-1}\).
+The inverse matrix bound gives an index \(i\) and samples of \(y_{i,n}\) diverging in modulus with times tending to a point \(v\in[-2r,T-r]\).
+
+Suppose there are \(k\) ordered alternating samples of \(y_{i,n}\), all diverging in modulus and with times tending to the same interior point \(v\).
+By Step~2 we can flank them on both sides by bounded samples, first in fixed small intervals to the left and right of \(v\).
+The \(k+1\) increments between consecutive samples, including the flanks, alternate in sign and diverge in modulus.
+Since the measures have bounded mass, each open gap contains a sample of the next integrand of the indicated sign with modulus tending to infinity.
+For \(i=N\) the fixed sign \(\delta\) multiplies all signs and \(H_n\) preserves their order.
+Taking the two flanking intervals successively closer to \(v\) and a diagonal subsequence, we obtain \(k+1\) such samples with times tending to \(v\) for row \(i+1\), or to \(H(v)\) for row zero.
+Explicitly, for flanks within \(1/l\) of \(v\), choose \(n\) large enough that all new magnitudes exceed \(l\) and the old samples lie between the flanks.
+
+We can repeat this at most \(K\) times as needed, since a change of limiting time goes back by at most \(R\) and we chose \(s_J\) with this margin.
+After between \(p+1\) and \(p+m\) steps the row is zero and there are at least \(p+2\) alternating samples.
+They give the same signs for \(x_n^0\).
+With \(w_n\) the last of their times, all lie in \([H_n(w_n),w_n]\) for large \(n\), since their span tends to zero and \(w_n-H_n(w_n)\ge a\).
+The aligned cut at \(w_n\) follows the common cut at \(u_n\). Its variation is at most \(p\) by Proposition~\ref{prop:move}, contradicting the \(p+2\) alternating samples.
+\end{proof}
+
+As a consequence, once \(W\) is finite a nonzero active solution cannot decay faster than every exponential.
+Indeed \eqref{eq:inverse} gives \(\norm{x_{t-r}}\le K_p\norm{x_t}\) at all sufficiently late times.
+The estimate will also ensure that late normalized histories lie in a fixed compact subset of \(\X\).

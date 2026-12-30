@@ -1,0 +1,162 @@
+\subsection{Existence tests without periodicity}\label{sub:nonperiodic}
+
+When the equation is nonperiodic we still have a finite-dimensional space on which to test \ref{v:mono}--\ref{v:drop}.
+In this setting the index may depend on absolute time.
+We give a criterion in terms of the observations on that space and show that lower semicontinuity changes the answer.
+
+Fix an individual equation \eqref{eq:lin} with \eqref{eq:coeff} and continuous delays in \([0,r]\), without assuming strictly increasing clocks.
+Write \(U(t,s)\) for its solution operators and
+\[
+     \mathcal B(t)=\{x_t:x\text{ is an entire solution bounded in the past}\}.
+\]
+Here \(\mathcal B(t)\) includes all histories admitting a backwards-bounded extension, independently of the levels used in the spaces \(\mathcal B_p(t)\) of Theorem~\ref{thm:splitting}.
+These are real vector spaces, with \(U(t,s)\mathcal B(s)=\mathcal B(t)\) for \(s\le t\).
+Their dimensions have a common finite bound.
+Indeed the \(U(u+r,u)\) map the history unit ball into a fixed bounded Lipschitz class by \eqref{eq:globalbound}, so their images can be covered by \(Q\) balls of radius \(1/2\), uniformly in \(u\).
+Iterating this covering by linearity gives a cover by \(Q^n\) balls of radius \(2^{-n}\) of the histories at \(t\) of all solutions bounded by one up to \(t\).
+If \(\mathcal B(t)\) contains \(d\) independent vectors we can scale them to come from such solutions.
+Their absolutely convex hull is covered and contains a ball of positive radius in their span.
+Each ball meeting the span is contained in a ball of twice the radius centred at a point of the span.
+By \(d\)-dimensional volume comparison and passage to \(n\)-th roots, \(2^d\le Q\).
+
+Choose \(s\) so late that \(\dim \mathcal B(t)\) is constant for \(t\ge s\), possible by monotonicity of the dimensions.
+Write \(S\) for the unit sphere in \(\mathcal B(s)\).
+For \(v\in S\) let \(n_\infty(v)\) be the supremum of the cardinalities of finite sets of times \(t\ge s\) at mutual distances at least \(r\) such that
+\begin{equation}\label{eq:visittest}
+                   \pi_i^\eta(t)U(t,s)v=0\quad\text{for some }i .
+\end{equation}
+Here the tested histories are nonzero by injectivity on \(\mathcal B(s)\).
+The number \(n_\infty(v)\) can be infinite. The empty set is allowed.
+
+\begin{theorem}\label{thm:nonperiodic}
+For this equation the following criteria hold.
+\begin{enumerate}
+\item An index satisfying \ref{v:mono}--\ref{v:drop} exists if and only if \(n_\infty(v)<\infty\) for every \(v\in S\). It can then be chosen Borel measurable.
+\item A lower semicontinuous index satisfying \ref{v:mono}--\ref{v:drop} exists if and only if \(S\) is a countable union of compact sets on each of which \(n_\infty\) is bounded.
+Equivalently, in every nonempty closed subset of \(S\) there is a nonempty relatively open subset on which \(n_\infty\) is bounded.
+\end{enumerate}
+The indices in both assertions can be chosen homogeneous and with the prescribed parity. Neither criterion assumes homogeneity of a given index.
+\end{theorem}
+
+\begin{proof}
+Suppose first that \ref{v:mono}--\ref{v:drop} hold with lookback \(D\).
+With \(k=\lceil D/r\rceil\), split each ordered selection in \eqref{eq:visittest} into \(k\) subsequences by the position modulo \(k\).
+Their spacings are at least \(D\).
+Except possibly for the first time in each subsequence, all drops can be counted from \(s\) on.
+Thus
+\[
+                         n_\infty(v)\le k\big(1+V(s,v)\big).
+\]
+Thus \(n_\infty\) is finite on \(S\). If \(V\) is lower semicontinuous, its finite sublevels at time \(s\), intersected with \(S\), give the required compact cover.
+
+\partpf{1}
+For an initial pair \((t,\phi)\) count the maximum number, allowing infinity, of visits to a nonzero history with an adjacent zero at times \(\ge t+r\), spaced at least \(r\) apart on its future solution.
+Use \(p_0\) plus twice this count as the index.
+Nonincrease follows by restricting the future. At a nonzero event one can prepend its time to any subsequent selection starting at least \(r\) later, proving \ref{v:drop} with \(D=r\).
+On a backwards-bounded entire solution the count is finite because the part up to \(s\) is finite and the rest is bounded by \(n_\infty\) at the normalized history at \(s\), or zero if that history is zero.
+For measurability, existence of a given finite number of visits is a countable union of closed conditions.
+Bound the elapsed times by an integer and require the norms at the visits to be at least its reciprocal.
+The times now range over a compact set, and the solution and observations are jointly continuous in initial time, history and elapsed time by the integral equation and translation continuity of the coefficients in local \(L^1\).
+This gives the Borel assertion.
+
+\partpf{2}
+The compact covering condition implies the relative open set condition by Baire's theorem.
+Conversely let \(O\) be the union of all open subsets of \(S\) covered by countably many compact sets of bounded \(n_\infty\), with a separate bound allowed for each set.
+By second countability \(O\) has such a cover.
+If \(S\setminus O\ne\varnothing\), take an open set meeting this complement on which \(n_\infty\) restricted to the complement is bounded.
+It can be shrunk to a smaller open neighbourhood with closure in the first one.
+The intersection of this closure with the complement is compact, giving a contradiction to the definition of \(O\).
+
+With the compact cover, take nested symmetric compact sets \(C_n\) covering \(S\) with \(n_\infty\le n\) on \(C_n\).
+Indeed at step \(n\) include those of the first \(n\) sets with bound at most \(n\), and their negatives.
+Define \(A(v)=\min\{n\ge1:v\in C_n\}\).
+This is a finite lower semicontinuous majorant on \(S\).
+Extend it by homogeneity to \(\mathcal B(s)\setminus\{0\}\), by zero at zero and by infinity off \(\mathcal B(s)\).
+
+For \(t\ge s\), let \(M(t,v)\) be the count in \eqref{eq:visittest} restricted to \([s,t]\).
+It is upper semicontinuous in \((t,v)\), by compactness of the selection times on bounded intervals.
+For nonzero histories define
+\[
+ B(t,\phi)=
+ \begin{cases}
+  A(U(s,t)\phi)+\lceil(s-t)/r\rceil,&t<s,\\
+  A(v)-M(t,v),&t\ge s,\ \phi\in \mathcal B(t),\\
+  \infty,&t\ge s,\ \phi\notin \mathcal B(t),
+ \end{cases}
+\]
+where \(v\) is the normalized inverse image under \(U(t,s)|_{\mathcal B(s)}\).
+Put \(B(t,0)=0\).
+For \(t\ge s\) the spaces \(\mathcal B(t)\) have a continuous basis obtained by transporting one at \(s\).
+Their graph is closed and the inverse coordinates vary continuously there, by finite dimensionality.
+Consequently \(B\) is lower semicontinuous, also from the left at \(s\) since \(M(s,v)\ge0\).
+
+Take \(V=p_0+2B\).
+This is finite on the required trajectories.
+For \(t<s\) the first term defining \(B\) is unchanged along any solution up to extinction, and the ceiling decreases by one over length \(r\).
+For \(t\ge s\) the past count is nondecreasing and a current event can be appended to a selection ending by \(t-r\).
+If \(t-r<s\le t\), the earlier ceiling is at least one.
+Zero histories have zero future and histories in \(\mathcal B\) remain in \(\mathcal B\).
+These facts give \ref{v:mono} and \ref{v:drop} with \(D=r\).
+\end{proof}
+
+The difference between the two criteria can occur for smooth coefficients and two strictly positive delays.
+We construct a two-dimensional family of solutions in which each direction has finitely many adjacent zeros, with unbounded counts on every open arc.
+
+\begin{example}\label{ex:nonperiodic}
+Let \(m=2,\ \delta=-1,\ d_1=d=\pi/4,\ r=2d\), with \(d_2=\epsilon>0\) constant and sufficiently small.
+We choose a smooth function \(\rho\) supported on \([-d/8,d/8]\), even, nonnegative, with maximum one attained only at zero.
+The successive times \(t_j>2d\), to be specified below, will be spaced by at least \(2\pi\).
+Let
+\[
+ \begin{gathered}
+ \theta(0)=0,\qquad \theta'(t)=1-\sum_{j\ge1}\rho(t-t_j),\\
+ P(t)=(\cos\theta(t),\sin\theta(t)),\qquad Q(t)=P(t+d)+P'(t+d).
+ \end{gathered}
+\]
+We use \(P,Q\) as the rows of a two-column solution matrix.
+The first equation holds with \(a_0=-1,\ b_0=1\).
+Since \(d/2\le\Delta=\theta(t+d)-\theta(t)\le d\),
+\[
+              \det(P,Q)=\sin\Delta+\theta'(t+d)\cos\Delta\ge\sin(d/2).
+\]
+Here determinants use the displayed row vectors at time \(t\).
+In particular \(\det(P(t-\epsilon),Q(t))\) also has a uniform positive lower bound.
+Choose a sufficiently large fixed \(b_1>0\) and solve
+\[
+             c_1 P+a_1 Q= Q'+b_1P(t-\epsilon).
+\]
+The coefficients are smooth and bounded with \(c_1\) bounded away from zero, by taking the determinant with \(Q\).
+These choices work uniformly for small \(\epsilon\).
+
+For \(t\le0\) identify row vectors with complex numbers.
+Then \(P(t)=\ee^{\ii t}\), \(Q(t)=\sqrt2\,\ii P(t)\), and the coefficients are constant.
+At \(\epsilon=0\) the characteristic function is
+\[
+                  z(z+1)+\sqrt2\,\ee^{-dz}.
+\]
+Its only roots with \(\Re z\ge0\) are the simple pair \(\pm\ii\).
+Indeed the modulus implies \(|\Im z|\le1\), with equality only on the imaginary axis.
+For \(0<\Im z<1\) the sum of the two arguments of \(z,z+1\) and \(d\Im z\) is strictly between zero and \(\pi\).
+There is no nonnegative real root, and differentiation gives simplicity.
+For small \(\epsilon>0\) all roots in this half-plane remain in a fixed disk by the coefficient bounds.
+The pair persists exactly by construction, and compactness and simplicity exclude any other roots there.
+Thus the histories of backwards-bounded entire solutions at zero are precisely the span of the two columns.
+Indeed extend the past coefficients constantly to the future and use the spectral decomposition in Section~\ref{sub:individual} and the finite-dimensional generator argument of Example~\ref{ex:triple}.
+In detail, modes of multiplier modulus less than one are excluded by propagation from the past.
+A generalized vector of a unit multiplier outside the ordinary spaces has unbounded backward iterates by \eqref{eq:twolimits}.
+The ordinary spaces consist of characteristic modes as in Example~\ref{ex:triple}, and the first row fixes the second amplitude uniquely.
+Returning to the given future, the two columns remain independent since \(\det(P,Q)>0\).
+We may take \(s=0\) in Theorem~\ref{thm:nonperiodic}.
+
+The row \(1\) observation is nonsingular at every time.
+The row \(0\) observation has rows \(P(t),P(t)+P'(t)\) and determinant \(\theta'(t)\).
+Its only singular times are \(t_j\), with kernel the line perpendicular to \(P(t_j)\).
+Enumerate a countable dense set of distinct lines in the real projective line and prescribe the \(n\)-th line at \(n\) successive centres.
+Since \(\theta(t_j)=t_j-(j-1/2)\int\rho\), each prescription fixes \(t_j\) modulo \(\pi\), consistent with all spacing conditions.
+Every tail of the enumeration is dense, so the first criterion holds and the second fails.
+The same example works if the delays vary independently after time \(2d\).
+We may perturb each delay by a smooth function of compact support in \((2d,\infty)\) with sufficiently small \(C^2\) norm. Both delays then stay in \((0,r)\) and both clocks remain strictly increasing.
+Replace \(Q\) by \((P+P')\circ\eta_1^{-1}\) and \(P(t-\epsilon)\) by \(P(\eta_2(t))\) in the coefficient formulas.
+The determinant bounds persist by uniform continuity and the smallness of the changes to \(Q,Q'\).
+The past is unchanged and the row \(0\) observation still has exactly the prescribed kernels.
+\end{example}

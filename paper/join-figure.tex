@@ -1,0 +1,39 @@
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,font=\small,
+  band/.style={fill=black!8},
+  change/.style={draw=citegreen,fill=citegreen!12,line width=.65pt},
+  guide/.style={densely dashed,black!60,line width=.5pt}]
+% The abscissas encode order only. Both rows use the reference coordinate s.
+\foreach \a/\b/\idx in {.20/2.00/\ell,2.34/4.14/{\ell+1}}{
+  \path[band] (\a,-.18) rectangle (\b,1.32);
+  \node[above] at ({(\a+\b)/2},1.32) {\(J_{\idx}\)};
+}
+\foreach \y/\row in {1.14/k,0/{k+1}}{
+  \node[left] at (-.03,\y) {\(X_{\row}\)};
+  \draw[->,line width=.5pt] (0,\y)--(13.25,\y) node[right] {\(s\)};
+}
+% The earlier modification is absent from row zero.
+\draw[change] (4.63,1.02) rectangle (5.47,1.26);
+\node[above] at (5.05,1.32) {\(y_{k,\ell}\) (\(k\ge1\))};
+\draw[linkblue,line width=2pt] (6.55,1.14)--(8.25,1.14);
+\node[above] at (7.40,1.32) {interpolation};
+\draw[guide] (6.55,1.08)--(6.55,.05) (8.25,1.08)--(8.25,.05);
+\draw[guide] (10.33,1.14)--(10.33,.13);
+\fill (10.33,1.14) circle (1.8pt);
+\node[above] at (10.33,1.32) {\(z=z_{k,\ell}=y_{k+1,\ell+1}\)};
+\fill (1.56,0) circle (1.8pt);
+\node[below] at (1.33,-.18) {crossing};
+\draw[very thick] (2.60,.10)--(2.79,-.10);
+\node[below] at (3.02,-.18) {descent};
+\draw[linkblue,line width=2pt] (4.14,0)--(9.53,0);
+\node[below] at (6.84,-.18) {\(\lvert Y\rvert=S_{k+1,\ell+1}\)};
+\draw[change] (9.53,-.12) rectangle (11.13,.12);
+\node[below] at (10.33,-.18) {modification};
+\fill (12.38,0) circle (1.8pt);
+\node[below] at (12.38,-.18) {\(z_{k+1,\ell+1}\)};
+\end{tikzpicture}
+\caption{Order in \(s\) at \(\ell=I_k\), with zeros (dots) and modifications (boxes).
+Interpolation ends at \(z-d_\ell/8\), before the lower box starts at \(z-d_{\ell+1}/16\).}
+\label{fig:join}
+\end{figure}

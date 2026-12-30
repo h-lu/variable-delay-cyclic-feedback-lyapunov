@@ -1,0 +1,94 @@
+\subsection{When a single internal link carries all the delay}
+
+It remains to produce the high-frequency obstruction when \(d_j=1\), so every other delay is zero.
+The case \(m=2\) and the case \(m=3,\ \delta=-1\) were covered by Step~5 of Lemma~\ref{lem:high}.
+In the other cases the first term of \eqref{eq:cross} can no longer be balanced by \(\kappa a\), since the two phases agree. We use roots on different frequency scales, with a separate calculation for \(m=4,\ \delta=1\).
+
+\begin{lemma}\label{lem:singlelink}
+Let \(d_j=1,\ j\in J\), and suppose \eqref{eq:mean} fails.
+With all other reverse coefficients zero, there are \(K\downarrow0\) and diagonal coefficients \(a_i=\tau h_i\) for fixed \(0\le h_i\le1\) such that at \(\tau=0\) the characteristic equation has two simple roots \(z_0,z_1\) satisfying
+\[
+  0\le\Im z_0<\Im z_1,\qquad \Re z_0=\Re z_1\longrightarrow-\infty .
+\]
+At each such choice \(\partial_K\Re(z_1-z_0)\ne0\).
+If \(\Im z_0>0\), then \(\Im z_0/\Im z_1\) has nonzero derivative at \(\tau=0\) with \(K\) adjusted to keep the real parts equal.
+\end{lemma}
+
+\begin{proof}
+Write \(l=m-2\ge1\). We distinguish the cases by the location of the roots of \(\rho^l=-\delta\).
+
+\casepf{1}{A root \(\rho=-a+\ii b\) with \(a>0,\ b\ge0\)}
+We can use \(-1\) if \((-1)^l=-\delta\), and \(\exp(\ii(\pi-\pi/l))\) otherwise when \(l\ge3\).
+Set \(h_i=1\) outside the pair \(j-1,j\), and \(h_{j-1}=h_j=0\).
+For \(K=B u^{-l}\) with \(u>0\), the equation is
+\begin{equation}\label{eq:pole}
+               (z-\tau)^l(z^2\ee^z-K)=\delta B .
+\end{equation}
+There is a simple root \(z_0\) satisfying, as \(u\to\infty\),
+\begin{equation}\label{eq:slowfrequency}
+ z_0=\tau+u\rho+o(1),\qquad
+ \partial_u z_0=\rho+o(1),\qquad \partial_\tau z_0=1+o(1)
+\end{equation}
+uniformly for \(|\tau|\le1\).
+Indeed, substitute \(z=\tau+u\rho+w\) in \eqref{eq:pole} and multiply the difference of the two sides by \(u\).
+For \(|w|\le1\) this gives
+\[
+ -B u\big((\rho+w/u)^l-\rho^l\big)+O(u^{l+3}\ee^{-au})
+       \longrightarrow -lB\rho^{l-1}w .
+\]
+The convergence holds with the \(w\)-derivative, and the \(u,\tau\) derivatives at fixed \(w\) tend to zero by the same expansion.
+Rouch\'e's theorem and implicit differentiation give \eqref{eq:slowfrequency}.
+If \(b=0\) the root is real by conjugacy and uniqueness.
+
+Let \(y=(2n+1)\pi\) with \(n\to\infty\). For \(a^{-1}\log y\le u\le 3a^{-1}\log y\), there is a second simple root \(z_1\) with
+\begin{equation}\label{eq:fastfrequency}
+ z_1=\log K-2\log y+\ii y+o(1),\qquad
+               \partial_u z_1=o(1),\qquad\partial_\tau z_1=o(1).
+\end{equation}
+Indeed, set \(z=\log K-2\log y+\ii y+w\).
+The left side of
+\[
+            z^2\ee^z/K-1-\delta\big(u/(z-\tau)\big)^l=0
+\]
+converges to \(\ee^w-1\) on \(|w|\le1\), with its \(w\)-derivative. Its \(u,\tau\) derivatives tend uniformly to zero, and \(\partial_u\log K=-l/u\to0\).
+The same argument gives \eqref{eq:fastfrequency}.
+
+Choose \(u_*\sim(2/a)\log y\) solving \(au_*=2\log y+l\log u_*-\log B\).
+Such a root exists by strict increase of \(au-l\log u\) for \(u>l/a\) and the leading linear term.
+At \(\tau=0\), \(\Re(z_1-z_0)\) has opposite signs at \(u_*\pm1\), with derivative \(a+o(1)\) throughout this interval.
+This gives equality and the required nonzero \(K\)-derivative.
+On the curve of equality \(u'(0)=1/a+o(1)\).
+If \(b>0\), then by \eqref{eq:slowfrequency}--\eqref{eq:fastfrequency},
+\[
+              y\,\frac{\dif}{\dif\tau}
+                \frac{\Im z_0}{\Im z_1}\longrightarrow b/a>0
+                  \qquad\text{at }\tau=0 .
+\]
+
+\casepf{2}{\(m=4,\ \delta=1\)}
+This is the remaining case, since \(m=3,\ \delta=-1\) is excluded.
+Now set \(h_{j-1}=h_j=1/2\) and the other \(h_i=0\).
+Take \(y=2\pi n,\ y_1=y,\ y_2=2y+\pi,\ K=B\kappa y^{-2}\).
+For \(Q=1,2\) write \(z=\log B-4\log y+\ii y_Q+w\).
+At \(\tau=0\) the characteristic equation, multiplied by \(\ee^z/B\), has left side
+\[
+     (z^4\ee^z-K z^2-B)/B
+        \longrightarrow (-1)^{Q-1}Q^4\ee^w+\kappa Q^2-1 .
+\]
+The convergence is locally uniform with derivatives in \(w,\kappa\).
+For \(1/4<\kappa<1\) the limiting equations have simple real roots
+\(\log(1-\kappa)\) and \(\log((4\kappa-1)/16)\).
+Their difference vanishes with nonzero derivative at \(\kappa=17/20\).
+As in \eqref{eq:halflimit}, the implicit function theorem gives simple roots \(z_0,z_1\) with equal real parts for large \(y\), near the two indicated frequencies.
+Their \(\kappa\)-derivatives are bounded and \(\partial_\kappa\Re(z_1-z_0)\) stays bounded away from zero.
+
+Here \eqref{eq:tdiff} applies with \(d=H_0=1\).
+At these roots \(V_z=O(1)\), so \(D_z=1+O(1/y)\) and
+\(\partial_\tau z=-\ii/(Qy)+O(\log y/y^2)\).
+On the equality curve \(\kappa'(0)=O(\log y/y^2)\).
+Consequently, writing \(R_*=\Im z_1/\Im z_0\),
+\[
+        y\Im(z_1'-R_* z_0')\longrightarrow 2-1/2 .
+\]
+It follows that \(R_*'\ne0\), and the same holds for its reciprocal.
+\end{proof}

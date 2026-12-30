@@ -1,0 +1,175 @@
+\subsection{Indices finite on every history}\label{sub:all}
+
+Even when all bounded entire solutions are zero, a rapidly decaying solution with recurrent adjacent zeros precludes finiteness everywhere.
+To treat this requirement, we keep the periodic hypotheses of Section~\ref{sub:individual} and include \emph{all} nonzero multiplier moduli
+\(\rho_1>\rho_2>\cdots>0\) in the definitions of \(K_j,G_j,P_j,P_{\le j},E_j,F_j\).
+The list may be finite or empty.
+A solution from \(x_s=\phi\) is called small if
+\(\ee^{\sigma t}\norm{x_t}\to0\) as \(t\to\infty\) for every \(\sigma>0\).
+We consider the extinction condition
+\begin{equation}\label{eq:extinction}
+    \text{every small solution is identically zero for all sufficiently large times.}
+\end{equation}
+For constant equations we verify \eqref{eq:extinction} in Lemma~\ref{lem:smallauto}.
+
+The following result allows the gap between successive growth rates to tend to zero.
+We ask for a \(T\)-periodic homogeneous lower semicontinuous index, finite everywhere and satisfying \ref{v:mono} and \ref{v:drop}.
+
+\begin{theorem}\label{thm:all}
+Suppose \eqref{eq:extinction} holds.
+\begin{enumerate}
+\item Such an index exists if and only if \eqref{eq:spectraltest} holds for \(K_j\) at all nonzero moduli.
+\item Such an index, locally constant at every nonzero end of a plateau of some fixed length \(D>0\), exists if and only if the same test holds for \(G_j\) at all nonzero moduli.
+\end{enumerate}
+In both cases one can require, for each finite \(p\), a number \(b_p>0\) such that
+\begin{equation}\label{eq:allmargin}
+ \begin{gathered}
+ V(s,x_s)=V(s+D,x_{s+D})\le p,\qquad x_{s+D}\ne0\\
+ \Longrightarrow\quad
+ \norm{x_{s+D}}\ge b_p\norm{x_s},\qquad
+ \min_i|\pi_i^\eta(s+D)x_{s+D}|\ge b_p\norm{x_{s+D}} .
+ \end{gathered}
+\end{equation}
+The spectral tests are necessary even without \eqref{eq:extinction}. If the first estimate in \eqref{eq:allmargin} is required, then \eqref{eq:extinction} is also necessary.
+For constant data both indices can be taken time independent.
+\end{theorem}
+
+\begin{proof}
+Necessity of the spectral tests follows from \eqref{eq:twolimits} exactly as in Theorem~\ref{thm:individual}(1) and Step~1 of its part~\textup{(2)}.
+Finiteness is now given on the entire orbit even for \(\rho_j<1\).
+Every solution eventually has a constant index, so iteration of the first estimate in \eqref{eq:allmargin} would prevent superexponential decay on any solution with \(x_t\ne0\) at every future time. Once \(x_t=0\), the solution is zero thereafter.
+
+For sufficiency we first construct a common auxiliary integer using the gaps between successive moduli.
+We then use ordinary or generalized eigenvectors to obtain the two indices.
+
+\step{1}{A uniform time of extinction}
+At phase \(s\) the small solutions start precisely on
+\[
+                  \mathcal N(s)=\bigcap_j\ker P_j(s).
+\]
+Indeed the spectral radius on the joint kernel is zero, and on every single \(G_j\) the inverse grows at most exponentially in elapsed time.
+Use the spectral radius formula at period multiples and boundedness over one period.
+The graph of \(\mathcal N\) is closed by \eqref{eq:phaseproj}.
+By \eqref{eq:extinction}, \(\mathcal N(0)=\bigcup_{n\ge1}\ker M_0^n\).
+By the Baire category theorem one of these closed subspaces equals \(\mathcal N(0)\).
+Evolving to the next multiple of \(T\) first, we obtain \(D\ge r\) with
+\begin{equation}\label{eq:nkernel}
+          \ker U(s+D,s)=\mathcal N(s)\qquad(s\in\R).
+\end{equation}
+Outside \(\mathcal N\) every forward history stays outside \(\mathcal N\), by invertibility on the nonzero spectral groups.
+
+\step{2}{Decreasing ratios}
+For each \(j\) choose
+\[
+         T^{-1}\log\rho_{j+1}<\alpha_j<\beta_j<T^{-1}\log\rho_j,
+         \qquad g_j=\beta_j-\alpha_j ,
+\]
+using \(-\infty\) for the first bound if there is no successor.
+For \(f\in F_j(s),\ e\in E_j(s)\) put
+\[
+ \begin{aligned}
+  N_j^-(s,f)&=\sup_{h\ge0}\ee^{-\alpha_j h}\norm{U(s+h,s)f},\\
+  N_j^+(s,e)&=\sup_{h\ge0}\ee^{\beta_j h}\norm{U(s-h,s)e}.
+ \end{aligned}
+\]
+The backward map in the second line is the inverse on the leading spaces.
+These are continuous periodic norms, uniformly equivalent for fixed \(j\) to the initial norm.
+Indeed, as in \eqref{eq:phasesep}, the spectral radius formula with rates strictly inside the gaps gives exponential bounds tending to zero for the weighted terms, uniformly on unit balls.
+On bounded time intervals the terms are jointly continuous by strong continuity and, for the inverse, continuous dependence of finite bases.
+For \(\phi\notin\mathcal N(s)\) define
+\[
+  R_j(s,\phi)=\frac{N_j^-(s,(I-P_{\le j}(s))\phi)}
+                    {N_j^+(s,P_{\le j}(s)\phi)} .
+\]
+This ratio is continuous with value \(\infty\) at a zero denominator.
+The numerator at \(s+h\) is at most \(\ee^{\alpha_j h}\) times its initial value, and the denominator is at least \(\ee^{\beta_j h}\) times its initial value, by taking backward times at least \(h\). Thus
+\begin{equation}\label{eq:ratio}
+       R_j(s+h,x_{s+h})\le\ee^{-g_j h}R_j(s,x_s)\qquad(h\ge0).
+\end{equation}
+
+\step{3}{An integer for each gap}
+Choose \(0<\zeta_j<1/8\), to be specified for part~\textup{(2)}.
+For unit histories, choose \(0<l_j<1<u_j\) so that
+\begin{equation}\label{eq:cutratio}
+ \begin{aligned}
+       R_j\le l_j&\ \Longrightarrow\ \norm{(I-P_{\le j})\phi}<\zeta_j ,\\
+       R_j>u_j&\ \Longrightarrow\ \norm{P_{\le j}\phi}<\zeta_{j+1}
+                                           &&\text{if \(j+1\) exists}.
+ \end{aligned}
+\end{equation}
+This is possible by norm equivalence and the boundedness of each projection.
+For \(0<v<\infty\) define
+\[
+ C_j(v)=\max\left(0,\left\lceil\frac{2\log(v/l_j)}{g_jD}\right\rceil\right),
+ \qquad C_j(0)=0,\quad C_j(\infty)=\infty .
+\]
+Set \(a_1^*=0,\ a_{j+1}^*=a_j^*+1+C_j(u_j)\) whenever there is a successor.
+Off \(\mathcal N\) put
+\begin{equation}\label{eq:allindex}
+       I(s,\phi)=p_0+2\min_j\bigl(a_j^*+C_j(R_j(s,\phi))\bigr).
+\end{equation}
+On \(\mathcal N\) put \(I=p_0\). This covers the empty list.
+The minimum is finite since at least one ratio is finite.
+Only finitely many \(j\) can contribute to a given finite sublevel. Hence \(I\) is lower semicontinuous by the closed graph of \(\mathcal N\) and lower semicontinuity of the ceiling function.
+It is periodic, homogeneous and nonincreasing by \eqref{eq:ratio}.
+
+If \(I(s,\phi)\le p\) off \(\mathcal N\), then for some \(j\) among a fixed finite number, \(R_j\) is bounded in terms of \(p\).
+By norm equivalence \(\norm{P_{\le j}(s)\phi}\ge c_p\norm{\phi}\) for some \(c_p>0\).
+Invertibility on \(E_j\) and boundedness of \(P_{\le j}\) give the first estimate of \eqref{eq:allmargin}.
+They also give a positive lower bound on the same projected norm of the normalized terminal history, using boundedness of \(U\) over time \(D\).
+
+Suppose \(I\) has equal values at \(s\) and \(s+D\) and \(x_{s+D}\ne0\).
+By \eqref{eq:nkernel} let \(j\) minimize \eqref{eq:allindex} at \(s\).
+It still minimizes at \(s+D\) and its term is unchanged.
+In particular at the end
+\begin{equation}\label{eq:localratio}
+                   R_j<l_j,\qquad R_k>u_k\quad(k<j).
+\end{equation}
+Indeed if \(R_j\ge l_j\) there, \eqref{eq:ratio} gives a drop of at least two in \(C_j\).
+If \(R_k\le u_k\) for some \(k<j\), then \(a_k^*+C_k(R_k)<a_j^*\).
+At the endpoint, which lies off \(\mathcal N\), we have \(I=p_0+2a_j^*\).
+Since \(I\) is lower semicontinuous and integer-valued, \(I\ge p_0+2a_j^*\) in a neighbourhood of the endpoint.
+On a smaller neighbourhood off \(\mathcal N\), \(R_j<l_j\) persists, so \(C_j(R_j)=0\).
+The \(j\)-th term in \eqref{eq:allindex} gives the reverse inequality, proving local constancy.
+
+\partpf{1}
+Assume the test for \(K_j\).
+In the product of the phase circle and the unit sphere of \(\X\), let \(\mathcal K\) consist of the unit histories in any \(K_j(s)\) or in \(\mathcal N(s)\) at the indicated phase.
+This set is closed. For a convergent sequence from groups with indices tending to infinity, each fixed \(P_j\) vanishes in the limit by joint continuity.
+For a fixed group use compactness of its unit spheres over the phase circle.
+
+Set
+\[
+ \mathcal O=\left\{(s,\phi):\phi\ne0,\quad
+    \min_i|\pi_i^\eta(s)\widehat\phi|<
+              \tfrac12\dist((s\bmod T,\widehat\phi),\mathcal K)\right\}
+\]
+using the sum of the circle and norm distances.
+Take \(V=I+2n\), where \(n\) counts visits to this open set as in Theorem~\ref{thm:individual}(1), starting at least \(D\) after initialization and spaced at least \(D\) apart.
+Any adjacent zero at a nonzero endpoint after time \(D\) gives a visit, by \eqref{eq:nkernel}, forward invariance off \(\mathcal N\), and the test for \(K_j\).
+The same prepending argument proves \ref{v:drop}.
+
+There are no visits from the kernel.
+Otherwise let \(j\) be the first group with nonzero projection.
+By \eqref{eq:ratio} the tail after group \(j\) is negligible relative to that projection.
+Within this group the normalized trajectory approaches the unit spheres of \(K_j\).
+Indeed the terms of highest degree in the binomial expansion used in \eqref{eq:twolimits} lie in \(K_j\).
+After division by \(n^h\rho_j^n\) their sum has norm bounded below, since the phase rotations on the direct sum of eigenspaces have bounded inverses.
+Between period multiples use bounded inversion over one period.
+This compact set misses the closure of the visiting set on the phase and unit sphere.
+Hence \(n\) is finite. It is nonincreasing and lower semicontinuous as before.
+
+On a plateau as in \eqref{eq:allmargin}, both \(I\) and \(n\) have equal endpoint values.
+The normalized endpoints for bounded \(p\) form a precompact family by the first estimate in \eqref{eq:allmargin}, \(D\ge r\), and the equation.
+They stay outside \(\mathcal O\) and their limits are outside \(\mathcal N\), by the projected lower bound in Step~3.
+A vanishing limiting observation would therefore give a unit vector in some \(K_j\) with that observation zero, a contradiction.
+
+\partpf{2}
+Assume the test for \(G_j\) and take \(V=I\).
+For each \(j\) let \(\gamma_j>0\) be the minimum of the observed norms on the unit spheres of \(G_j\) over all phases and rows.
+Choose \(\zeta_j<\gamma_j/8\).
+By \eqref{eq:cutratio} and \eqref{eq:localratio} the normalized endpoint of a plateau is within \(2\zeta_j\) of its \(P_j\) projection.
+Every observed norm is thus at least \(\gamma_j(1-2\zeta_j)-2\zeta_j\ge\gamma_j/2\).
+Only finitely many \(j\) occur for bounded \(p\). This proves \eqref{eq:allmargin}, hence \ref{v:drop}, with local constancy by Step~3.
+For constant data the constructions are independent of phase.
+\end{proof}

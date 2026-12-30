@@ -1,0 +1,269 @@
+\subsection{Smooth functions for the convergent series}
+
+The difficulty in applying \eqref{eq:growthrow} is to arrange \(X_k'=X_{k+1}\) near every zero of \(X_k\), while keeping the time needed for the rest of each transition uniformly bounded.
+Near zero in the reference interval we use successive derivatives of a single flat function.
+Farther from zero we prescribe the amplitudes separately, so that each large change of \(X_k\) occurs while \(|X_{k+1}|\) is large.
+We give the construction, including the matching between these two regions.
+
+\begin{lemma}\label{lem:array}
+For every \(m\ge1\) and every sequence \(L_n\) as in Theorem~\ref{thm:growth}\textup{(2)}, there exist \(X_k,T_k,P_k^*\) satisfying \textup{(i)} and \textup{(ii)} in Step~1 of its proof.
+\end{lemma}
+
+\begin{proof}
+It suffices to work on \([-1/2,0]\).
+We reflect by \(X_k(-1-s)=(-1)^k X_k(s)\), with even reflection for \(T_k,P_k^*\).
+The first two steps concern the flat function and the positions of its zeros.
+We then specify all transitions, estimate the quotients \(X_k'/X_{k+1}\) and verify \eqref{eq:smoothsum}.
+Constants in the proof may depend on \(m\) and the sequence \(L_n\).
+
+\step{1}{A change of variable near the endpoint}
+Since \(a_n=L_n^{-1}\) is nonincreasing and summable, the sum
+\(\sum_{p\ge0} 2^p a_{\lfloor 2^p/m\rfloor}\) is finite, by condensation.
+Choose \(b_p>0\) of sum one with
+\[
+                  2^p a_{\lfloor 2^p/m\rfloor}=o(b_p).
+\]
+Indeed one can multiply the summands by positive integers tending to infinity sufficiently slowly and normalize. For instance, increase the multiplier by one each time the remaining sum first drops below a new threshold \(2^{-j}\).
+For \(u>0\) put
+\begin{equation}\label{eq:density}
+ s(u)=-\frac18\sum_{p\ge0}\frac{b_p2^p}{2^p+u},\qquad
+ \mu(u)=s'(u)=\frac18\sum_{p\ge0}\frac{b_p2^p}{(2^p+u)^2},
+ \qquad B=1/\mu .
+\end{equation}
+Then \(s\) increases from \(-1/8\) to \(0\), and
+\begin{equation}\label{eq:densitylower}
+       \mu(u)\ge c(1+u)^{-2},\qquad
+       a_{\lfloor\ell/m\rfloor}=o(\mu(\ell)) .
+\end{equation}
+For the latter bound use just the term with \(2^p\le\ell<2^{p+1}\).
+Also \(\mu(u)\) and \(\mu(v)\) are comparable for \(u/2\le v\le2u\).
+On the complex disk \(|v-u|\le u/4\) the series for \(\mu(v)\) converges locally normally, and the real part of each summand is bounded below by a fixed positive multiple of its value at \(u\).
+Thus \(B\) is holomorphic there with \(|B(v)|\le C(1+u)^2\) and \(|B'(v)/B(v)|\le C/u\), the latter by termwise differentiation.
+For \(L_n=(1+\epsilon n)^3\), the simpler \(s(u)=-1/(8u)\), \(u\ge1/2\), also has all these estimates and suffices below.
+
+\step{2}{Derivative zeros}
+Define \(F(s(u))=\ee^{-u^4}\sin(\pi u)\), \(F(0)=0\).
+By differentiation in \(s\), write
+\[
+ F^{(k)}(s(u))=(-4u^3 B(u))^k\ee^{-u^4} Q_k(u),\qquad
+ Q_k(u)=\Im\big(\ee^{\ii\pi u}P_k(u)\big),
+\]
+where \(P_0=1\) and
+\[
+ P_{k+1}=\left(1-\frac{\ii\pi}{4u^3}-
+                 \frac{k}{4u^3}\left(\frac3u+\frac{B'}B\right)\right)P_k
+                       -\frac{P_k'}{4u^3}.
+\]
+For large real \(u\) and \(0\le k\le u/10\),
+\begin{equation}\label{eq:derivativecontrol}
+ |P_k(u)-1|+|P_k'(u)|\le Ck/u^3,\qquad
+                   |F^{(k)}(s(u))|\le\ee^{-u^4/2}.
+\end{equation}
+Indeed, use disks about \(u\) of radii \(k-j+1\) for \(P_j\), \(0\le j\le k\).
+By Cauchy's estimate the supremum of \(P_{j+1}-P_j\) in modulus on the next disk is at most \(C/u^3\) times that of \(P_j\) on the current disk.
+Summing the resulting geometric bound gives \(Ck/u^3\) for \(P_k-1\) on the unit disk, hence also for the derivative at its centre.
+The second estimate follows from \(B(u)\le C(1+u)^2\).
+In particular \(F\) is smooth and flat at zero.
+
+The phase \(\pi u+\arg P_k(u)\), with argument close to zero, differs from \(\pi u\) by \(O(u^{-2})\) and has derivative \(\pi+O(u^{-2})\).
+Thus for large integers \(j\ge10(k+2)+1\) there is a unique zero \(\alpha_{k,j}\) of \(Q_k\) within \(1/16\) of \(j\), with no other zeros between successive such intervals.
+The sign of \(F^{(k+1)}\) at \(s(\alpha_{k,j})\) is \((-1)^{k+j}\).
+This is also its sign just before \(s(\alpha_{k+1,j})\), whence
+\begin{equation}\label{eq:tailzeros}
+       \alpha_{k,j}<\alpha_{k+1,j}<\alpha_{k,j+1},\qquad
+       s(\alpha_{k+1,j})-s(\alpha_{k,j})\ge c j^{-5}.
+\end{equation}
+Indeed, at \(u=\alpha_{k,j}\),
+\(
+ |Q_{k+1}(u)|=|Q_k'(u)|/(4u^3)\ge c/u^3
+\)
+by differentiation in \(s\).
+Now use the uniform upper bound for \(|Q_{k+1}'|\) and \eqref{eq:densitylower}.
+
+\step{3}{The order of the transitions}
+Take \(I_k=I_*+20k\), where \(I_*\) is a sufficiently large integer.
+In row \(k\) the first interval of constant sign to the right of \(-1/2\) has label \(\lceil k/2\rceil\).
+Every subsequent zero begins an interval with the next label \(\ell\).
+The sign is \((-1)^\ell\), and until label \(I_k\) we prescribe the plateau height in modulus
+\[
+                          A_{k,\ell}=\exp(-(\ell-k/2)^2).
+\]
+At label \(I_k\) we join \(F^{(k)}\) permanently, with its zeros labelled by \(\ell=j+k\) as in \eqref{eq:tailzeros}.
+The following positions ensure the required order in adjacent rows.
+
+For \(\ell\ge1\) put
+\[
+ h_\ell=\min\{k\ge0:\ell\le I_k\},\qquad j_\ell=\ell-h_\ell,\qquad
+ \theta_\ell=
+ \begin{cases}2/3,&\ell=I_{h_\ell},\\1/3,&\text{otherwise}.\end{cases}
+\]
+Let \(J_\ell\) be the image under \(s\) of the closed interval of radius \(1/16\) about \(j_\ell-\theta_\ell\).
+These intervals increase strictly with disjoint closures and have lengths comparable to \(\mu(\ell)\).
+In fact \(j_{\ell+1}=j_\ell+1\) except at \(\ell=I_{h_\ell}\), where \(j_{\ell+1}=j_\ell\) and the two shifts are \(2/3,1/3\) in that order.
+They lie to the right of \(-1/4\) and avoid all derivative zeros used in \eqref{eq:tailzeros}.
+
+The transitions to label \(\ell\) up to and including the join are exactly those with
+\begin{equation}\label{eq:indices}
+                \lceil k/2\rceil<\ell\le I_k
+         \qquad\Longleftrightarrow\qquad
+                  h_\ell\le k\le2\ell-2 .
+\end{equation}
+Each involves a descent in modulus, a short constant segment, possibly modified in Step~4, and a crossing.
+Within the first third of \(J_\ell\) choose disjoint closed intervals for the descents in increasing order of \(k\), of lengths
+\[
+                       w_{k,\ell}=\frac{|J_\ell|}{20(2\ell-k)^2}.
+\]
+There is room even with gaps of the same lengths since \(\sum_{j\ge2}j^{-2}<1\).
+For the crossings use two rules.
+\begin{itemize}
+\item If \(k\ge1\) and \(I_{k-1}<\ell\le I_k\), or if \(k=0,\ell=I_0\), use
+\[
+          z_{k,\ell}=s(\alpha_{k,\ell-k}),\qquad w=d_\ell=\ell^{-8}.
+\]
+We call these the prescribed zeros. They have \(k=h_\ell\).
+\item For all other crossings in \eqref{eq:indices}, choose disjoint closed intervals of lengths \(w=w_{k,\ell}\) within the last third of \(J_\ell\) in \emph{decreasing} order of \(k\). Let \(z_{k,\ell}\) be the midpoint.
+\end{itemize}
+Every crossing is centred at \(z=z_{k,\ell}\) and uses at most \([z-w/4,z+w/4]\).
+A prescribed zero lies after \(J_\ell\) and, if \(\ell<I_k\), before \(J_{\ell+1}\).
+All margins here exceed \(d_\ell\) for large \(I_*\) by \eqref{eq:densitylower} and \eqref{eq:tailzeros}.
+The repeated integer at \(\ell=I_k\) places \emph{both} \(J_\ell,J_{\ell+1}\) before \(z_{k,\ell}\).
+
+\step{4}{The functions \(X_k\)}
+All smooth changes between constants below use a fixed smooth increasing step rescaled to the indicated interval, constant on neighbourhoods of its ends.
+For even \(k\) start with the signed plateau of modulus one at \(-1/2\).
+For odd \(k\) rise in signed coordinates from zero with slope one near \(-1/2\) to the first height \(\ee^{-1/4}\) within distance \(1/32\), using the same smooth profile for all such \(k\).
+For example use a convex interpolation from the linear function to the constant on the second half of that distance.
+Here and below a signed coordinate on the interval with label \(\ell\) means \((-1)^\ell X_k\).
+
+On the middle half of each descent interval decrease the modulus from \(A_{k,\ell-1}\) to
+\[
+         S_{k,\ell}=
+         \begin{cases}
+           \ee^{-4\ell^2},&\ell<I_k,\\
+           \ee^{-9\ell^2},&\ell=I_k .
+         \end{cases}
+\]
+Continue by constants between all the specified changes.
+For a crossing with \(\ell<I_k\) write \(S=S_{k,\ell}\), \(A=A_{k,\ell}\), \(B_1=A_{k+1,\ell}\).
+We connect \(-S\) to \(A\) in the coordinate \((-1)^\ell X_k\) with slope \(B_1\) near \(z=z_{k,\ell}\).
+Put
+\[
+                      e=\min\{w/64,S/(8B_1)\}.
+\]
+On \(|s-z|\le w/8\) take the odd function of \(s-z\) whose derivative is a smooth even cutoff times \(B_1\), equal to \(B_1\) on \(|s-z|\le e\) and zero for \(|s-z|\ge 2e\).
+The resulting constants have moduli \(H_1\) with \(eB_1\le H_1\le2eB_1\le S/4\).
+On \([z-w/4,z-w/8]\) and \([z+w/8,z+w/4]\) use steps from \(-S\) to \(-H_1\) and from \(H_1\) to \(A\), respectively.
+In particular, since \(S\le A\le B_1\), throughout this crossing
+\begin{equation}\label{eq:lowercross}
+                     |X_k(s)|\ge c w S\min(1,|s-z|).
+\end{equation}
+
+For \(\ell=I_k\) change from \((-1)^{\ell-1}S_{k,\ell}\) to \(F^{(k)}(s)\) by smooth convex interpolation on \([z-d_\ell/4,z-d_\ell/8]\).
+Use \(F^{(k)}\) exactly thereafter.
+The two values in the interpolation have the same sign.
+
+Finally, before each prescribed zero with \(k\ge1\), put
+\[
+                   y_{k,\ell}=s(\alpha_{k-1,\ell-k}) .
+\]
+This is a zero of the preceding row after its join or at the join itself, since \(\ell-1\ge I_{k-1}\).
+On \(|s-y_{k,\ell}|\le d_\ell/16\) replace the constant \((-1)^{\ell-1}S_{k,\ell}\) by a smooth convex combination with \(F^{(k)}(s)\), using \(F^{(k)}\) alone within distance \(d_\ell/32\).
+Here the cutoff has derivative bounded by \(C/d_\ell\).
+This interval lies after \(J_\ell\) and before the entire crossing by \eqref{eq:tailzeros}.
+The signs agree, and by \eqref{eq:derivativecontrol} the modulus can only diminish.
+This modification ensures \(X_{k-1}'=X_k\) near \(y_{k,\ell}\).
+We now have smooth functions \(X_k\), of modulus at most one, with the asserted oscillations and no further zeros in the interior.
+
+\step{5}{Estimates before the join}
+Write \(Y=X_{k+1}\). We first verify its values wherever \(X_k\) changes before reaching \(F^{(k)}\).
+In the following table, the last line includes the interpolation to \(F^{(k)}\) on the left of \(z_{k,I_k}\) but excludes the already exact part.
+\[
+\begin{array}{ll}
+ \text{location in row }k & |Y|\\ \hline
+ \text{initial rise, odd }k & 1\\
+ \text{descent},\ k\le2\ell-3 & A_{k+1,\ell-1}\\
+ \text{descent},\ k=2\ell-2 & A_{k+1,\ell}\\
+ \text{crossing or modification at }y_{k,\ell},\ \ell<I_k & A_{k+1,\ell}\\
+ \text{modification or interpolation},\ \ell=I_k & S_{k+1,\ell+1}
+\end{array}
+\]
+Indeed, during a descent the next row has yet to descend, unless its initial label is already \(\ell\).
+At a nonfinal crossing it has crossed first by the reverse order within \(J_\ell\), or it began at \(\ell\).
+For a prescribed nonfinal zero and its modification, row \(k+1\) has crossed in \(J_\ell\) and cannot descend again until \(J_{\ell+1}\).
+At the final label \(\ell=I_k\) we have \(j_\ell=j_{\ell+1}=\ell-k\).
+By \eqref{eq:tailzeros}, with \(<\) denoting strict left-to-right order,
+\[
+       J_\ell<J_{\ell+1}<z_{k,\ell}=y_{k+1,\ell+1}<z_{k+1,\ell+1}.
+\]
+Row \(k+1\) crosses in \(J_\ell\) and descends in \(J_{\ell+1}\).
+Its modification about \(z_{k,\ell}\) has radius \(d_{\ell+1}/16<d_\ell/8\), so it starts after the interpolation in row \(k\).
+Thus \(|Y|=S_{k+1,\ell+1}\) during this interpolation and, for \(k\ge1\), during the earlier modification at \(y_{k,\ell}\).
+Figure~\ref{fig:join} shows where the interpolation falls on this plateau.
+\input{join-figure}
+
+On the initial rise the quotient \(T_k=X_k'/Y\) is bounded and equals one near the centre.
+On a descent or either outer step of a nonfinal crossing we have
+\begin{equation}\label{eq:transitionbound}
+              |T_k|\le C w^{-1}\exp(-(\ell-k/2)),
+\end{equation}
+using the length \(w_{k,\ell}\) on descents.
+Indeed the ratios \(A_{k,\ell-1}/A_{k+1,\ell-1}\) and \(A_{k,\ell}/A_{k+1,\ell}\) are \(\exp(-(\ell-k/2)+5/4)\) and \(\exp(-(\ell-k/2)+1/4)\), respectively.
+The exceptional descent has \(\ell-k/2=1\) and bounded ratio.
+In the middle of the crossing \(|T_k|\le1\), with equality \(T_k=1\) near the zero since \(Y=(-1)^\ell B_1\).
+For a prescribed nonfinal zero \(w=\ell^{-8}\) and \(k\le\ell/20\), so even \eqref{eq:transitionbound} is at most one for large \(I_*\).
+
+On the modification at \(y_{k,\ell}\) and on the final interpolation the derivative has modulus at most
+\[
+                 C d_\ell^{-1}(S_{k,\ell}+\ee^{-c\ell^4})
+\]
+by \eqref{eq:derivativecontrol}, since \(u\) is comparable to \(\ell\).
+For \(\ell<I_k\), divide by \(A_{k+1,\ell}\ge\ee^{-\ell^2}\).
+For \(\ell=I_k\), divide by \(\ee^{-4(\ell+1)^2}\), using \(S_{k,\ell}=\ee^{-9\ell^2}\).
+Both bounds are at most one for large \(I_*\).
+
+\step{6}{The overlap of successive joins}
+From \(z_{k,I_k}-d_{I_k}/8\) until \(z_{k+1,I_{k+1}}\) we must compare \(F^{(k+1)}\) with \(Y\).
+By \eqref{eq:tailzeros}, the zeros of \(F^{(k+1)}\) in this interval are precisely the prescribed zeros \(z_{k+1,\ell}\), \(I_k<\ell\le I_{k+1}\), of \(Y\).
+The zeros of \(F^{(k)}\) are precisely \(y_{k+1,\ell}\) for these same labels.
+In particular \(Y=F^{(k+1)}\) near each zero of \(X_k\).
+
+During each modification of \(Y\) or its interpolation to \(F^{(k+1)}\), we have \(|Y|\ge |F^{(k+1)}|\) by the convex interpolation of values of the same sign and \eqref{eq:derivativecontrol}.
+At a nonfinal crossing of \(Y\), \eqref{eq:lowercross} applies with \(w=\ell^{-8}\).
+Also \(|F^{(k+1)}(s)|\le \ee^{-c\ell^4}|s-z_{k+1,\ell}|\) there by \eqref{eq:derivativecontrol} for \(k+2\).
+Throughout the remaining plateaux and descents \(|Y|\ge\ee^{-9\ell^2}\) with \(\ell\) the next crossing label, and \(u\) is comparable to \(\ell\).
+Thus \(|F^{(k+1)}|\le|Y|\) throughout the overlap.
+Beyond it \(Y=F^{(k+1)}\).
+These bounds hold with a single choice of \(I_*\), since all applications of \eqref{eq:derivativecontrol} and \eqref{eq:tailzeros} here have \(k+2\le u/10\) with room to spare.
+
+The quotient extends smoothly wherever \(Y\) has a simple zero, by division of the two smooth functions by the corresponding linear factor.
+On constant portions of \(X_k\) take \(T_k=0\) in their interiors.
+Near the endpoints take \(T_k=1\).
+The reflection at \(-1/2\) is smooth by the initial profiles.
+This proves \textup{(i)}.
+
+\step{7}{The majorants}
+On the right half choose a fixed smooth nonnegative bump for all odd rows to majorize the initial rise quotient wherever its modulus exceeds one, supported away from the centre and before \(J_1\).
+The only other necessary supports are within \(J_\ell\), on descents and on the two outer steps of crossings there.
+Take smooth nonnegative bumps on the respective allocated intervals, equal to
+\[
+               \frac{C(2\ell-k)^2\exp(-(2\ell-k)/2)}{\mu(\ell)}
+\]
+on the changing portions, with no larger values and with supports disjoint from the middle of each crossing.
+This suffices by \eqref{eq:transitionbound}.
+Call the reflected sum \(P_k^*\).
+Its integral is bounded independently of \(k\) by summing \(C\exp(-(2\ell-k)/2)\) over the labels in \eqref{eq:indices} and adding the fixed initial contribution.
+
+The supports within all \(J_\ell\) are disjoint over all rows and avoid every zero of every row.
+Only finitely many meet any compact subinterval of \((-1,0)\), apart from the identical initial bumps, which enter \eqref{eq:smoothsum} with summable coefficients.
+Thus \(W_n^*\) is smooth there and vanishes near all interior zeros.
+For fixed \(n\), at most one row contributes at a point in \(J_\ell\).
+When \(k<\ell\) the exponential factor dominates all polynomial factors by \eqref{eq:densitylower}.
+When \(k\ge\ell\) the weight satisfies
+\[
+             a_{|\lfloor k/m\rfloor-n|}
+               \le L_n a_{\lfloor k/m\rfloor}
+               \le L_n a_{\lfloor\ell/m\rfloor}=o(\mu(\ell)).
+\]
+Hence \(W_n^*\to0\) at zero and, by reflection, at \(-1\).
+This proves \textup{(ii)}.
+\end{proof}

@@ -1,0 +1,240 @@
+\section{Morse sets for independent state-dependent delays}\label{sec:morse}
+
+For comparison with the zero solution, the delays may depend strongly on the state.
+We can follow the delays of the single trajectory being tested.
+We apply the spectral groups of Section~\ref{sec:linear} to determine how the levels of the index fit together at zero.
+
+The decomposition by constant index along complete orbits goes back to Mallet-Paret \cite{MP}.
+For a constant-delay cycle see Garab \cite[Theorem 3.2]{G20}.
+Bal\'azs, Garab and Rauscher \cite[Theorems 3.1 and 4.1]{BGR} give an abstract construction and an application to a unidirectional threshold delay.
+They identify an estimate for earlier histories at bounded variation as the issue in extending that application \cite[\S4, Possible generalizations]{BGR}.
+We prove a local contraction estimate on a finite interval of constant index. This gives the decomposition directly, including for a period map and for the common index of Proposition~\ref{prop:common}.
+
+\subsection{Single-trajectory hypotheses}
+
+Consider a continuous evolution on histories with period \(T>0\), and let \(G\) be its period map at phase zero.
+Let \(\mathcal A\) be compact with \(G\mathcal A=\mathcal A\) and containing the zero solution.
+For an autonomous semiflow take a compact invariant set and any \(T>0\).
+Every point lies on a complete orbit in this set, by successive choices of preimages.
+All intermediate histories at phases in \([0,T]\) form a compact family together with their phases, by continuity.
+We do not assume uniqueness backwards.
+
+Suppose that on this family the equation has the form \eqref{eq:lin}, with \(a_i,b_i,c_i,d_j\) continuous functions of phase and history, satisfying \eqref{eq:coeff} and \(0\le d_j\le r\).
+Thus along a single solution \(x\), \(\eta_j(t)=t-d_j(t,x_t)\).
+Assume \(\max_j d_j\ge a>0\) on the family.
+Use either of the following hypotheses, with the indicated index \(I(t,x_t)\).
+\begin{enumerate}[label=\textup{(\Alph*)},ref=\textup{(\Alph*)}]
+\item\label{m:exact} The clocks along every complete solution are strictly increasing and \eqref{eq:gate} holds.
+Use the explicit count \(W(t,x_t)\) with the delays of \(x\).
+\item\label{m:weak} The clocks along every complete solution satisfy \eqref{eq:bi} and the coefficients satisfy \eqref{eq:point} with \(e_i=0\) and \(\nu\) as in Proposition~\ref{prop:common}.
+Use \(\mathcal V(d(t,x_t),x_t)\).
+\end{enumerate}
+For brevity set \(I(X)=I(0,X)\) at the sampling phase.
+
+For example, \eqref{eq:source} admits this representation when \(f^i\) is \(C^1\) in the state arguments, vanishes at zero, is nondecreasing in the predecessor, and the signed feedback condition of \cite[(H2)]{BG} holds when predecessor and self are zero.
+Indeed, for predecessor \(p\), self \(u\) and delayed value \(v\), write the two differences
+\[
+ f^i(t,p,u,v)-f^i(t,0,u,v),\qquad f^i(t,0,u,v)-f^i(t,0,0,v)
+\]
+as \(c_ip,\ a_i u\) by integrating the respective partial derivatives.
+Use \(b_i=\delta_i f^i(t,0,0,v)/v\), extended continuously at \(v=0\), omitting the predecessor in row zero.
+Compactness gives the bounds when the derivatives are continuous in all arguments.
+One still needs \ref{m:exact} or \ref{m:weak}.
+With given time-periodic delays and the derivative signs of Section~\ref{sec:app} one can equally translate a prescribed periodic solution to zero by subtraction.
+
+We first establish the bounds and continuity facts needed for compactness near zero.
+
+\begin{lemma}\label{lem:morsebounds}
+Under \ref{m:exact} or \ref{m:weak}, the index on every nontrivial complete trajectory through \(\mathcal A\) is nonincreasing and bounded by one common \(P\in\Pset\).
+The histories never vanish, and for each \(B>0\) there is \(c_B>0\) such that
+\begin{equation}\label{eq:singlelower}
+           \norm{x_{t+h}}\ge c_B\norm{x_t}\qquad(0\le h\le B).
+\end{equation}
+For complete trajectories converging on compact intervals to a nontrivial complete trajectory, the indices agree with the limiting indices at each fixed sufficiently early or sufficiently late time, eventually in the sequence.
+\end{lemma}
+
+\begin{proof}
+In \ref{m:weak} this follows from Theorem~\ref{thm:robust} and Proposition~\ref{prop:common}.
+Indeed the limiting trajectory has constant index on each of two half-lines, with possibly different values.
+Local constancy applies at times sufficiently far along either half-line.
+
+In \ref{m:exact} the clocks and inverses have a common modulus.
+To see this, arbitrary time translates of the trajectories admit convergent subsequences on compact intervals, also taking limits of their phases. This follows by compactness of the intermediate histories and continuity of the evolution, or by passing through successive integer periods.
+The limit is again a complete trajectory with the corresponding phase shift. The clock offsets converge on compact intervals by continuity.
+Every limiting clock is strictly increasing. Thus increments over any fixed positive length have a uniform positive lower bound, since otherwise translation and a limit would give a constant interval. This proves equicontinuity of the inverses. The same compactness gives equicontinuity of the clocks.
+Moreover \(t-H(t)\ge \max_j d_j(t,x_t)\ge a\).
+
+Each nontrivial entire trajectory has \(A>0\) everywhere by Lemma~\ref{lem:noext} and \eqref{eq:growth}.
+Apply Lemma~\ref{lem:cap} at arbitrarily early infinite records as in Theorem~\ref{thm:robust}(1), keeping the coefficients and clocks of that trajectory when normalizing it.
+Proposition~\ref{prop:move} gives the common bound \(P\).
+By Proposition~\ref{prop:inverse} the preceding \(2r\) of the solution are bounded in modulus by \(K_P\norm{x_t}\) at every time. Iteration gives \eqref{eq:singlelower}.
+Finally apply the exact version of Lemma~\ref{lem:trim} on the two tails of the limit, where the finite count is constant.
+\end{proof}
+
+\subsection{The spectral threshold at zero}
+
+Evaluate the coefficients and delays at the zero history at each phase.
+This gives a linear periodic equation, called the frozen equation, with monodromy \(M_0\).
+For \ref{m:exact} take the spaces of Corollary~\ref{cor:exact}.
+Enlarge the bound \(P\) of Lemma~\ref{lem:morsebounds} if necessary to include all groups with multipliers of modulus at least one, using Corollary~\ref{cor:floquet}.
+For \ref{m:weak} use the spaces of Theorem~\ref{thm:splitting} with the same common index and bound \(P\).
+In both cases the spectrum after the group \(P\) lies strictly inside the unit circle.
+
+By the strict gaps, at most one group \(\mathcal B_p(0)\) has its smallest and largest multiplier moduli bracketing \(1\) inclusively. If there is such a group set \(c=p\).
+Otherwise take \(c\) halfway between the last group entirely outside the unit circle and the first group entirely inside it.
+If all groups through \(P\) are inside, set \(c=p_0-1\). If all are outside, set \(c=P+1\).
+Thus for \(p<c\) the frozen equation contracts on \(\mathcal B_p\) in backward time over sufficiently many periods. For \(p>c\) it contracts there in forward time.
+
+\pagebreak[2]
+\begin{lemma}\label{lem:threshold}
+There are integers \(n\ge h\ge1\) and \(\epsilon>0\) such that on any complete orbit \(X_j=x_{jT}\) in \(\mathcal A\) with \(0<\norm{X_0}<\epsilon\) and \(I(X_j)=p\) for \(|j|\le n\),
+\begin{equation}\label{eq:halving}
+ \begin{aligned}
+  \norm{X_{-h}}&\le\tfrac12\norm{X_0}&&\text{if }p<c,\\
+  \norm{X_h}&\le\tfrac12\norm{X_0}&&\text{if }p>c .
+ \end{aligned}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Choose \(h\) so that on each of the finitely many groups \(p\ne c\) the indicated power of the restricted monodromy, inverse for \(p<c\), has operator norm less than \(1/4\).
+This is possible by finite-dimensional spectral theory.
+If the claim fails, take complete trajectories \(x_n\) with a common level \(p\ne c\) on the sampled windows \(|j|\le n\), and with \(b_n=\norm{(x_n)_0}\to0\), \(b_n>0\), violating \eqref{eq:halving}.
+The index is constant also between the sampling times by monotonicity.
+Set \(y_n=x_n/b_n\).
+By \eqref{eq:singlelower} and \eqref{eq:globalbound}, the \(y_n\) and their derivatives are uniformly bounded on every compact time interval.
+A subsequence converges there to an entire \(y\), with \(\norm{y_0}=1\).
+The coefficients and delays evaluated along \(x_n\) converge uniformly on compact intervals to the frozen data. Passing to the integral equations shows that \(y\) solves the frozen equation.
+
+We evaluate the indices on \(y_n\) using the delays of \(x_n\), with \(W\) in \ref{m:exact} and \(\mathcal V\) in \ref{m:weak}.
+The levels are unchanged by normalization.
+By lower semicontinuity the corresponding frozen index of \(y\) is at most \(p\) at every time. Each of its two tails therefore has a finite constant level.
+At sufficiently early and late fixed times, the limiting values must equal \(p\), by Lemma~\ref{lem:trim} in \ref{m:exact} and local constancy in \ref{m:weak}.
+Thus the frozen index is \(p\) everywhere.
+By Corollary~\ref{cor:exact} or Theorem~\ref{thm:splitting}(1), \(y_0\in\mathcal E_p(0)\cap\mathcal F_{p-2}(0)=\mathcal B_p(0)\).
+The same holds at negative times with the corresponding spaces, so the backward iterate is the inverse on this group.
+The choice of \(h\) contradicts the limiting violation of \eqref{eq:halving}.
+\end{proof}
+
+\subsection{The ordered invariant sets}
+
+Write \(\alpha(X_\bullet)\) and \(\omega(X_\bullet)\) for the two limit sets of a complete sampled orbit. They are taken as \(j\to-\infty\) and \(j\to+\infty\), respectively.
+For each \(p\le P\) in \(\Pset\) define \(\mathcal M_p\) by the following rule.
+A nonzero \(X\) belongs to \(\mathcal M_p\) if there is a complete orbit through it in \(\mathcal A\) with index \(p\) for all \(j\), and, when \(p\ne c\), with
+\begin{equation}\label{eq:avoidzero}
+               0\notin\alpha(X_\bullet)\cup\omega(X_\bullet).
+\end{equation}
+Add zero to \(\mathcal M_c\), using \(\mathcal M_c=\{0\}\) if \(c\notin\Pset\cap[0,P]\).
+All other levels are omitted.
+
+\begin{theorem}\label{thm:morse}
+Under either \ref{m:exact} or \ref{m:weak}, the nonempty sets \(\mathcal M_p\) form a finite Morse decomposition of \(\mathcal A\).
+They are disjoint compact isolated invariant sets relative to \(\mathcal A\).
+Every complete orbit either lies in one set or has its alpha-limit set in a strictly higher set than its omega-limit set.
+For an autonomous equation with time-independent data the same conclusion holds in continuous time.
+\end{theorem}
+
+\begin{proof}
+Every complete nonzero orbit has constant indices \(p_-\) and \(p_+\) on its sufficiently early and late tails, respectively, and \(p_-\ge p_+\).
+We first control limits of constant-index orbits, then place the two ends of a general orbit.
+
+\step{1}{Compactness and invariance}
+For \(p\ne c\) every orbit used to define \(\mathcal M_p\) has \(\norm{X_j}\ge\epsilon\) for all \(j\).
+Otherwise we could iterate \eqref{eq:halving} in the indicated direction, contradicting \eqref{eq:avoidzero}.
+Take a convergent sequence of points in one \(\mathcal M_p\) and choose the defining complete orbits. A subsequence converges at all integer times by compactness and hence on all compact time intervals by continuity of the evolution.
+If the limit at time zero is nonzero, the limiting orbit has constant level \(p\) by Lemma~\ref{lem:morsebounds} at early and late times and monotonicity between them.
+For \(p\ne c\) it also stays at distance at least \(\epsilon\) from zero.
+A zero limit is possible only at level \(c\), where it is included.
+Thus each set is compact. Invariance follows by shifting the defining orbit, and disjointness follows from the value at a nonzero point.
+
+\step{2}{End limits}
+Every nonzero point of \(\alpha(X_\bullet)\) has a complete orbit in that limit set of constant index \(p_-\).
+Indeed we obtain such an orbit as a limit of shifts along visits to the point at integers tending to \(-\infty\), using the early and late comparison of Step~1.
+For \(\omega(X_\bullet)\) use positive shifts and \(p_+\).
+Thus an end limit avoiding zero is in the set with the corresponding tail label. The same inclusion holds without this exclusion if the tail label is \(c\).
+
+Suppose \(0\in\alpha(X_\bullet)\) and \(p_-\ne c\).
+If \(p_-<c\), take an early visit inside the \(\epsilon\)-ball with the whole window in Lemma~\ref{lem:threshold} on the constant tail.
+Iterating \eqref{eq:halving} backwards gives convergence to zero on that arithmetic progression and hence on the full backward tail by bounded forward growth over \(h\) periods.
+Thus \(\alpha(X_\bullet)=\{0\}\).
+If \(p_->c\), start at visits tending to \(-\infty\) inside the ball and iterate \eqref{eq:halving} forwards until within \(h\) steps of a fixed early time, chosen so the required windows stay on the tail.
+The norm at that fixed time must be zero, a contradiction.
+For \(0\in\omega(X_\bullet)\) and \(p_+\ne c\) the corresponding conclusions are \(\omega(X_\bullet)=\{0\}\) if \(p_+>c\), and impossibility if \(p_+<c\). In the latter argument use \eqref{eq:singlelower} over the bounded remainder of fewer than \(h\) backward steps.
+
+Consequently the labels \(l_-,l_+\) containing the two end limits satisfy
+\[
+                     l_-\ge p_-\ge p_+\ge l_+ .
+\]
+Equality throughout implies a constant level on the whole orbit, and \eqref{eq:avoidzero} if the level differs from \(c\). Hence the orbit belongs to that Morse set.
+This proves the ordering. For isolation take disjoint closed neighbourhoods of the finitely many compact sets. Every complete orbit staying in one of these neighbourhoods has both end limits in the corresponding set and hence lies in it.
+
+For time-independent data the index stays constant between successive sampled equal values. Also \eqref{eq:avoidzero} at sampled times is equivalent to its continuous-time version by the bounded forward and inverse estimates over one period.
+Thus real time shifts preserve the defining conditions, and all sets are invariant in continuous time.
+Any continuous-time end limit is a shift by a time in \([0,T]\) of a sampled end limit, proving the last assertion.
+\end{proof}
+
+\subsection{Threshold delays without constancy near zero}
+
+The following class gives a concrete application on a compact phase space.
+Each delay may use its own rate and its own sending variable.
+Let \(H_j:\R\to[h_1,h_2]\) be locally Lipschitz, where \(0<h_1<h_2\), and let \(r\ge 1/h_1\).
+For each link use either the constant delay zero or
+\begin{equation}\label{eq:threshold}
+        \int_{-\tau_j(\phi)}^0 H_j(\phi^j(s))\dif s=1
+\end{equation}
+with at least one delay of this form.
+As always \(j=m\) uses component zero.
+On the box \([-M_0,M_0]^m\), take autonomous \(C^1\) right sides in \eqref{eq:source} that point strictly inward on each face for every allowed delayed value in \([-M_0,M_0]\).
+Let \(K_0\) bound their absolute values on these argument boxes.
+
+\begin{corollary}\label{cor:threshold}
+On the phase space
+\[
+   \mathcal H=\{\phi\in\X:\norm{\phi}\le M_0,\ \Lip(\phi)\le K_0\},
+\]
+these equations define a continuous semiflow with compact global attractor.
+If the origin is an equilibrium and the continuous coefficient representation of this section satisfies \eqref{eq:coeff}, the Morse decomposition of Theorem~\ref{thm:morse} holds on the attractor in either of the following cases.
+\begin{enumerate}
+\item For every \(j\in\{1,\ldots,N\}\) with positive delay, \(c_j=0\).
+\item On the links with positive delay the reverse coefficients are sufficiently small at fixed \(m,\delta,r,M,\beta,h_1,h_2\).
+\end{enumerate}
+In particular, for the unidirectional system of \cite[(4.1)--(4.4)]{BGR} with \(m\ge2\), their conditions (S1), (S2) and a locally Lipschitz positive bounded rate with positive lower bound suffice on this phase space. One can omit their condition (D1) that the rate be constant near zero.
+\end{corollary}
+
+\begin{proof}
+The delay in \eqref{eq:threshold} is unique and lies in \([1/h_2,1/h_1]\). Its Lipschitz constant on \(\mathcal H\) is at most \(r\,\Lip(H_j|_{[-M_0,M_0]})/h_1\), by subtracting the two defining integrals.
+Thus delayed evaluation is Lipschitz on \(\mathcal H\) and so is the right side.
+
+For existence, extend an initial history by polygonal steps using the right side at the beginning of each step.
+The resulting histories stay in \(\mathcal H\) for a uniformly small step size. Indeed the slopes are bounded by \(K_0\) and compactness gives a uniform inward sign in a neighbourhood of each face. Away from a face the slope bound suffices.
+The histories vary at speed at most \(K_0\) in the uniform norm.
+As the mesh tends to zero, compactness on each bounded time interval and the integral equation give a solution in \(\mathcal H\). Gronwall's inequality gives uniqueness and continuous dependence.
+Writing \(S_t\) for the resulting semiflow, \(\bigcap_{t\ge0}S_t\mathcal H\) is compact, invariant and attracts \(\mathcal H\) by nested compactness and continuity.
+
+Along any complete solution, subtracting the integrals at two distinct times gives
+\[
+   \int_{\eta_j(u)}^{\eta_j(v)} H_j(x^j(q))\dif q
+               =\int_u^v H_j(x^j(q))\dif q .
+\]
+This yields \eqref{eq:bi} with \(L_c=h_2/h_1\) and we have \(\max_j d_j\ge 1/h_2\).
+
+\partpf{1}
+The vanishing of \(c_j\) on every link with positive delay gives \ref{m:exact}.
+In particular for the cited unidirectional system (S1) gives the coefficient representation by division at self value zero, and (S2) gives the inward conditions. Only the last row has a delay, and the explicit index ignores the unused components of the history.
+
+\partpf{2}
+If \(c_j\le\nu/(rL_c)\) on every link with positive delay, then \(c_jd_j\le\nu/L_c\) on all internal links. Hence \ref{m:weak} holds.
+\end{proof}
+
+For an example with simultaneous use of all links, take
+\[
+ \dot x^i(t)=-x^i(t)+c_i\tanh(x^{i-1}(t))
+                     +\delta_i\tanh(x^{i+1}(t-\tau_{i+1}(x_t)))
+\]
+with the first predecessor omitted, and
+\(H_j(v)=1+(1+\sin(\omega_j v))/4\), \(\omega_j>0\), in \eqref{eq:threshold}.
+The box with \(M_0=3\) is strictly inward for \(0<c_i\le1,\ i\ge1\).
+The forward coefficients in the representation are \(\tanh(v)/v\), extended by one, so the uniform bounds in \eqref{eq:coeff} can be fixed independently of the frequencies and the reverse gains.
+All sufficiently small positive reverse gains therefore work for arbitrary choices of the \(\omega_j\).
+
+\input{nonuniqueness}
