@@ -1,8 +1,12 @@
 # Discrete Lyapunov functionals for cyclic feedback with several variable delays
 
+[![Lean official mechanical verification](https://github.com/h-lu/variable-delay-cyclic-feedback-lyapunov/actions/workflows/lean.yml/badge.svg?branch=main)](https://github.com/h-lu/variable-delay-cyclic-feedback-lyapunov/actions/runs/52862024675)
+
+**Formalization scope:** Theorems A–E: 5/5 exact reviewed targets passed official verification. [official run](https://github.com/h-lu/variable-delay-cyclic-feedback-lyapunov/actions/runs/52862024675).
+
 **Haibo Lu · Shanghai Institute of Technology**
 
-[![Lean official mechanical verification](https://github.com/h-lu/variable-delay-cyclic-feedback-lyapunov/actions/workflows/lean.yml/badge.svg)](https://github.com/h-lu/variable-delay-cyclic-feedback-lyapunov/actions/workflows/lean.yml)
+
 
 [Read the preprint (74 pages)](Delay.pdf) · [LaTeX source](paper/main.tex) · [Reproduction instructions](checks/README.md) · [License](PAPER-LICENSE.md)
 
@@ -51,7 +55,7 @@ The exceptional set is $\{1\}$ for $m=2$ or $(m,\delta)=(3,-1)$, is $\{1/2\}$ fo
 
 ## Lean formalization
 
-All five frozen theorem types matched exactly. 332 modules compiled, 87 positive controls passed, 87 mutations rejected, and 27 evidence files reproduced locally. Extra independent kernel replay and protected Comparator have not yet run. All target proofs use only the three standard axioms. See [formalization guide](formalization/README.md), [complete target configuration](formalization/comparator.json), [official CI](https://github.com/h-lu/variable-delay-cyclic-feedback-lyapunov/actions/workflows/lean.yml) and [licence scope](LICENSE-SCOPE.md). No Palomar registration or official pass is claimed.
+All five frozen theorem types matched exactly. 332 modules compiled, 87 positive controls passed, 87 mutations rejected, and 27 evidence files reproduced locally. The subsequent official protected verification accepted all five exact theorem targets. All target proofs use only the three standard axioms. See [formalization guide](formalization/README.md), [complete target configuration](formalization/comparator.json), [official CI](https://github.com/h-lu/variable-delay-cyclic-feedback-lyapunov/actions/workflows/lean.yml) and [licence scope](LICENSE-SCOPE.md). The official mechanical pass is not Palomar registry registration.
 
 ## Reproduction
 
