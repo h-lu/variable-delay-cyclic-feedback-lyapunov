@@ -1,7 +1,19 @@
 version: v0.4
 project:
   name: Discrete Lyapunov functionals for cyclic feedback with several variable delays
-  description: Frozen principal Lean formalization of Theorem E, p. 64.
+  description: >-
+    For constant delays d_j with D_0 = sum_j d_j > 0, Theorem E
+    characterizes the sharp uniform small-reverse-coupling regime. Under the
+    fixed coefficient bounds and allowed reverse-link set J, the criterion
+    is d_j/D_0 in [0,1/m] union S_{m,delta} for each j in J, where
+    S_{m,delta} is {1} for m = 2 or (m,delta) = (3,-1), {1/2} for (m,delta)
+    = (4,-1), and empty otherwise. Exactly in this regime sufficiently small
+    allowed reverse gains guarantee the prescribed strict spectral gaps at
+    every positive time step and a static discrete Lyapunov index finite on
+    every history. Outside the criterion there are allowed positive reverse
+    gains tending to zero for which both guarantees fail: a same-modulus
+    obstruction crosses a prescribed spectral gap at every positive time
+    step, and the all-history finite index is impossible.
   authors:
   - Haibo Lu
   responsible_maintainers:
@@ -24,9 +36,15 @@ automation:
   methods:
   - method: agent
     framework: OpenAI Codex
-    tool_setup: Lean 4.36.0, pinned Mathlib and Tau Ceti; local proof development
-      and independent statement review.
-  notes: Official verification is tracked by GitHub Actions.
+    tool_setup: Lean 4.36.0, pinned Mathlib and Tau Ceti; local proof development.
+  notes: >-
+    A separate OpenAI Codex reviewer compared the frozen paper's Theorem E
+    and its definitions and quantifiers with the Lean Challenge, comparator
+    target and compiled type, including the exact normalized lag threshold,
+    exceptional sets, all-history index, every-step spectral gaps and
+    counterexample quantifiers. The statement review passed with no required
+    corrections; it was not a review of the completed proof. Official proof
+    verification is tracked separately by GitHub Actions.
 status:
   scope: Theorem E, p. 64; the separate Challenge retains intentional statement placeholders.
   sorry_count: 0
@@ -43,8 +61,17 @@ status:
     axioms: *id001
     literature_dependencies: []
 review:
-  status: unchecked
-  notes: All five frozen theorem types matched exactly. 332 modules compiled, 87 positive
-    controls passed, 87 mutations rejected, and 27 evidence files reproduced locally.
-    Extra independent kernel replay and protected Comparator have not yet run. No
-    registry acceptance claimed.
+  status: Independent statement review completed
+  notes: >-
+    The separate statement reviewer found no mandatory corrections for the
+    frozen Challenge (SHA-256
+    01f4899b3ac3416c910c88de717d42028b49510a1bc4f6a0c1cb53bf31583a63). The
+    review compared Theorem E on p. 64, boundary.tex lines 22–34, with
+    Challenge.lean lines 587–595 and the upstream definitions, testing the
+    exact normalized lag threshold, exceptional sets, all-history index,
+    every-step spectral gaps and counterexample quantifiers. It did not
+    audit a completed proof. The local proof development compiled 332
+    modules, passed 87 positive controls, rejected 87 mutations, and
+    reproduced 27 evidence files. Official mechanical CI and Registry
+    editorial review are separate from this statement review; no Registry
+    registration is claimed.

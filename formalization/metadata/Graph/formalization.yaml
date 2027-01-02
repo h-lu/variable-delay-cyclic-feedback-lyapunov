@@ -1,7 +1,18 @@
 version: v0.4
 project:
   name: Discrete Lyapunov functionals for cyclic feedback with several variable delays
-  description: Frozen principal Lean formalization of Theorem A, p. 2.
+  description: >-
+    For cyclic-feedback delay equations with prescribed strictly increasing
+    continuous clocks and an allowed instantaneous reverse-link set J,
+    Theorem A gives the exact graph obstruction to the universal discrete
+    Lyapunov index with monotonicity and strict decrease. For at least three
+    components or negative cyclic feedback the sufficient graph condition is
+    absence of reverse links on all allowed edges; for positive two-
+    component feedback the exceptional condition is the pointwise product of
+    the two prescribed lags being zero when the reverse edge is allowed.
+    Necessity holds for the zero-or-uniformly-positive lag class or
+    recurrent delay vectors, and violation yields bounded entire
+    counterexamples.
   authors:
   - Haibo Lu
   responsible_maintainers:
@@ -24,9 +35,15 @@ automation:
   methods:
   - method: agent
     framework: OpenAI Codex
-    tool_setup: Lean 4.36.0, pinned Mathlib and Tau Ceti; local proof development
-      and independent statement review.
-  notes: Official verification is tracked by GitHub Actions.
+    tool_setup: Lean 4.36.0, pinned Mathlib and Tau Ceti; local proof development.
+  notes: >-
+    A separate OpenAI Codex reviewer compared the frozen paper's Theorem A
+    and its definitions and quantifiers with the Lean Challenge, comparator
+    target and compiled type, including the graph-pattern quantifiers,
+    exceptional positive two-component case and recurrence-bound necessity.
+    The statement review passed with no required corrections; it was not a
+    review of the completed proof. Official proof verification is tracked
+    separately by GitHub Actions.
 status:
   scope: Theorem A, p. 2; the separate Challenge retains intentional statement placeholders.
   sorry_count: 0
@@ -43,8 +60,16 @@ status:
     axioms: *id001
     literature_dependencies: []
 review:
-  status: unchecked
-  notes: All five frozen theorem types matched exactly. 332 modules compiled, 87 positive
-    controls passed, 87 mutations rejected, and 27 evidence files reproduced locally.
-    Extra independent kernel replay and protected Comparator have not yet run. No
-    registry acceptance claimed.
+  status: Independent statement review completed
+  notes: >-
+    The separate statement reviewer found no mandatory corrections for the
+    frozen Challenge (SHA-256
+    01f4899b3ac3416c910c88de717d42028b49510a1bc4f6a0c1cb53bf31583a63). The
+    review compared Theorem A on p. 2, introduction.tex lines 83–97, with
+    Challenge.lean lines 175–180 and the upstream definitions, testing the
+    graph-pattern quantifiers, exceptional positive two-component case and
+    recurrence-bound necessity. It did not audit a completed proof. The
+    local proof development compiled 332 modules, passed 87 positive
+    controls, rejected 87 mutations, and reproduced 27 evidence files.
+    Official mechanical CI and Registry editorial review are separate from
+    this statement review; no Registry registration is claimed.
