@@ -37,6 +37,12 @@ automation:
     framework: OpenAI Codex
     tool_setup: Lean 4.36.0, pinned Mathlib and Tau Ceti; local proof development.
   notes: >-
+    As stated in the unchanged paper, OpenAI Codex substantially assisted
+    the source mathematics, including proposed proofs and counterexamples,
+    literature search, manuscript preparation, and computational checks
+    (paper/closing.tex, Use of artificial intelligence; DOI
+    https://doi.org/10.5281/zenodo.25779453). These contributions concern
+    the mathematical source, separately from Lean proof development.
     A separate OpenAI Codex reviewer compared the frozen paper's Theorem B
     and its definitions and quantifiers with the Lean Challenge, comparator
     target and compiled type, including the common-index quantifier, clock
