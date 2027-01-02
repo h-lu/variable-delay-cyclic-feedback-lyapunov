@@ -1,7 +1,20 @@
 version: v0.4
 project:
   name: Discrete Lyapunov functionals for cyclic feedback with several variable delays
-  description: Frozen principal Lean formalization of Theorem D, p. 41.
+  description: >-
+    For a fixed periodic cyclic-feedback delay equation with bounded measurable
+    periodic coefficients and continuous periodic delays, Theorem D characterizes
+    the existence of a periodic, homogeneous, lower semicontinuous discrete
+    Lyapunov index satisfying the paper's monotonicity, bounded-entire-solution
+    finiteness and strict-decrease conditions. The ordinary Floquet eigenspaces,
+    grouped by multiplier modulus at least one, must intersect each delayed
+    observation kernel trivially at every phase. Replacing ordinary eigenspaces
+    by generalized eigenspaces characterizes the stronger local constancy at
+    nonzero ends of sufficiently long finite plateaux and provides a common
+    index with the stated robustness and separation properties for sufficiently
+    small perturbations with fixed clocks. If the generalized criterion fails,
+    arbitrarily small periodic linear history perturbations with the same clocks
+    can destroy the existence of even a basic index.
   authors:
   - Haibo Lu
   responsible_maintainers:
@@ -24,9 +37,15 @@ automation:
   methods:
   - method: agent
     framework: OpenAI Codex
-    tool_setup: Lean 4.36.0, pinned Mathlib and Tau Ceti; local proof development
-      and independent statement review.
-  notes: Official verification is tracked by GitHub Actions.
+    tool_setup: Lean 4.36.0, pinned Mathlib and Tau Ceti; local proof development.
+  notes: >-
+    A separate OpenAI Codex reviewer compared the frozen paper's Theorem D
+    and its definitions and quantifiers with the Lean Challenge statement,
+    comparator target and compiled type, including the ordinary versus
+    generalized eigenspace tests and the perturbation obstruction. The
+    statement review passed with no required corrections; it was not a
+    review of the completed proof. Official proof verification is tracked
+    separately by GitHub Actions.
 status:
   scope: Theorem D, p. 41; the separate Challenge retains intentional statement placeholders.
   sorry_count: 0
@@ -43,8 +62,16 @@ status:
     axioms: *id001
     literature_dependencies: []
 review:
-  status: unchecked
-  notes: All five frozen theorem types matched exactly. 332 modules compiled, 87 positive
-    controls passed, 87 mutations rejected, and 27 evidence files reproduced locally.
-    Extra independent kernel replay and protected Comparator have not yet run. No
-    registry acceptance claimed.
+  status: Independent statement review completed
+  notes: >-
+    The separate statement reviewer found no mandatory corrections for the
+    frozen Challenge (SHA-256
+    01f4899b3ac3416c910c88de717d42028b49510a1bc4f6a0c1cb53bf31583a63).
+    The review compared Theorem D on page 41 and individual.tex lines 34–45
+    with Challenge.lean lines 489–499 and the upstream definitions, tested
+    the semantic distinction between the ordinary and generalized Floquet
+    criteria, and checked the perturbation quantifiers. It did not audit a
+    completed proof. The local proof development compiled 332 modules,
+    passed 87 positive controls, rejected 87 mutations, and reproduced 27
+    evidence files. Official mechanical CI and Registry editorial review
+    are separate from this statement review; no Registry registration is claimed.
