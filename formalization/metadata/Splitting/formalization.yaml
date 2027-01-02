@@ -2,8 +2,10 @@ version: v0.4
 project:
   name: Discrete Lyapunov functionals for cyclic feedback with several variable delays
   description: >-
-    For the linear cyclic-feedback delay evolutions satisfying the rank
-    choices and comparison hypotheses of the paper, Theorem C constructs
+    Theorem C, together with the rank-choice proposition it invokes,
+    establishes the availability of admissible rank choices. For every
+    such choice and every linear cyclic-feedback delay evolution satisfying
+    the associated comparison hypotheses, it constructs
     invariant complementary subspaces at each allowed index rank with
     uniformly bounded projections and exponential separation. The finite-
     dimensional subspace is mapped onto its later counterpart, while the
